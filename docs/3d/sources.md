@@ -2,14 +2,28 @@
 
 ## 可发行素材
 
-- 棋盘岩石采用 Kless Gyzen 创作的 **Rock Moss Set 01**。六个不同的扫描轮廓各自减面，重新确定地面原点与占格比例，压缩法线，重新映射岩面和苔藓的颜色。原始 glTF 及四个关联文件通过发布者的 MD5 校验后合并为本地源 GLB，SHA-256 为 `520eb7573bf8154eebc6439fee7debfa7c45c85c5b3b8ed3a1619146ecfa1c39`。Poly Haven 以 CC0 1.0 发布这些模型，允许商业使用与再分发。[作品页](https://polyhaven.com/a/rock_moss_set_01) · [资产许可](https://polyhaven.com/license) · [随包署名](../../public/art-licenses/CREDITS.txt)
-- 其余营地设施、树木、云层、草花、营火、地表、水岸与天空设施在本项目内程序化建模。烟、桨叶、旗、风筝、火苗和水波在运行时驱动，所有缩略图都取自模型。[建模工具](../../scripts/art-3d)
-- 草地与材料图集来自内置 ImageGen，经过柔化、提亮、裁切并随游戏分发。早期林地远景位图仅保留为过程资料，当前关卡的远景由场景几何实时渲染。[草地源图](meadow-source.png) · [材质源图](material-source.png) · [远景源图](woodland-source.png)
+- 早期棋盘岩石曾采用 Kless Gyzen 创作的 **Rock Moss Set 01**。现行岩体和矿纹由项目的 [岩体生成器](../../scripts/art-3d/build-rocks.mjs) 生成。早期六个扫描轮廓各自减面，重新确定地面原点与占格比例，压缩法线，重新映射岩面和苔藓的颜色。原始 glTF 及四个关联文件通过发布者的 MD5 校验后合并为本地源 GLB，SHA-256 为 `520eb7573bf8154eebc6439fee7debfa7c45c85c5b3b8ed3a1619146ecfa1c39`。Poly Haven 以 CC0 1.0 发布这些模型，允许商业使用与再分发。[作品页](https://polyhaven.com/a/rock_moss_set_01) · [资产许可](https://polyhaven.com/license) · [随包署名](../../public/art-licenses/CREDITS.txt)
+- 其余营地设施、树木、云层、草花、营火、地表、水岸与天空设施在本项目内程序化建模。烟、桨叶、旗、风筝、火苗和水波在运行时驱动，设施栏和手册的缩略图取自模型。[建模工具](../../scripts/art-3d)
+- 草地与材料图集来自内置 ImageGen，经过柔化、提亮、裁切并随游戏分发。当前关卡的远景由场景几何实时渲染。[草地源图](meadow-source.png) · [材质源图](material-source.png)
 - 用户提供的两张设计图和原 ZIP 只用于内部视觉比对。原 ZIP 的 SHA-256 为 `d4598fe446778ffc1ffcce3961e462fbd9872df5fa24df84194e7842c0c0cee5`（见下方校验命令）。[参考资料](references)
 
 ```powershell
 Get-FileHash docs/3d/references/Wildgrid_3D_Reference_Pack.zip
-Get-FileHash docs/3d/rock-moss-source.glb
+```
+
+早期岩石扫描和林地远景源图收录在根仓库提交 `4fa4f0b1527ea4f3fb50036bc5dc223c906ded57` 的 `docs/3d/rock-moss-source.glb` 与 `docs/3d/woodland-source.png`。该提交也保有旧首页的两张林地背景、暗角和当时的模型渲染图。
+
+## 卡通造型与野鸟参考
+
+- 针叶树分层处理枝轮，阔叶树用连续的树冠、明暗色块和叶簇勾出轮廓。建筑保留承重、出入口和构件连接，木屋的檐口、屋瓦和老虎窗在俯视时也能辨认。植被造型参考 Kay Lousberg 的作品展示，瞭望塔的环窗和外廊参考美国国家公园管理局的实物照片。游戏网格由项目内脚本建模。[KayKit Forest Nature Pack](https://kaylousberg.itch.io/kaykit-forest) · [Mount Fremont Fire Lookout](https://www.nps.gov/places/mount-fremont-fire-lookout.htm)
+- 鸟的辨识点分别取自燕子的叉尾、喜鹊的白翼斑与长尾、加拿大雁的黑颈白颊，以及大蓝鹭收拢的颈部和向后伸出的腿。模型和动画在本项目内制作。[喜鹊图鉴](https://www.audubon.org/field-guide/bird/black-billed-magpie) · [加拿大雁图鉴](https://www.audubon.org/field-guide/bird/canada-goose) · [大蓝鹭图鉴](https://www.audubon.org/field-guide/bird/great-blue-heron)
+- 公开的 Three.js 技能用于核对渐变光照、实例绘制和动画计时。当前实景和离屏出图共用 glTF 标准材质、日光、冷色环境补光和中性色调映射。叶片纹理和几何实例跨模型复用。[材质技能](https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-materials/SKILL.md) · [几何技能](https://github.com/CloudAI-X/threejs-skills/blob/main/skills/threejs-geometry/SKILL.md) · [Three.js 场景技能](https://github.com/magnus919/agent-skills/blob/main/three/SKILL.md)
+- 阔叶树冠的手绘纹理由内置 ImageGen 生成。建模脚本提取纹理的明暗笔触，写入营地 GLB 的共享图集，树种颜色由顶点着色保留。[叶片源图](painted-foliage.png) · [图集生成](../../scripts/art-3d/build-models.mjs)
+
+叶片源图的生成提示词为
+
+```text
+Use case: stylized-concept. Create a single square seamless diffuse texture tile for the leaf canopy of a hand-painted 3D woodland camping game. Full bleed close-up of overlapping broadleaf foliage, painted as grouped leaf silhouettes, 24–36 visible almond-shaped leaves with short pointed tips, several partially hidden, groups tilting in different directions. A few confident tapered vein strokes and irregular cut notches, dark cool green recesses, moss green middles, pale yellow-green dry-brushed highlights. Polished storybook gouache game artwork with large readable shapes. Flat, even diffuse lighting across the tile for wrapping around a 3D mesh. Leaves fill all four edges. No tree trunk, fruit, sky, isolated whole tree, borders, text, glossy highlights or photographic grain.
 ```
 
 ## 技术与技能

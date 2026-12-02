@@ -1,6 +1,8 @@
 import { ball, bark, beam, block, brass, cord, faces, honey, part, ring, rope, sage, tau, wood } from './geometry.mjs';
-import { Color, Float32BufferAttribute, Group, IcosahedronGeometry, LatheGeometry, SphereGeometry, Vector2 } from 'three';
+import { Color, Float32BufferAttribute, Group, IcosahedronGeometry, LatheGeometry, Vector2 } from 'three';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
+import { branchCrown, broadleaf } from './broadleaf.mjs';
+import springs from '../../src/assets/3d/spring-profiles.json' with {type:'json'};
 
 function rockGeometry(detail){
   const sphere=new IcosahedronGeometry(1,detail);
@@ -8,70 +10,33 @@ function rockGeometry(detail){
   return mergeVertices(sphere);
 }
 
-// Each whorl has overlapping, rounded branch pads with lifted shoulders and drooping tips.
-function spruce(g,x,z,s,phase,detailed=true) {
-  const tree=new Group();g.add(tree);tree.position.set(x,0,z);tree.scale.setScalar(s);
-  beam(tree,[0,0,0],[.012,.94,0],.068,wood,.021,10);
-  for(let i=0;i<5;i++){
-    const a=i*tau/5+phase;
-    beam(tree,[Math.cos(a)*.11,.008,Math.sin(a)*.11],[0,.22,0],.023,wood,.020);
+// Cedar boughs grow in uneven fans. Individual, overlapping needle pads
+// expose the inner timber, particularly when looking up from the ground.
+function cedar(g,x,z,scale,phase){
+  const tree=new Group();g.add(tree);tree.position.set(x,0,z);tree.scale.setScalar(scale);
+  beam(tree,[0,-.014,0],[.018,1.00,-.014],.068,'#835841',.016,9);
+  const needles=['#255a4d','#428968','#82b96b'];
+  for(let i=0;i<10;i++){
+    const t=i/9, a=phase+i*2.40, reach=.23*(1-t)+.018, y=.32+.62*t;
+    const u=Math.cos(a),v=Math.sin(a);
+    beam(tree,[.01,y-.08,0],[u*reach,y+.027,v*reach],.026*(1-.5*t),wood,.009);
+    branchCrown(tree,u*reach,y+.067,v*reach,.193-.075*t,.091+.014*t,.164-.055*t,needles,a);
   }
-  const shades=['#507740','#668742','#789649','#94aa54','#a4b55d'];
-  for(let tier=0;tier<5;tier++){
-    const n=(detailed?10:7)-Math.floor(tier*.75),reach=.33-tier*.056,cy=.31+tier*.137;
-    for(let j=0;j<n;j++){
-      const a=j*tau/n+tier*.64+phase, run=reach*(.94+.12*Math.sin(phase+j*2.3));
-      const verts=[],ix=[],rings=detailed?6:4,segments=detailed?10:5;
-      for(let k=0;k<rings;k++){
-        const t=k/(rings-1), distance=run*(.025+.99*t), width=run*(.014+.41*Math.pow(Math.sin(t*Math.PI),.67)),thick=run*(.016+.23*Math.sin(Math.PI*t));
-        const y=cy+run*(.61*(1-t)-.22*t*t);
-        for(let m=0;m<segments;m++){
-          const angle=m*tau/segments,spread=Math.cos(angle)*width;
-          verts.push([Math.cos(a)*distance-Math.sin(a)*spread,y+Math.sin(angle)*thick,Math.sin(a)*distance+Math.cos(a)*spread]);
-          if(k+1<rings){const u=k*segments+m,v=k*segments+(m+1)%segments;ix.push(u,v,u+segments,v,v+segments,u+segments);}
-        }
-      }
-      const branch=faces(tree,verts,ix,shades[(tier+(j%5===0?1:0))%5]);branch.userData.surface='needle';
-    }
-  }
-  ball(tree,[.006,.96,0],[.048,.099,.046],'#a1b75a',1);
 }
-// Silhouette LOD for trees beyond the interactive meadow.
 export function grove(g,v){
-  spruce(g,-.14,.09,1.08,v,false);spruce(g,.20,-.21,.73,v+1.1,false);
+  cedar(g,-.13,.05,1.02,v*1.1);cedar(g,.17,-.16,v?.68:.78,v+.73);
 }
-function oak(g,x,z,s,phase) {
-  const tree=new Group();g.add(tree);tree.position.set(x,0,z);tree.scale.setScalar(s);
-  beam(tree,[0,0,0],[0,.54,0],.067,wood,.039);
-  for(let i=0;i<6;i++){
-    const a=phase+i*2.4, r=i===5?0:.18, px=Math.cos(a)*r,pz=Math.sin(a)*r, y=.49+i*.037;
-    beam(tree,[0,.26,0],[px,y,pz],.029,wood,.012);
-    const foliage=['#538345','#709544','#8ead4e','#659143','#91a952'];
-    ball(tree,[px,y,pz],[.185,.18,.176],foliage[i%5],2);
-    for(let j=0;j<13;j++){
-      const angle=j*2.4+phase+i, rise=(j+.5)/13, extent=.164*Math.sqrt(1-rise*rise);
-      const puff=ball(tree,[px+Math.cos(angle)*extent,y+.16*rise-.025,pz+Math.sin(angle)*extent],
-        [.076+j%3*.009,.071,.075],foliage[(i+j)%5],1);
-      puff.userData.surface='needle';
-    }
-  }
-}
-export function forest(g,variant) {
-  if(variant===0){spruce(g,-.16,-.1,.95,.7);spruce(g,.21,.17,.58,.1);}
-  if(variant===1){oak(g,.06,-.06,1,.1);spruce(g,-.26,.18,.50,1.7);}
-  if(variant===2){spruce(g,.15,-.13,.89,1.7);spruce(g,-.2,.11,.72,2.3);spruce(g,.26,.21,.45,1.1);}
-  if(variant===3){oak(g,-.12,-.10,.95,1.6);oak(g,.22,.19,.55,2.3);}
+export function forest(g,variant){
+  const clusters=[
+    [[-.10,-.07,1.00,.45,false],[.22,.19,.54,2.4,true]],
+    [[-.17,.07,.92,-.7,true],[.17,-.14,.77,1.8,true]],
+    [[.09,-.10,.91,1.7,false],[-.24,.18,.49,-.4,false]],
+    [[-.15,-.13,.89,-1.9,true],[.17,.14,.69,.9,false]]
+  ];
+  clusters[variant].forEach(([x,z,s,a,tall],i)=>broadleaf(g,x,z,s,a,tall,i===0?20:16));
 }
 export function roundGrove(g){
-  for(const [x,z,s] of [[-.17,.07,1],[.22,-.15,.76]]){
-    beam(g,[x,0,z],[x+.018,.57*s,z],.056*s,'#b28760',.029*s);
-    for(let j=0;j<7;j++){
-      const a=j*2.4, r=j===6?0:.158*s;
-      const crown=ball(g,[x+r*Math.cos(a),(.49+.038*j)*s,z+r*Math.sin(a)],
-        [.20*s,.235*s,.198*s],['#75aa78','#94bd79','#aecb79','#84b886'][j%4],1);
-      crown.userData.surface='needle';
-    }
-  }
+  broadleaf(g,-.12,.065,.98,.23,false,14);broadleaf(g,.19,-.16,.71,1.9,true,14);
 }
 
 export function fruitTree(g,pear=false){
@@ -80,22 +45,22 @@ export function fruitTree(g,pear=false){
   beam(g,[.05,.30,0],[-.035,trunk,0],.061,wood,.024,8);
   const profile=(pear?[[0,-.077],[.048,-.062],[.069,-.025],[.064,.009],[.035,.052],[.020,.087],[0,.089]]:
     [[0,-.054],[.045,-.054],[.071,-.022],[.074,.016],[.056,.051],[.027,.059],[0,.043]]).map(p=>new Vector2(...p));
-  const leaves=pear?['#719545','#88a94c','#a4ba57']:['#487c4d','#619346','#86aa51'];
-  for(let i=0;i<6;i++){
-    const a=i*2.4+.4,r=i===5?0:spread, x=Math.cos(a)*r,z=Math.sin(a)*r;
-    const y=trunk-.24+(i%3)*.09+(i===5?.30:0);
+  const leaves=pear?['#557746','#8cad51','#c5d875']:['#305d4e','#589751','#9cc667'];
+  for(let i=0;i<5;i++){
+    const a=i*2.4+.4,r=i===4?0:spread, x=Math.cos(a)*r,z=Math.sin(a)*r;
+    const y=trunk-.24+(i%3)*.09+(i===4?.30:0);
     beam(g,[.025,.29+i*.033,0],[x*.67,y-.19,z*.67],.034,wood,.024);
     beam(g,[x*.67,y-.19,z*.67],[x,y,z],.025,wood,.013);
-    const crown=ball(g,[x,y+.06,z],[.235,pear?.255:.202,.225],leaves[i%3],1);
-    crown.rotation.y=a;crown.userData.surface='needle';
-    const tuft=ball(g,[x+.105*Math.cos(a+1.1),y+.17,z+.105*Math.sin(a+1.1)],[.165,.153,.17],leaves[(i+1)%3],1);
-    tuft.userData.surface='needle';
-    if(i===5)continue;
+    branchCrown(g,x,y+.08,z,pear?.221:.265,pear?.30:.242,.238,leaves,a);
+    if(i===4)continue;
     for(const side of [-.64,.60]){
-      const fx=x+.196*Math.cos(a+side),fz=z+.196*Math.sin(a+side),fy=y-.056+.035*side;
-      const fruit=part(g,new LatheGeometry(profile,9),pear?(i%2?'#e7b746':'#c8ae42'):(i%2?'#d74832':'#b8322b'),[fx,fy,fz]);
+      const fx=x+.188*Math.cos(a+side),fz=z+.193*Math.sin(a+side),fy=y-.066+.041*side;
+      const fruit=part(g,new LatheGeometry(profile,12),pear?(i%2?'#eabb45':'#d5b54c'):(i%2?'#e85a36':'#c84236'),[fx,fy,fz]);
       fruit.rotation.z=side*.23;
-      beam(g,[fx,fy+(pear?.081:.047),fz],[fx+.015,fy+.117,fz],.006,bark,.004,4);
+      ball(g,[fx+.030,fy+.026,fz+.048],[.013,.016,.005],pear?'#ffe6a0':'#fca372',0);
+      const twig=[fx+.015,fy+.117,fz];
+      beam(g,[fx,fy+(pear?.081:.047),fz],twig,.006,bark,.004,5);
+      beam(g,twig,[x,y+.087,z],.007,bark,.012,6);
       faces(g,[[fx,fy+.10,fz],[fx+.037,fy+.125,fz+.014],[fx+.074,fy+.128,fz],[fx+.031,fy+.115,fz-.014]],[0,1,2,0,2,3],'#547d40');
     }
   }
@@ -109,38 +74,27 @@ export function birch(g){
       const t=(j+1)/10,a=j*2.4;
       ball(g,[x+t*(top-x)+Math.cos(a)*.034*s,t*1.12*s,z+Math.sin(a)*.034*s],[.024*s,.010*s,.021*s],'#685f4e',0);
     }
-    for(let j=0;j<5;j++){
-      const a=j*2.4,r=(4-j)*.050*s,bx=top+Math.cos(a)*r,bz=z+Math.sin(a)*r,y=(.71+j*.095)*s;
+    for(let j=0;j<4;j++){
+      const a=j*2.4,r=(3-j)*.066*s,bx=top+Math.cos(a)*r,bz=z+Math.sin(a)*r,y=(.70+j*.12)*s;
       beam(g,[x+.07*s,y-.22*s,z],[bx,y,bz],.018*s,'#c2b293',.009*s);
-      const crown=ball(g,[bx,y+.09*s,bz],[.155*s,.234*s,.155*s],['#95b15b','#b0bf58','#c9cb6d'][j%3],1);
-      crown.rotation.z=Math.cos(a)*.26;crown.userData.surface='needle';
-      for(const side of [-1,1])ball(g,[bx+.115*s*Math.cos(a+side),y+.065*s,bz+.115*s*Math.sin(a+side)],
-        [.085*s,.115*s,.08*s],side>0?'#bdc86b':'#9caf50',0);
+      branchCrown(g,bx,y+.08*s,bz,.172*s,.218*s,.146*s,['#778e4b','#a6bd57','#d5d974'],a);
     }
   }
 }
 
 export function willow(g){
   beam(g,[0,0,0],[.09,.54,0],.083,bark,.049,9);
+  for(const [x,y,z,w] of [[-.14,.85,-.04,.28],[.18,.92,.03,.27],[.03,1.04,-.06,.25]])
+    branchCrown(g,x,y,z,w,.17,w*.88,['#436f59','#75a66e','#a3c58a'],x*11);
+  const tones=['#2c6756','#64a478','#a0c987'];
   for(let j=0;j<8;j++){
-    const a=j*2.4,x=Math.cos(a),z=Math.sin(a),y=.85+(j%3)*.070;
-    beam(g,[.08,.40,0],[x*.26,y,z*.26],.032,wood,.014);
-    const crown=ball(g,[x*.19,y,z*.19],[.204,.142,.204],j%2?'#739456':'#88ab66',1);
-    crown.userData.surface='needle';
-    for(const side of [-.16,.18]){
-      const u=Math.cos(a+side),v=Math.sin(a+side);
-      let last=[u*.23,y+.07,v*.23];
-      for(let k=1;k<=5;k++){
-        const t=k/5,r=.23+.22*Math.sin(t*1.7),h=y+.07-(.37+.055*(j%3)+side*.35)*t*t;
-        const stem=[u*r,h,v*r];beam(g,last,stem,.008,'#7f9961',.005,4);last=stem;
-        for(const dir of [-1,1]){
-          const dx=-v*dir,dz=u*dir;
-          faces(g,[stem,[stem[0]+dx*.052,h-.031,stem[2]+dz*.052],
-            [stem[0]+dx*.076+u*.016,h-.141,stem[2]+dz*.076+v*.016],[stem[0]+u*.028,h-.055,stem[2]+v*.028]],
-            [0,1,3,1,2,3],(j+k+dir)%3?'#87a96a':'#abc582');
-        }
-      }
-    }
+    const a=j*2.4,u=Math.cos(a),v=Math.sin(a),y=.84+(j%3)*.066;
+    beam(g,[.08,.40,0],[u*.22,y,v*.22],.032,wood,.015);
+    const end=y-.22-.057*(j%3);
+    cord(g,[[u*.20,y,v*.20],[u*.32,y+.015,v*.32],[u*.39,y-.13,v*.39],[u*.41,end,v*.41]],.009,'#739660');
+    branchCrown(g,u*.31,y-.023,v*.31,.13,.13,.12,tones,a+.5);
+    branchCrown(g,u*.383,y-.165,v*.383,.104,.20,.081,tones,a+.8);
+    branchCrown(g,u*.41,end-.044,v*.41,.069,.132,.059,tones,a-.45);
   }
 }
 
@@ -148,8 +102,9 @@ export function woodlandMushrooms(g){
   for(const [x,z,s,color] of [[-.13,0,1,'#bd6944'],[.08,.045,.78,'#c8834a'],[.18,-.09,.55,'#b6593f']]){
     const y=.15*s;
     beam(g,[x,0,z],[x+.01*s,y,z],.027*s,'#ecdfbd',.020*s);
-    ball(g,[x,y,z],[.096*s,.034*s,.093*s],'#efce96',1);
-    ball(g,[x,y+.025*s,z],[.097*s,.066*s,.096*s],color,1);
+    beam(g,[x,y-.007*s,z],[x,y+.014*s,z],.083*s,'#f3d2a1',.095*s,10);
+    const cap=[[.095,0],[.088,.030],[.063,.059],[.029,.075],[0,.078]].map(([r,h])=>new Vector2(r*s,h*s));
+    part(g,new LatheGeometry(cap,11),color,[x,y+.012*s,z]);
     for(let j=0;j<3;j++)ball(g,[x+.049*s*Math.cos(j*2.4),y+.073*s,z+.048*s*Math.sin(j*2.4)],[.014*s,.007*s,.012*s],'#f4dfaf',0);
   }
 }
@@ -158,22 +113,44 @@ export function fallenLog(g){
   beam(g,[.348,.14,.07],[.36,.14,.073],.090,honey,.086,10);
   beam(g,[.358,.14,.073],[.364,.14,.075],.05,wood,.048,9);
   beam(g,[-.07,.17,-.03],[-.17,.31,-.13],.043,bark,.024);
-  for(let i=0;i<4;i++)ball(g,[-.26+.13*i,.237,.015*Math.sin(i*2)],[.091,.029,.061],i%2?'#8da35d':'#758950',1);
+  for(let i=0;i<6;i++){
+    const a=i*tau/6+.25,cy=Math.cos(a),sz=Math.sin(a),begin=-.34+i%2*.055,end=.30-i%3*.037;
+    const ridge=x=>[x,.128+.119*cy+.025*x,.119*sz+x*.21];
+    const a0=ridge(begin),a1=ridge(begin+.14),a2=ridge(end);
+    faces(g,[a0,a1,a2,[end-.026,a2[1]+sz*.015,a2[2]-cy*.015],[begin+.10,a1[1]+sz*.018,a1[2]-cy*.018]],[0,1,4,1,2,3,1,3,4],i%2?'#a77646':'#694731');
+  }
+  for(const [x,z,w] of [[-.23,-.04,.105],[-.095,-.018,.080],[.116,.033,.057]]){
+    faces(g,[[x-w,.235,z],[x-.03,.255,z-.041],[x+w,.246,z-.018],[x+w*.57,.246,z+.036],[x-.044,.245,z+.058]],
+      [0,1,4,1,2,3,1,3,4],'#84a15a');
+  }
 }
 export function treeStump(g){
   beam(g,[0,0,0],[.018,.24,0],.155,bark,.117,10);
   beam(g,[.018,.239,0],[.018,.25,0],.109,honey,.11,10);
   ring(g,[.018,.252,0],.064,.005,wood);
-  for(let j=0;j<4;j++)beam(g,[.009,.12,0],[.21*Math.cos(j*1.57),.012,.21*Math.sin(j*1.57)],.055,bark,.023);
+  ring(g,[.010,.253,-.003],.034,.003,'#a57045');
+  for(let j=0;j<4;j++){const a=j*1.62;beam(g,[.009,.12,0],[(.18+.026*(j%2))*Math.cos(a),.012,.21*Math.sin(a)],.055,bark,.018);}
+  beam(g,[-.09,.105,.063],[-.14,.255,.091],.009,'#628853',.004,5);
+  faces(g,[[-.13,.225,.083],[-.182,.248,.099],[-.205,.267,.089],[-.154,.249,.075]],[0,1,2,0,2,3],'#90b454');
 }
 export function cairn(g){
   for(const [x,y,w,h,color] of [[0,.064,.18,.079,'#898e82'],[.018,.168,.13,.061,'#b8ac91'],[-.004,.245,.084,.047,'#8d9991'],[.012,.295,.049,.032,'#d2c29d']]){
-    const rock=ball(g,[x,y,0],[w,h,w*.77],color,1);rock.rotation.y=y*8;rock.userData.surface='stone';
+    const vertices=[],ix=[],n=8;
+    for(const [r,dy] of [[.64,-.78],[1,-.18],[.86,.54],[.57,.75]])for(let j=0;j<n;j++){
+      const a=j*tau/n+y*8,rad=r*w*(.93+.09*Math.sin(a*3.1));
+      vertices.push([x+rad*Math.cos(a),y+h*(dy+.07*Math.sin(2*a)),rad*.77*Math.sin(a)]);
+    }
+    for(let k=0;k<3;k++)for(let j=0;j<n;j++){const a=k*n+j,b=k*n+(j+1)%n;ix.push(a,a+n,b,b,a+n,b+n);}
+    for(let j=1;j<n-1;j++)ix.push(n*3,n*3+j+1,n*3+j);
+    faces(g,vertices,ix,color).userData.surface='stone';
   }
 }
 export function waymark(g){
   beam(g,[0,0,0],[.02,.54,0],.038,bark,.031,7);
   block(g,[.035,.432,0],[.35,.102,.051],wood,.012,[0,0,.06]);
+  const v=[[.15,.497,-.026],[.227,.45,-.026],[.15,.391,-.026],[.15,.497,.026],[.227,.45,.026],[.15,.391,.026]];
+  faces(g,v,[0,1,2,3,5,4,0,3,1,1,3,4,1,4,2,2,4,5],wood);
+  for(const z of [-.029,.029])ball(g,[-.067,.435,z],[.010,.010,.005],'#60544b',0);
   for(const z of [-.028,.028])faces(g,[[.021,.458,z],[.092,.436,z],[.026,.411,z],[.048,.436,z]],[0,1,3,1,2,3],'#f2d596');
 }
 
@@ -187,17 +164,6 @@ export function swallowBody(g){
   for(const s of [-1,1]){
     ball(g,[s*.042,.038,.135],[.008,.008,.009],'#201f21',0);
     faces(g,[[s*.008,.004,-.104],[s*.041,.008,-.109],[s*.086,.009,-.280],[s*.023,-.002,-.173]],[0,1,3,1,2,3],'#354755');
-  }
-}
-export function swallowWing(g,s){
-  const root=[0,.002,.031],elbow=[s*.184,.034,.071],tip=[s*.405,-.017,-.115];
-  const wrist=[s*.215,.008,-.031],back=[s*.057,-.006,-.094];
-  faces(g,[root,elbow,wrist,back],[0,1,2,0,2,3],'#516674');
-  faces(g,[elbow,tip,wrist],[0,1,2],'#314554');
-  for(let i=0;i<3;i++){
-    const x=.10+i*.063;
-    faces(g,[[s*x,.005,-.022],[s*(x+.075),.012,-.019],[s*(x+.056),-.012,-.114+i*.010]],
-      [0,1,2],i%2?'#41515a':'#56636a');
   }
 }
 export function stone(g,x,z,rx,rz,h,phase,moss=false) {
@@ -254,15 +220,54 @@ export function post(g) {
   cord(g,[[.02,.41,.09],[.18,.19,.13],[.14,.055,.21],[.06,.042,.23]],.014,rope);
 }
 export function cloud(g,v) {
-  for(let i=0;i<6;i++){
-    const a=i*2.4+v, r=i?.205:0;
-    const p=part(g,new SphereGeometry(1,14,10),['#e3eef0','#fff6dd','#eaf3eb'][i%3],[Math.cos(a)*r,i?.22:.31,Math.sin(a)*r*.73]);
-    p.scale.set(.22,.14+(i?0:.08),.18);
+  const lobes=[[-.27,-.012,.19,.15,.17],[-.11,.036,.235,.221,.334+v*.030],[.035,-.044,.22,.216,.44-v*.058],
+    [.196,.042,.196,.18,.262],[.32,-.005,.145,.128,.13]];
+  const vertices=[],ix=[],colors=[],rim=[],cols=24,rows=12;
+  const shade=new Color('#b7cdd2'),light=new Color('#fff7e1'),tint=new Color();
+  // Sample the envelope of overlapping billows. The lobes share a single underside.
+  for(let i=0;i<=cols;i++){
+    const x=-.459+i*.923/cols;let near=1,far=-1;
+    for(const [cx,cz,rx,rz] of lobes){
+      const section=1-((x-cx)/rx)**2;if(section<=0)continue;
+      const extent=rz*Math.sqrt(section);near=Math.min(near,cz-extent);far=Math.max(far,cz+extent);
+    }
+    for(let j=0;j<=rows;j++){
+      const z=near+(far-near)*j/rows;
+      const billow=Math.max(...lobes.map(([cx,cz,rx,rz,h])=>h*Math.sqrt(Math.max(0,1-((x-cx)/rx)**2-((z-cz)/rz)**2))));
+      vertices.push([x,.085+billow,z]);tint.copy(shade).lerp(light,Math.min(1,.29+billow*2.4));colors.push(tint.r,tint.g,tint.b);
+      if(i<cols&&j<rows){const k=i*(rows+1)+j;ix.push(k,k+1,k+rows+1,k+1,k+rows+2,k+rows+1);}
+    }
+    rim.push(i*(rows+1));
   }
+  for(let j=1;j<=rows;j++)rim.push(cols*(rows+1)+j);
+  for(let i=cols-1;i>=0;i--)rim.push(i*(rows+1)+rows);
+  for(let j=rows-1;j>0;j--)rim.push(j);
+  const underside=vertices.length;vertices.push([0,.045,0]);colors.push(shade.r,shade.g,shade.b);
+  for(let j=0;j<rim.length;j++)ix.push(underside,rim[j],rim[(j+1)%rim.length]);
+  faces(g,vertices,ix,'#ffffff').geometry.setAttribute('color',new Float32BufferAttribute(colors,3));
 }
 export function pondIcon(g) {
-  const water=ball(g,[0,.018,0],[.44,.048,.38],'#409eaa',2);
-  water.rotation.y=.3;stone(g,-.32,.17,.11,.08,.11,1,true);
-  const clump=new Group();g.add(clump);clump.position.set(.25,0,-.24);reeds(clump);
-  for(let i=0;i<3;i++) cord(g,[[-.20+i*.07,.061,.03+i*.07],[-.09+i*.07,.066,.04+i*.07],[i*.07,.059,.025+i*.07]],.009,'#a9ded2');
+  const vertices=[],colors=[],ix=[],outline=springs.bean,n=outline.length*2;
+  const rings=[[1.12,.006,'#a5956e'],[1.06,.046,'#ddc894'],[.96,.051,'#e8d39c'],
+    [.89,.032,'#98dcc2'],[.77,.034,'#67ccbf'],[.40,.034,'#2cabb9'],[.03,.034,'#258da9']];
+  for(const [i,[scale,y,hex]] of rings.entries()){
+    const tone=new Color(hex);
+    for(let j=0;j<n;j++){
+      const a=j*tau/n,k=Math.floor(j/2),r=(j%2?(outline[k]+outline[(k+1)%outline.length])/2:outline[k])*scale;
+      vertices.push([r*Math.cos(a),y+(i<3?.009*Math.cos(3*a):0),r*Math.sin(a)]);
+      colors.push(tone.r,tone.g,tone.b);
+      if(i){
+        const p=i*n+j,q=i*n+(j+1)%n;
+        ix.push(p-n,p,q-n,q-n,p,q);
+      }
+    }
+  }
+  const cap=(rings.length-1)*n;
+  for(let i=1;i<n-1;i++)ix.push(cap,cap+i+1,cap+i);
+  faces(g,vertices,ix,'#ffffff').geometry.setAttribute('color',new Float32BufferAttribute(colors,3));
+  stone(g,-.30,.18,.105,.072,.102,.8,true);stone(g,-.22,.21,.053,.04,.055,1);
+  const clump=new Group();g.add(clump);clump.position.set(.26,.019,-.22);clump.scale.setScalar(.75);reeds(clump);
+  for(const [x,z,len] of [[-.13,-.04,.16],[.05,-.12,.105],[.15,.074,.08]]){
+    cord(g,[[x,.038,z],[x+len*.43,.038,z+.012],[x+len,.038,z+.004]],.005,'#b7ede0');
+  }
 }

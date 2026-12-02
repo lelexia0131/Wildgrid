@@ -35,6 +35,16 @@ test('chapter arrows follow the data order, with correct boundaries and real SVG
   assert.doesNotMatch(render(null), /journal-chapter-arrow/);
 });
 
+test('the diary overview and all four chapters display their original landscapes', () => {
+  for (const page of [0, 1]) {
+    assert.match(render(null, completed, 'zh', page), /data-scene="diary"[^>]*><img src="[^"]*camp-diary\.webp"/);
+  }
+  for (let chapter = 0; chapter < 3; chapter++) {
+    assert.match(render(chapter), new RegExp(`class="journal-chapter-background" src="[^"]*backgrounds/chapter-${chapter}\\.svg"`));
+  }
+  assert.match(render(3), /<svg class="journal-chapter-background cloudsea-background"/);
+});
+
 test('locked chapters retain a disabled arrow and existing level unlocks', () => {
   assert.match(render(0, []), /<button[^>]*journal-chapter-next[^>]*disabled/);
   assert.doesNotMatch(render(0, [15]), /<button[^>]*journal-chapter-next[^>]*disabled/);

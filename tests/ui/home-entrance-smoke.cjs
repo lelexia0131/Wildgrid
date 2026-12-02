@@ -41,21 +41,21 @@ app.whenReady().then(async () => {
       await win.loadFile(path.join(root, 'dist', 'index.html'));
       await js(`new Promise(resolve => requestAnimationFrame(resolve))`);
       assert.equal(await js(`document.querySelector('.camp-title').getAttribute('aria-label')`), language === 'zh' ? '野格' : 'WILDGRID');
-      assert.deepEqual(await js('window.initialOpacities'), [0, 0, 0, 0], `${language}: no first-frame flash`);
+      assert.deepEqual(await js('window.initialOpacities'), [0, .85, 0, 0], `${language}: the panorama is visible on entry`);
       const frames = await js(`(() => {
         return [0, 225, 450, 825, 1200, 1425, 1650].map(time => {
           for (const animation of window.entranceAnimations) animation.currentTime = time;
           return window.entranceElements.map(element => Number(getComputedStyle(element).opacity));
         });
       })()`);
-      assert.deepEqual(frames[0], [0, 0, 0, 0]);
+      assert.deepEqual(frames[0], [0, .85, 0, 0]);
       assert.ok(frames[1][0] > 0 && frames[1][0] < 1);
-      assert.deepEqual(frames[1].slice(1), [0, 0, 0]);
-      assert.deepEqual(frames[2], [1, 0, 0, 0], 'island stays hidden until title finishes');
+      assert.deepEqual(frames[1].slice(1), [.85, 0, 0]);
+      assert.deepEqual(frames[2], [1, .85, 0, 0], 'title settles over the panorama');
       assert.equal(frames[3][0], 1);
-      assert.ok(frames[3][1] > 0 && frames[3][1] < 1);
+      assert.ok(frames[3][1] > .85 && frames[3][1] < 1);
       assert.deepEqual(frames[3].slice(2), [0, 0]);
-      assert.deepEqual(frames[4], [1, 1, 0, 0], 'buttons stay hidden until the whole island finishes');
+      assert.deepEqual(frames[4], [1, 1, 0, 0], 'buttons appear after the panorama fade');
       assert.deepEqual(frames[5].slice(0, 2), [1, 1]);
       assert.ok(frames[5][2] > 0 && frames[5][2] < 1);
       assert.deepEqual(frames[6], [1, 1, 1, 1]);
@@ -83,7 +83,7 @@ app.whenReady().then(async () => {
     await js(`new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)))`);
     assert.deepEqual(await js('window.entranceElements.map(element => Number(getComputedStyle(element).opacity))'), [1, 1, 1, 1]);
     assert.equal(await js('document.getAnimations().length'), 0);
-    console.log('PASS: bilingual first paint, strict title/island/button sequence, whole-island animation, rerenders, return navigation and reduced motion.');
+    console.log('PASS: bilingual first paint, panorama and button entrance, rerenders, return navigation and reduced motion.');
     clearTimeout(deadline); app.exit(0);
   } catch (error) {
     console.error(error); clearTimeout(deadline); app.exit(1);

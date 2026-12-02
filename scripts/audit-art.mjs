@@ -6,7 +6,7 @@ import sharp from 'sharp';
 
 const walk = dir => readdirSync(dir, { withFileTypes: true }).flatMap(entry => entry.isDirectory() ? walk(join(dir, entry.name)) : [join(dir, entry.name)]);
 const images = walk('src/assets').filter(file => /\.(svg|png|webp|jpe?g)$/.test(file));
-const reused = /(?:backgrounds\/(?:home-woodland(?:-portrait)?|camp-diary|wilderness-survival)\.webp|survival-badges\/)/;
+const reused = /(?:backgrounds\/(?:camp-diary|wilderness-survival)\.webp|survival-badges\/)/;
 const assets = [];
 for (const file of images) {
   const name = file.replaceAll('\\', '/'), bytes = readFileSync(file);
@@ -33,7 +33,6 @@ const modelLibraries = walk('src/assets/3d').filter(file => file.endsWith('.glb'
 const retainedSvg = {
   'src/ui/components/Art.tsx': 'State-dependent facility footprints and roof construction',
   'src/ui/components/Blueprint.tsx': 'Current level, clues and placements',
-  'src/ui/components/HeroArt.tsx': 'External image coordinate stage and animated water dash',
   'src/ui/components/TutorialOverlay.tsx': 'Dynamic spotlight and correct/incorrect placement demonstration; artwork uses external images',
 };
 const packagingAssets = [];

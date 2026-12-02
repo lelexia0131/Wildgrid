@@ -9,7 +9,7 @@
 .display-settings label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
 .display-settings select { font: inherit; background: #faf7e9; color: #415848; border: 1px solid #c6c9b6; border-radius: 6px; padding: 4px 7px; }
 .render-status { color: #755837; font-size: 12px; margin: 6px 0 0; }
-.model-icon, .model-hero, .model-cover, .model-chapter { object-fit: contain; }
+.model-icon, .model-hero { object-fit: contain; }
 .camp-canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 [data-renderer="3d"] .board {
   position: absolute; left: 0; top: 0; transform-origin: 0 0;

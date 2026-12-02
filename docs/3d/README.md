@@ -1,20 +1,25 @@
-# 野格 · 微缩营地
+# 野格 · 护林营地
 
-每次进入关卡默认打开实景营地。点“平面规划”可切换到方便数格和摆放的棋盘，两种视图共享对局。第一关在玩家实际棋盘上先示范、再引导手动切换。图纸使用平面图案。居中的首页封面使用同一批模型预渲染的循环动图，系统开启减少动态效果时显示静帧。
+建筑、地貌、渲染和复拍标准见[护林营地美术规范](art-direction.md)。[关卡全景](previews/ranger-clearing.webp) · [木屋近景](previews/ranger-details.webp) · [转向观察](previews/ranger-reverse.webp)
+
+每次进入关卡默认打开实景营地。点“平面规划”可切换到方便数格和摆放的棋盘，两种视图共享对局。第一关在玩家实际棋盘上先示范、再引导手动切换。图纸使用平面图案。首页的全屏营地由同一批模型渲染。横屏把木屋留在中右部，竖屏采用更高的独立镜位，同时容纳桥、帐篷、木屋和瞭望塔。系统开启减少动态效果时显示静帧。[横屏首页](previews/home-panorama.webp) · [竖屏首页](previews/home-portrait.webp)
 
 ## 改模型与美术
 
 | 内容 | 维护位置 |
 | --- | --- |
-| 帐篷、木屋、瞭望塔、野餐桌、餐车、电塔、泳池、篝火、气球、飞艇、风筝 | [设施建模](../../scripts/art-3d/facilities.mjs) |
-| 针阔叶树、苹果树、梨树、白桦、垂柳、花草与林下装饰 | [自然物建模](../../scripts/art-3d/nature.mjs)，[模型近景](previews/exterior-flora.webp) |
-| 岩石的扫描源、减面和卡通色调 | [原始扫描](rock-moss-source.glb)，[转换脚本](../../scripts/art-3d/build-rocks.mjs) |
+| 四种营帐、L 形木屋与地面设施 | [帐布和支架](../../scripts/art-3d/canvas-camps.mjs)，[护林站](../../scripts/art-3d/ranger-lodge.mjs)，[其他地面设施](../../scripts/art-3d/trail-facilities.mjs) |
+| 气球、飞艇、螺旋桨与风筝 | [天空设施](../../scripts/art-3d/sky-facilities.mjs) |
+| 针阔叶树、果树、白桦、垂柳、花草与林下装饰 | [自然物建模](../../scripts/art-3d/nature.mjs)，[枝干与冠团](../../scripts/art-3d/broadleaf.mjs) |
+| 长椅、背包、果筐、柴捆、蕨丛和风铃草 | [营地物件](../../scripts/art-3d/camp-props.mjs)，[鸟种与物件近景](previews/camp-birds-and-props.webp) |
+| 燕子、喜鹊、加拿大雁和大蓝鹭 | [燕子体型](../../scripts/art-3d/nature.mjs)，[鸟体与翼形](../../scripts/art-3d/birds.mjs)，[飞行与出场时间](../../src/ui/board3d/birds.ts) |
+| 六组原创岩体、坡脚和矿物纹理 | [岩体生成器](../../scripts/art-3d/build-rocks.mjs) |
 | 各关的外景地貌、配色、植被、水岸和山坡 | [关卡外景](../../src/ui/board3d/countryside.ts)，[景观生成](../../src/ui/board3d/landscape.ts)，[地表网格](../../src/ui/board3d/terrainMesh.ts) |
 | 光照、材质、镜头、动效与 GPU 生命周期 | [渲染层](../../src/ui/board3d) |
 | 实际随游戏分发的模型、材质及渲染图 | [游戏资源](../../src/assets/3d) |
 | 构图参考与原始 ZIP | [参考包](references)，两张参考图片只供内部比对 |
 
-每格边长为 1，Y 向上，列向 +X，行向 +Z。设施原点是未旋转占格外接矩形的水平中心，地面在 Y=0。顺时针旋转对应绕 Y 转 −90°。足迹和旋转的唯一来源是 Engine 的 `offsets`。多格木屋及帐篷沿同一条连续屋脊转折。野餐桌的长凳和桌体覆盖双格中的一部分，两格都参与原来的规则判定。
+每格边长为 1，Y 向上，列向 +X，行向 +Z。设施原点是未旋转占格外接矩形的水平中心，地面在 Y=0。顺时针旋转对应绕 Y 转 −90°。足迹和旋转的唯一来源是 Engine 的 `offsets`。木屋的正厅和侧翼分别沿 L 形的两边设置，空出的第四格可有其他地形。野餐桌的长凳和桌体覆盖双格中的一部分，两格都参与原来的规则判定。
 
 用 Node.js 22+ 和本地安装的 Chrome，在项目根目录执行以下命令。也可设置 `WILDGRID_BROWSER_CHANNEL=msedge` 选用 Edge。素材处理读取本地源文件。
 
@@ -24,11 +29,11 @@ npm run art:3d
 npm run dev
 ```
 
-`art:3d` 导出本地 GLB、烘焙材质并在真实 WebGL 中渲染 68 张透明设施及地形视图、60 张地图预览和 5 张场景插画。手册和图纸中的多格图使用同一模型的正俯视图，设施卡片使用斜俯视角。发布包从 `dist/` 取材。可编辑源、研究记录、原始参考图和验收图片都位于发行资源树以外。
+`art:3d` 导出本地 GLB、烘焙材质并在真实 WebGL 中渲染 68 张透明设施及地形视图、沙盒场景和首页全景。手册中的多格示例使用同一模型的正俯视图，设施卡片使用斜俯视角。通关图纸沿用平面符号。发布包从 `dist/` 取材。可编辑源、研究记录、原始参考图和验收图片都位于发行资源树以外。
 
-单独重新生成 48 帧封面动图可运行 `node scripts/art-3d/build-art.mjs --cover`。首页播放本地 WebP，进入关卡时再加载实时三维渲染器。
+单独重新生成横竖屏封面（横屏静帧 1920 × 1080、动图 1440 × 810；竖屏静帧 900 × 1600、动图 720 × 1280；动图各 48 帧）可运行 `node scripts/art-3d/build-art.mjs --cover`。首页播放本地 WebP，进入关卡时再加载实时三维渲染器。手绘树冠、建筑轮廓与模型缩略图使用同一套材质。[实景画面](previews/ranger-windows.webp) · [美术与实物参考](sources.md)
 
-苹果树和梨树种在林缘或草甸，湿岸分布垂柳与白桦，林下和路旁点缀苔木、蘑菇、树桩与路标。地面和云海实景偶尔会有小群燕子拍翅、滑翔经过。飞鸟与外景装饰都位于玩法层之外，减少动态效果时停用飞鸟。可查看[第 24 关最远镜头](previews/day24-exterior.webp)与[燕群飞过的实景片段](previews/swallow-flight.webp)。
+果筐出现在苹果树附近，长椅、背包和柴捆落在小径旁的干燥平地。地面和云海都可能遇到 1～6 只鸟，部分飞行由两个鸟种错开高度和队形经过。首次出现以及相邻两次开场的间隔分别随机取 30～120 秒，只累计可见且允许动态效果的游玩时间。飞鸟与装饰共用真实地形高度，飞行前采样树冠，飞行中在预先计算的航线上插值。[模型对照](previews/camp-style-comparison.webp) · [混合鸟群实录](previews/mixed-flight.mp4)
 
 外景小径从棋盘边缘的空地出发。溪流两侧有足够干岸才架桥，桥头与末块木板共用标高。湖湾小径沿岸转向观景点，树木、倒木与路标在铺好的通道外落地。路面、地形找坡和装饰避让使用[同一条路径](../../src/ui/board3d/footpath.ts)。[桥头和沿岸小径俯视实拍](previews/camp-paths.webp)。
 

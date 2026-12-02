@@ -1,6 +1,7 @@
 import * as T from 'three';
 import type { landscape, Quality } from './landscape';
 import { noise } from './landscape';
+import { trailPaving } from './trailPaving';
 
 type Landscape = ReturnType<typeof landscape>;
 function groundedObjects(land:Landscape,pos:number[],faces:number[],start:number){
@@ -35,12 +36,17 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
   sample.push(size,size+.07,size+.20,size+.39);
   const stride=sample.length,segments=stride-1;
   const positions:number[]=[],colors:number[]=[],uv:number[]=[],indices:number[]=[],rim:number[]=[];
-  const tint=new T.Color(), grass=new T.Color('#dbedbc'), sand=new T.Color('#f6dfaf'), mist=new T.Color('#c2dbe2');
+  const shoreDistance:number[]=[];
+  const tint=new T.Color(), grass=new T.Color('#8ec96b'), mist=new T.Color('#c2dbe2');
+  const leafLitter=new T.Color('#658f60'),scree=new T.Color('#b4b89a');
+  function blendGroundCover(x:number,z:number){
+    const cover=land.groundCover(x,z);
+    tint.lerp(cover>0?leafLitter:scree,Math.abs(cover));
+  }
   const {palette,form}=land.country;
   const highland=new T.Color(palette.rock),valley=new T.Color(palette.land),grassland=new T.Color(palette.shade);
-  const turfColor={brook:'#90c5a8',cove:'#b2d6b6',meadow:'#e4c689',grove:'#84ae88',bluff:'#b1bdba',cloudbank:'#a4c3c4'};
-  valley.lerp(new T.Color(sky?'#93b4bc':turfColor[form]),.66);
-  const bankSand=new T.Color(palette.sand);
+  const turfColor={brook:'#78bd86',cove:'#86c98a',meadow:'#a0c56c',grove:'#78b774',bluff:'#96ba93',cloudbank:'#8ec2a1'};
+  valley.lerp(new T.Color(sky?'#93b4bc':turfColor[form]),.87);
   const extent=size+.78, origin=-.39;
   for(let j=0;j<=segments;j++) for(let i=0;i<=segments;i++){
     let x=sample[i],z=sample[j];
@@ -54,8 +60,9 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
     const y=height(x,z), distance=shore(x,z);
     positions.push(x,y,z);uv.push(x*.85,z*.85);
     tint.copy(sky?mist:grass);
-    if(!sky)tint.lerp(sand,T.MathUtils.clamp((.10-distance)*7,0,1));
-    const shade=1+.062*Math.sin(x*2.7+seed)*Math.cos(z*2.1)+.043*noise(seed,j,i);
+    if(!sky)blendGroundCover(x,z);
+    shoreDistance.push(distance);
+    const shade=1+.034*Math.sin(x*2.7+seed)*Math.cos(z*2.1);
     colors.push(tint.r*shade,tint.g*shade,tint.b*shade);
     if(i<segments&&j<segments){const a=j*stride+i;indices.push(a,a+stride,a+1,a+1,a+stride,a+stride+1);}
   }
@@ -67,7 +74,8 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
   if(land.surround){
     let prior=rim;
     // A single opaque mesh continues through the visible valley out to the fog horizon.
-    const expansion=[...Array.from({length:30},(_,i)=>(i+1)*.16),
+    const nearSteps=quality==='high'?48:30;
+    const expansion=[...Array.from({length:nearSteps},(_,i)=>(i+1)*4.8/nearSteps),
       ...Array.from({length:15},(_,i)=>4.8+(i+1)*.36),11.5,13,15,18,22,28,36,47,62,82];
     for(const distance of expansion){
       const next:number[]=[];
@@ -77,13 +85,14 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
         next.push(positions.length/3);
         const y=height(x,z);
         positions.push(x,y,z);uv.push(x*.85,z*.85);
+        shoreDistance.push(shore(x,z));
         const patch=.5+.5*Math.sin(x*.51+Math.sin(z*.38)+seed)*Math.cos(z*.37-x*.16);
         if(sky)tint.copy(mist).lerp(highland,T.MathUtils.smoothstep(y,-2.8,1.2)*(.52+patch*.25));
         else{
           tint.copy(grass).lerp(valley,T.MathUtils.smoothstep(distance,0,2));
-          tint.lerp(grassland,patch*.43*T.MathUtils.smoothstep(distance,.25,2.2));
+          tint.lerp(grassland,patch*.20*T.MathUtils.smoothstep(distance,.25,2.2));
           tint.lerp(highland,T.MathUtils.smoothstep(distance,form==='bluff'?2:5,17)*(.45+patch*.37));
-          tint.lerp(bankSand,T.MathUtils.clamp((.25-shore(x,z))*3.5,0,1));
+          if(distance<1)blendGroundCover(x,z);
         }
         const shade=.99+.055*Math.sin(x*.91+seed)*Math.cos(z*.63);
         colors.push(tint.r*shade,tint.g*shade,tint.b*shade);
@@ -95,6 +104,7 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
   const geometry=new T.BufferGeometry();
   geometry.setAttribute('position',new T.Float32BufferAttribute(positions,3));
   geometry.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+  geometry.setAttribute('shoreDistance',new T.Float32BufferAttribute(shoreDistance,1));
   geometry.setAttribute('uv',new T.Float32BufferAttribute(uv,2));geometry.setIndex(indices);geometry.computeVertexNormals();
   // A continuous mask keeps the path intact even on the coarsest hillside triangles.
   const bounds=land.path?.bounds??{xmin:0,xmax:1,zmin:0,zmax:1};
@@ -128,43 +138,58 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
     shader.uniforms.granite={value:granite};shader.uniforms.boardWidth={value:size};
     shader.uniforms.rockSlope={value:form==='bluff'?.065:.13};
     shader.uniforms.trailMap={value:trailMap};shader.uniforms.trailBounds={value:new T.Vector4(bounds.xmin,bounds.zmin,width,depth)};
-    shader.vertexShader='varying vec3 soilPosition; varying vec3 soilNormal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsoilPosition=position;soilNormal=normal;');
-    shader.fragmentShader='uniform sampler2D granite,trailMap; uniform vec4 trailBounds; uniform float boardWidth,rockSlope; varying vec3 soilPosition,soilNormal;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
-      #include <map_fragment>
+    shader.uniforms.gridSeam={value:showGrid?1:0};
+    shader.vertexShader='attribute float shoreDistance; varying float shore; varying vec3 soilPosition,soilNormal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsoilPosition=position;soilNormal=normal;shore=shoreDistance;');
+    shader.fragmentShader='uniform sampler2D granite,trailMap; uniform vec4 trailBounds; uniform float boardWidth,rockSlope,gridSeam; varying float shore; varying vec3 soilPosition,soilNormal;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       vec2 p=soilPosition.xz;float verge=max(max(-p.x,-p.y),max(p.x-boardWidth,p.y-boardWidth));
+      float grain=dot(diffuseColor.rgb,vec3(.22,.67,.11));
+      float fieldTone=sin(p.x*.92+1.4*sin(.73*p.y))*cos(.64*p.y+sin(.35*p.x));
+      float clover=sin(p.y*4.5+1.3*sin(3.*p.x))*cos(p.x*3.+.8*cos(3.*p.y));
+      diffuseColor.rgb=vColor.rgb*(.67+.64*grain+.16*fieldTone+.045*clover);
+      diffuseColor.rgb+=vec3(.040,.012,-.014)*fieldTone;
       vec3 gn=normalize(soilNormal);
       float slope=1.-abs(gn.y)+.035*sin(soilPosition.y*5.7+p.x*.83-p.y*.36);
       float facet=smoothstep(rockSlope,rockSlope+.29,slope)*smoothstep(.6,1.8,verge);
       vec3 stone=texture2D(granite,vec2(p.x*.40+p.y*.35,soilPosition.y*.8+p.y*.16)).rgb;
       diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.77,.85,.83),smoothstep(9.,34.,verge)*.30);
       diffuseColor.rgb=mix(diffuseColor.rgb,stone,facet);
+      float grains=texture2D(granite,p*1.5).r;
+      float lip=shore+.018*sin(15.*p.x+6.*p.y)+.015*cos(13.*p.y);
+      float sandbar=.50+.42*sin(2.7*p.x+sin(2.1*p.y))*cos(2.0*p.y);
+      vec3 silt=mix(vec3(.26,.21,.13),vec3(.62,.45,.27),smoothstep(-.055,.073,lip));
+      silt*=.88+.33*grains;
+      diffuseColor.rgb=mix(silt,diffuseColor.rgb,smoothstep(.02+.04*sandbar,.055+.115*sandbar,lip));
       float pathMix=texture2D(trailMap,(p-trailBounds.xy)/trailBounds.zw).r;
-      float grit=texture2D(granite,p*1.6).r;
-      vec3 soil=mix(vec3(.42,.28,.16),vec3(.76,.57,.35),smoothstep(.12,.70,grit));
-      diffuseColor.rgb=mix(diffuseColor.rgb,soil,smoothstep(.06,.96,pathMix)*(.74+.15*grit));
+      vec3 soil=mix(vec3(.43,.275,.145),vec3(.71,.49,.27),pathMix)*(.84+.33*grains);
+      diffuseColor.rgb=mix(diffuseColor.rgb,soil,smoothstep(.04,.84,pathMix));
       vec2 edges=.5-abs(fract(p)-.5);float seam=min(edges.x,edges.y);
       float interior=1.-step(0.001,verge);
-      diffuseColor.rgb*=1.-.23*interior*(1.-smoothstep(.004,.030,seam));
-      float dapple=sin(p.x*1.7+sin(p.y*.96)*1.6)*cos(p.y*1.64-p.x*.32);
-      diffuseColor.rgb*=1.+.085*dapple+.045*sin(p.x*7.+p.y*4.)*sin(p.y*3.);
+      diffuseColor.rgb*=1.-.13*gridSeam*interior*(1.-smoothstep(.002,.017,seam));
     `);
   };
   const sod=new T.Mesh(geometry,surfaceMaterial);
   sod.renderOrder=-2;
   sod.receiveShadow=true;group.add(sod);
-  // Short, tapered blades give the cut turf a real silhouette along the grooves and banks.
+  const paving=trailPaving(land);
+  if(paving)group.add(paving);
+  // Fold each tuft around a raised midrib so its tips and shaded face survive a camera turn.
   if(!sky && quality!=='low'){
     const blades:number[]=[],paint:number[]=[],normals:number[]=[],faces:number[]=[];
-    const density=quality==='high'?106:41,root=new T.Color('#9aa34f'),tip=new T.Color('#d5c971');
-    for(let r=-1;r<=size;r++)for(let c=-1;c<=size;c++)for(let i=0;i<density;i++){
+    const density=quality==='high'?7:3,root=new T.Color('#719e60'),tip=new T.Color('#b6cf7b');
+    const margin=land.surround?3:0;
+    for(let r=-margin;r<size+margin;r++)for(let c=-margin;c<size+margin;c++)for(let i=0;i<density;i++){
       const x=c+noise(seed,r,c,i*7+1),z=r+noise(seed,r,c,i*7+2);
-      if(x<-.26||z<-.26||x>size+.26||z>size+.26||shore(x,z)<.035)continue;
-      const a=noise(seed,r,c,i*7+3)*Math.PI*2,dx=Math.cos(a),dz=Math.sin(a);
-      const y=height(x,z)-.002,w=.0035+.003*noise(seed,r,c,i*7+4),h=.021+.031*noise(seed,r,c,i*7+5),k=blades.length/3;
-      blades.push(x-dz*w,y,z+dx*w,x+dz*w,y,z-dx*w,x+.010*dx+dz*w*.54,y+h*.56,z+.010*dz-dx*w*.54,x+.023*dx,y+h,z+.023*dz);
-      faces.push(k,k+1,k+2,k,k+2,k+3);
-      const v=.83+.22*noise(seed,r,c,i*7+6);
-      for(const col of [root,root,tip,tip]){paint.push(col.r*v,col.g*v,col.b*v);normals.push(.1*dx,.99,.1*dz);}
+      if(shore(x,z)<.095 || (land.path?.paint(x,z)??0)>.08)continue;
+      const direction=noise(seed,r,c,i*7+3)*Math.PI*2;
+      const s=.65+.6*noise(seed,r,c,i*7+4),y=height(x,z)-.006;
+      for(let leaf=0;leaf<3;leaf++){
+        const a=direction+leaf*2.2,dx=Math.cos(a),dz=Math.sin(a),w=.014*s,l=(.045+leaf*.006)*s;
+        const h=(.054-leaf*.007)*s,k=blades.length/3;
+        blades.push(x-dz*w,y,z+dx*w,x+dz*w,y,z-dx*w,x+l*.19*dx,y+h*.55,z+l*.19*dz,x+l*dx,y+h,z+l*dz);
+        faces.push(k,k+2,k+3,k+2,k+1,k+3);
+        for(const col of [root,root,tip,tip])paint.push(col.r,col.g,col.b);
+        normals.push(-.35*dz,.87,.35*dx,.35*dz,.87,-.35*dx,.14*dx,.98,.14*dz,.22*dx,.96,.22*dz);
+      }
     }
     const turf=new T.BufferGeometry();turf.setAttribute('position',new T.Float32BufferAttribute(blades,3));
     turf.setAttribute('color',new T.Float32BufferAttribute(paint,3));turf.setAttribute('normal',new T.Float32BufferAttribute(normals,3));turf.setIndex(faces);
@@ -177,7 +202,7 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
   }
 
   const walls:number[]=[],wallColors:number[]=[],wallFaces:number[]=[];
-  const layers=sky?['#bfd4d7','#a1bdc4','#8ea9ae','#889e9e']:['#91a261','#a79569','#917857','#735d49'];
+  const layers=sky?['#bfd4d7','#a1bdc4','#8ea9ae','#889e9e']:['#819a54','#b98959','#a57551','#725345'];
   for(let i=0;i<(land.surround?0:rim.length);i++){
     const k=rim[i]*3,x=positions[k],z=positions[k+2];
     for(let j=0;j<4;j++){
@@ -220,31 +245,34 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
     surface.setAttribute('depth',new T.Float32BufferAttribute(depths,1));
     const water=new T.ShaderMaterial({fog:true,uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),time},vertexShader:`
       #include <fog_pars_vertex>
-      attribute float depth; varying vec2 lake; varying float bank; varying vec3 eye;
-      void main(){lake=position.xz;bank=depth;eye=cameraPosition-position;
-        vec4 mvPosition=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*mvPosition;
+      uniform float time; attribute float depth; varying vec2 lake; varying float bank; varying vec3 eye;
+      void main(){lake=position.xz;bank=depth;
+        vec3 point=position;
+        point.y+=.007*smoothstep(.025,.18,depth)*sin(lake.x*5.+lake.y*3.-time*.86);
+        eye=cameraPosition-(modelMatrix*vec4(point,1.)).xyz;
+        vec4 mvPosition=modelViewMatrix*vec4(point,1.);gl_Position=projectionMatrix*mvPosition;
         #include <fog_vertex>
       }
     `,fragmentShader:`
       #include <fog_pars_fragment>
       uniform float time; varying vec2 lake; varying float bank; varying vec3 eye;
       void main(){
-        vec2 p=lake+vec2(.035*sin(lake.y*8.+time*.53),.046*cos(lake.x*5.-time*.38));
-        float w=sin(p.y*31.+p.x*6.+time*.92+sin(p.x*9.+time*.3)*.8);
-        float crossWave=sin(p.x*18.-p.y*7.-time*.73);
-        vec3 n=normalize(vec3(.082*crossWave,1.,.14*w));
+        vec2 p=lake+vec2(.07*sin(lake.y*2.+time*.32),.06*cos(lake.x*3.-time*.38));
+        float swell=sin(p.y*11.+p.x*3.-time*1.15+1.5*sin(p.x*3.+time*.38));
+        float capillary=sin(p.x*8.-p.y*5.+time*.81);
+        vec3 n=normalize(vec3(.070*capillary,1.,.12*swell));
         vec3 view=normalize(eye),h=normalize(view+normalize(vec3(-.55,.78,.3)));
-        float fresnel=.09+.45*pow(1.-max(dot(n,view),0.),3.);
-        float lines=1.-smoothstep(.0,.15,abs(w+crossWave*.64));
-        float shore=1.-smoothstep(.0,.037,bank);
-        vec3 color=mix(vec3(.22,.71,.57),vec3(.037,.36,.44),smoothstep(.0,.40,bank));
-        color=mix(color,vec3(.69,.89,.83),fresnel+.037*w);
-        color+=vec3(.13,.17,.13)*lines*(.3+.7*(1.-smoothstep(.14,.4,bank)));
-        color+=vec3(.86,.74,.46)*pow(max(dot(n,h),0.),100.)+vec3(.17,.17,.105)*shore;
-        vec2 glintCell=floor(lake*4.), local=fract(lake*4.)-.5;
-        float twinkle=pow(max(0.,sin(dot(glintCell,vec2(2.34,4.27))+time*1.18)),20.);
-        float spark=max(exp(-abs(local.x)*145.-abs(local.y)*19.),exp(-abs(local.y)*136.-abs(local.x)*20.));
-        color+=vec3(1.,.95,.72)*twinkle*spark*smoothstep(.035,.14,bank);
+        float fresnel=.045+.55*pow(1.-max(dot(n,view),0.),3.);
+        float contour=bank+.007*swell;
+        vec3 color=mix(vec3(.35,.70,.48),vec3(.053,.50,.48),smoothstep(-.01,.14,contour));
+        color=mix(color,vec3(.028,.29,.47),smoothstep(.12,.51,contour));
+        float shoal=(1.-smoothstep(.04,.27,bank))*smoothstep(.65,1.,sin(26.*p.x+2.3*sin(p.y*12.-time*.55))*swell);
+        color+=vec3(.12,.13,.07)*shoal;
+        float ripple=pow(max(0.,swell),22.)*pow(max(0.,capillary),6.);
+        float foam=(1.-smoothstep(.005,.019,abs(contour-.022)))*(.15+.85*smoothstep(-.2,.7,capillary));
+        color=mix(color,vec3(.57,.83,.91),fresnel);
+        color=mix(color,vec3(.70,.94,.88),.115*ripple+.21*foam);
+        color+=vec3(.18,.22,.22)*pow(max(dot(n,h),0.),68.);
         gl_FragColor=vec4(color,1.);
         #include <tonemapping_fragment>
         #include <colorspace_fragment>

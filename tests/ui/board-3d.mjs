@@ -5,7 +5,7 @@ import { openBrowser } from '../../scripts/art-3d/browser.mjs';
 import { encodeMap, getLevelById } from '../../src/engine/index.ts';
 
 const solutions=JSON.parse(await readFile(new URL('../../src/game-data/solutions.json',import.meta.url),'utf8'));
-const out=new URL(process.env.WILDGRID_3D_PREVIEWS || '../../docs/3d/previews/',import.meta.url);
+const out=new URL(process.env.WILDGRID_3D_PREVIEWS || '../../.desktop-smoke/board-3d/',import.meta.url);
 await mkdir(out,{recursive:true});
 const session=await openBrowser(),errors=[],measurements=[];
 const ready=page=>page.locator('.camp-canvas[data-ready="true"]').waitFor();

@@ -1,6 +1,7 @@
 import { offsets } from '../../engine';
 import { countryside, smooth } from './countryside';
 import { campFootpath } from './footpath';
+import springProfiles from '../../assets/3d/spring-profiles.json';
 import type { BoardLayer, Cell, Level, Piece, Placement, Status } from '../../engine';
 
 export interface BoardView {
@@ -41,7 +42,10 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
   const kind = (r: number, c: number) => !sky && r >= 0 && c >= 0 && r < size && c < size ? terrain.get(r * size + c) : undefined;
   const seed = level.id ^ size * 179;
   const rand = (r: number, c: number, salt: number) => noise(seed, r, c, salt);
+  const springs:{x:number;z:number;angle:number;profile:number[]}[]=[];
+  const profiles=Object.values(springProfiles);
   const basins: { x: number; z: number; w: number; d: number; radius: number }[] = [];
+  const outlets:{x:number;z:number;dx:number;dz:number;length:number;span:number;joinsRiver:boolean}[]=[];
   const country=countryside(level,seed);
   const objects: ModelInstance[] = [];
   const add = (model: string, x: number, z: number, angle = 0, scale = 1, y = .012) => objects.push({ model, x, z, angle, scale, y });
@@ -49,17 +53,18 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
     const type = kind(r, c), x = c + .5, z = r + .5;
     const angle = rand(r,c,3) * Math.PI * 2;
     if (type === 'water') {
-      basins.push({ x, z, w: .42 + .043 * rand(r,c,4), d: .42 + .043 * rand(r,c,5), radius: .20 + .12 * rand(r,c,6) });
+      const sides = [[0,1],[1,0],[0,-1],[-1,0]].filter(([dx,dz]) => kind(r+dz,c+dx) !== type);
+      if(sides.length===4)springs.push({x,z,angle,profile:profiles[Math.floor(rand(r,c,6)*profiles.length)]});
+      else basins.push({ x:x+.034*Math.sin(angle), z:z+.034*Math.cos(angle), w:.413+.054*rand(r,c,4), d:.413+.054*rand(r,c,5), radius:.22+.16*rand(r,c,6) });
       if (kind(r,c+1) === type) basins.push({ x:x+.5, z, w:.43, d:.425, radius:.11 });
       if (kind(r+1,c) === type) basins.push({ x, z:z+.5, w:.425, d:.43, radius:.11 });
       if(kind(r,c+1)===type&&kind(r+1,c)===type&&kind(r+1,c+1)===type)
         basins.push({x:x+.5,z:z+.5,w:.28,d:.28,radius:.16});
-      if (quality !== 'low') {
-        const side = [[0,1],[1,0],[0,-1],[-1,0]].filter(([dx,dz]) => kind(r+dz,c+dx) !== type);
-        if (side.length) {
-          const [dx,dz] = side[Math.floor(rand(r,c,7)*side.length)];
-          add('reeds', x+dx*.41, z+dz*.41, angle, .64, -.045);
-          add('pebble_'+(c+r)%4, x+dx*.42+dz*.16, z+dz*.42+dx*.16, angle,.60,-.028);
+      if (quality !== 'low' && rand(r,c,16)<.60) {
+        if (sides.length) {
+          const [dx,dz] = sides[Math.floor(rand(r,c,7)*sides.length)];
+          const rush=rand(r,c,17)>.38;
+          add(rush?'reeds':'pebble_'+(c+r)%4, x+dx*.41, z+dz*.41, angle, rush?.64:.80, -.045);
         }
       }
     } else if (type) {
@@ -67,19 +72,13 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
       const south = Number(kind(r+1,c) === type) - Number(kind(r-1,c) === type);
       const linked = east !== 0 || south !== 0;
       const along = linked ? Math.atan2(east,south) : angle;
-      const variant = type === 'rock' && linked ? (east?0:1) : Math.floor(rand(r,c,8)*(type==='rock'?6:4));
+      const variant = Math.floor(rand(r,c,8)*(type==='rock'?6:4));
       add(type+'_'+variant,x+east*.06,z+south*.06,along,(type==='rock'?.97:.88)+.13*rand(r,c,9));
       if (linked && type==='rock') add('pebble_2',x+east*.43,z+south*.43,angle,1.85);
-      if(type==='rock'){
-        const a=angle+1.1;
-        add('rock_'+(variant+2)%6,x+.28*Math.sin(a),z+.28*Math.cos(a),-a,.43);
-        add('meadow_1',x-.27,z+.24,a,.90);
-      }
       if (type==='rock' && [[0,1],[1,0],[0,-1],[-1,0]].some(([dx,dz])=>kind(r+dz,c+dx)==='forest'))
         add('meadow_0',x+.27,z+.24,angle,1.1);
-    } else if (!sky && quality !== 'low' && rand(r,c,10) < (quality==='high'?.92:.65)) {
-      add('meadow_'+(rand(r,c,11)>.80?1:0),x-.33+rand(r,c,12)*.16,z+.28,angle,.59);
-      if(quality==='high')add('meadow_0',x+.30,z-.35+rand(r,c,10)*.14,angle+.8,.39);
+    } else if (!sky && quality !== 'low' && rand(r,c,10) < (quality==='high'?.25:.16)) {
+      add('meadow_'+(rand(r,c,11)>.80?1:0),x+.30*Math.sin(angle),z+.30*Math.cos(angle),angle,.48);
     }
   }
   for (const cell of (sky ? level.sky?.clouds : level.sky?.anchors) || [])
@@ -89,8 +88,8 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
     const c=[i,size-1,i,0][side],r=[0,i,size-1,i][side], dx=[0,1,0,-1][side],dz=[-1,0,1,0][side];
     const x=c+.5+dx*.73, z=r+.5+dz*.73, v=rand(r,c,40+side), type=kind(r,c);
     const model=sky?'cloud_0':type==='forest'?'forest_'+Math.floor(v*4):type==='rock'?'meadow_0':type==='water'?'reeds':v>.57?'meadow_1':'pebble_1';
-    if(quality!=='low'||i%2===0) add(model,x,z,v*6.28,sky?.34:type==='forest'?.42:type==='rock'?.43:.64+v*.42,-.012);
-    if(!sky && quality!=='low'){
+    if((quality!=='low'||i%2===0) && (sky||v>.50)) add(model,x,z,v*6.28,sky?.34:type==='forest'?.42:type==='rock'?.43:.64+v*.42,-.012);
+    if(!sky && quality!=='low' && v>.84){
       add('meadow_'+(i%3?1:2),x+dz*.26,z+dx*.26,v*4,.87);
       add('pebble_'+(i+side)%4,x+dx*.12+dz*.15,z+dz*.12+dx*.15,v*7,.91+v*.46,-.17);
     }
@@ -98,13 +97,47 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
   function shore(x: number,z: number) {
     let distance = surround&&!sky?Math.min(2,country.river(x,z)):2;
     // Board lakes, their outlets and the sloping banks end within six cells of the clearing.
-    if(country.outside(x,z)<6)for(const b of basins){
-      const dx=Math.abs(x-b.x)-b.w+b.radius, dz=Math.abs(z-b.z)-b.d+b.radius;
-      distance=Math.min(distance, Math.min(Math.max(dx,dz),0)+Math.hypot(Math.max(dx,0),Math.max(dz,0))-b.radius);
+    if(country.outside(x,z)<6){
+      for(const spring of springs){
+        const u=x-spring.x,v=z-spring.z,d=Math.hypot(u,v);
+        if(d-.44>=distance)continue;
+        const n=spring.profile.length;
+        const ray=((Math.atan2(v,u)-spring.angle)/(2*Math.PI)+2)*n;
+        const i=Math.floor(ray),t=ray-i;
+        const radius=spring.profile[i%n]*(1-t)+spring.profile[(i+1)%n]*t;
+        distance=Math.min(distance,d-radius);
+      }
+      for(const b of basins){
+        const dx=Math.abs(x-b.x)-b.w+b.radius, dz=Math.abs(z-b.z)-b.d+b.radius;
+        distance=Math.min(distance, Math.min(Math.max(dx,dz),0)+Math.hypot(Math.max(dx,0),Math.max(dz,0))-b.radius);
+      }
+      for(const outlet of outlets){
+        const {dx,dz,length}=outlet;
+        const along=(x-outlet.x)*dx+(z-outlet.z)*dz, lateral=(x-outlet.x)*dz+(z-outlet.z)*dx;
+        const t=clamp(along,0,length),fraction=t/length;
+        const bend=.29*Math.sin(fraction*Math.PI)*Math.sin(t+seed);
+        const breadth=(.35+outlet.span*.48*Math.max(.10,1-t/2))*(outlet.joinsRiver?1:1-.68*smooth(.35,1,fraction));
+        const radius=Math.min(.17,breadth);
+        const u=Math.max(-along,along-length-.24)+radius,v=Math.abs(lateral-bend)-breadth+radius;
+        distance=Math.min(distance,Math.min(Math.max(u,v),0)+Math.hypot(Math.max(0,u),Math.max(0,v))-radius);
+      }
     }
     return distance+.014*Math.sin(x*13+z*8+seed)*Math.cos(z*9);
   }
   const distanceOutside=country.outside;
+  // Scatter forest litter and stony turf across cell boundaries at the feet of large models.
+  function groundCover(x:number,z:number){
+    let cover=0;
+    const row=Math.floor(z),col=Math.floor(x);
+    for(let r=row-1;r<=row+1;r++)for(let c=col-1;c<=col+1;c++){
+      const type=kind(r,c);
+      if(type!=='rock' && type!=='forest')continue;
+      const dx=x-c-.5,dz=z-r-.5,radius=.66+.09*rand(r,c,37);
+      const weight=1-smooth(.08,radius,Math.hypot(dx,dz));
+      if(weight>Math.abs(cover))cover=type==='forest'?weight:-weight;
+    }
+    return cover;
+  }
   const waterLevel=(x:number,z:number)=>-.051-(surround?.33*smooth(.30,1.95,distanceOutside(x,z)):0);
   const naturalHeight = (x:number,z:number) => {
     if(sky){
@@ -112,11 +145,12 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
       const cloudTop=-2.12+.21*Math.sin(x*.67+Math.sin(z*.49+seed))+.16*Math.cos(z*.74-x*.39);
       return Math.max(cloudTop,-3.70+country.relief(x,z)*.96);
     }
-    const outside=distanceOutside(x,z),bank=shore(x,z),dry=clamp((bank+.12)/.19,0,1);
+    const outside=distanceOutside(x,z),bank=shore(x,z),dry=smooth(-.17,.12,bank);
     const hill=surround?country.relief(x,z)*(1-.94*smooth(.35,1.1,outside)*(1-smooth(0,1.3,bank))):0;
     const edge=Math.min(Math.abs(x-Math.round(x)),Math.abs(z-Math.round(z)));
-    const groove=outside===0?.031*(1-clamp(edge/.053,0,1)):0;
-    const floor=.023+hill-groove+.008*Math.sin(x*2.2+seed)*Math.cos(z*3.4);
+    const groove=outside===0?.010*(1-smooth(.0,.043,edge)):0;
+    const apron=surround?.20*smooth(.35,1.6,outside)*(1-smooth(.02,.62,bank)):0;
+    const floor=.013+hill-groove-apron+.003*Math.sin(x*2.2+seed)*Math.cos(z*3.4);
     return (waterLevel(x,z)-.16)*(1-dry)+Math.max(waterLevel(x,z)+.035,floor)*dry;
   };
   let path:ReturnType<typeof campFootpath>;
@@ -141,14 +175,7 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
         const {u,v}=country.local(center.c+.5,center.r+.5);
         const joinsRiver=dx===country.sideX && dz===country.sideZ;
         const length=joinsRiver?country.bend(v)-u:1.65+rand(first.r,first.c,89)*.95;
-        const steps=Math.ceil(length/.29);
-        for(let j=1;j<=steps;j++){
-          const fraction=j/steps,t=length*fraction,bend=.29*Math.sin(fraction*Math.PI)*Math.sin(t+seed);
-          const tip=joinsRiver?1:1-.68*smooth(.35,1,fraction);
-          const breadth=(.35+(end-start)*.48*Math.max(.10,1-t/2))*tip;
-          basins.push({x:center.c+.5+dx*t+dz*bend,z:center.r+.5+dz*t+dx*bend,
-            w:dx?.30:breadth,d:dz?.30:breadth,radius:Math.min(.17,breadth)});
-        }
+        outlets.push({x:center.c+.5,z:center.r+.5,dx,dz,length,span:end-start,joinsRiver});
         start=end;
       }
     }
@@ -243,6 +270,9 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
         const detail=rand(r,c,87);
         id=detail<.52?'mushrooms':detail<.80?'fallen_log':'stump';scale=1.0+pocket*.49;
       }else if(form==='grove' && distance>1.1 && pocket>.54 && v<.41){id='round_grove';scale=.36+pocket*.24;}
+      if(id.startsWith('meadow_') && distance>1.0 && rand(r,c,94)<.26){
+        id=(bank<.9||form==='grove')?'fern':'bluebells';scale=.80+pocket*.52;
+      }
       add(id,x,z,rand(r,c,59)*Math.PI*2,scale,height(x,z)-.022);
     }
   }
@@ -256,6 +286,7 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
   }
   function waterDepth(x:number,z:number){
     const d=Math.max(0,-shore(x,z));if(!waterCell(Math.floor(z),Math.floor(x)))return d;
+    if(springs.some(s=>Math.abs(x-s.x)<.5 && Math.abs(z-s.z)<.5))return d;
     let nearest=2;
     for(const b of banks){
       const px=x-b.x,pz=z-b.z,t=clamp(px*b.dx+pz*b.dz,0,1);
@@ -271,5 +302,25 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
     if(path?.marker && Math.hypot(obj.x-path.marker.x,obj.z-path.marker.z)<.20+radius)return false;
     return /^(reeds|pebble_|cloud_)/.test(obj.model)||shore(obj.x,obj.z)>radius;
   });
-  return { size, sky, seed, objects:scenery, shore, height, waterLevel, waterCell, waterDepth, country, path, surround, hasWater:basins.length>0 };
+  if(surround && !sky && path){
+    const kind=country.form==='grove'?'apple_crate':country.form==='bluff'?'camp_pack':
+      country.form==='brook'&&level.id%2?'woodpile':'trail_bench';
+    for(const i of [28,33,20,13,7]){
+      const p=path.points[i],next=path.points[i+1],dx=next.x-p.x,dz=next.z-p.z,len=Math.hypot(dx,dz);
+      let placed=false;
+      for(const side of [1,-1]){
+        const x=p.x+side*.98*dz/len,z=p.z-side*.98*dx/len,radius=kind==='trail_bench'?.37:.28;
+        if(distanceOutside(x,z)<.6 || shore(x,z)<radius+.20 || (path.sample(x,z)?.distance??Infinity)<.38+radius)continue;
+        const foot=[height(x-radius,z),height(x+radius,z),height(x,z-radius),height(x,z+radius)];
+        if(Math.max(...foot)-Math.min(...foot)>.072)continue;
+        if(kind==='apple_crate'&&!scenery.some(o=>o.model==='apple_tree'&&Math.hypot(o.x-x,o.z-z)<3.2))continue;
+        if(scenery.some(o=>!o.model.startsWith('meadow_') && Math.hypot(o.x-x,o.z-z)<radius+.26*(o.scale??1)))continue;
+        for(let j=scenery.length-1;j>=0;j--)if(scenery[j].model.startsWith('meadow_')&&Math.hypot(scenery[j].x-x,scenery[j].z-z)<radius)scenery.splice(j,1);
+        scenery.push({model:kind,x,z,y:height(x,z)-.014,angle:Math.atan2(-dz,dx)+(side<0?Math.PI:0)});
+        placed=true;break;
+      }
+      if(placed)break;
+    }
+  }
+  return { size, sky, seed, objects:scenery, shore, height, groundCover, waterLevel, waterCell, waterDepth, country, path, surround, hasWater:basins.length>0||springs.length>0 };
 }

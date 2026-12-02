@@ -14,24 +14,40 @@ export function loadArtLibrary(): Promise<ArtLibrary> {
       texture.colorSpace=T.SRGBColorSpace; texture.wrapS=texture.wrapT=T.RepeatWrapping; texture.anisotropy=4;
     }
     const models: ArtLibrary['models']=new Map();
-    for(const node of [...file.scene.children,...rocks.scene.children]) if(node instanceof T.Mesh) models.set(node.name,node);
+    for(const node of [...file.scene.children,...rocks.scene.children])if(node instanceof T.Mesh){
+      models.set(node.name,node);
+    }
     for(const id of ['camp_single','rock_0'])if(!models.get(id)?.material.map)throw new Error('Missing embedded material for '+id);
     return {models,meadow,granite};
   }).catch(error=>{ pending=undefined; throw error; });
 }
 export function lightScene(scene:T.Scene, renderer:T.WebGLRenderer, size:number, quality:Quality) {
-  scene.add(new T.HemisphereLight(0xfff3dd,0xb1c6a8,1.48));
-  const sun=new T.DirectionalLight(0xffe2b0,2.92);
+  scene.add(new T.HemisphereLight(0xe6f3ff,0x99aa91,1.55));
+  const sun=new T.DirectionalLight(0xfff6e9,2.15);
   sun.position.set(size*.5-5.2,7,size*.5+3.7); sun.target.position.set(size*.5,0,size*.5);
   sun.castShadow=quality!=='low'; sun.shadow.mapSize.setScalar(quality==='high'?2048:1024);
   const radius=size*.76+1.2;
   Object.assign(sun.shadow.camera,{left:-radius,right:radius,top:radius,bottom:-radius,near:.1,far:30});
-  sun.shadow.normalBias=.012; sun.shadow.bias=-.00022;sun.shadow.radius=3.5;sun.shadow.intensity=.71;
+  sun.shadow.normalBias=.009; sun.shadow.bias=-.00022;sun.shadow.radius=2;sun.shadow.intensity=.70;
   scene.add(sun,sun.target);
-  const bounce=new T.DirectionalLight(0xffe4b4,.45);bounce.position.set(3,3,-5);scene.add(bounce);
+  const bounce=new T.DirectionalLight(0xd3e6ff,.66);bounce.position.set(3,4,-5);scene.add(bounce);
+  // A sky-to-ground reflection gives the glass and ironwork a horizon to pick up.
+  // A one-dimensional gradient is enough; the directional light supplies the sun.
+  if(quality!=='low'){
+    const sky=new T.Color(0x99c9f3),horizon=new T.Color(0xf5faf5),ground=new T.Color(0x536e54);
+    const reflection=new Uint8Array(64*32*4),tone=new T.Color();
+    for(let row=0;row<32;row++){
+      const altitude=Math.sin((row/31-.5)*Math.PI);
+      tone.copy(horizon).lerp(altitude<0?ground:sky,Math.min(1,Math.abs(altitude)*2)).convertLinearToSRGB();
+      for(let col=0;col<64;col++)reflection.set([tone.r*255,tone.g*255,tone.b*255,255],4*(row*64+col));
+    }
+    const environment=new T.DataTexture(reflection,64,32);
+    environment.mapping=T.EquirectangularReflectionMapping;environment.colorSpace=T.SRGBColorSpace;environment.needsUpdate=true;
+    scene.environment=environment;scene.environmentIntensity=.24;
+  }
   renderer.shadowMap.enabled=quality!=='low'; renderer.shadowMap.type=T.PCFShadowMap;
   renderer.outputColorSpace=T.SRGBColorSpace;
-  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.17;
+  renderer.toneMapping=T.NeutralToneMapping;renderer.toneMappingExposure=1.08;
 }
 export function modelBatches(assets:ArtLibrary, objects:ModelInstance[], override?:T.Material|((base:T.MeshStandardMaterial,id:string)=>T.Material), shadows=true) {
   const group=new T.Group(), batches=new Map<string,ModelInstance[]>();

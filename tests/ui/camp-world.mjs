@@ -4,12 +4,13 @@ import sharp from 'sharp';
 import {getLevelById,getSolution} from '../../src/engine/index.ts';
 import {openBrowser} from '../../scripts/art-3d/browser.mjs';
 
-const session=await openBrowser(),errors=[];
-const out=new URL(process.env.WILDGRID_3D_PREVIEWS || '../../docs/3d/previews/',import.meta.url);
+const session=await openBrowser({stablePageRaster:true}),errors=[];
+const out=new URL(process.env.WILDGRID_3D_PREVIEWS || '../../.desktop-smoke/board-3d/',import.meta.url);
 await mkdir(out,{recursive:true});
 const board=p=>p.locator('.board-section .board');
 const cell=(p,r,c)=>board(p).locator(`[data-cell="${r},${c}"]`);
 const ready=p=>p.locator('.camp-canvas[data-ready="true"]').waitFor();
+let coverChecked=false;
 async function frame(p){
   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 }
@@ -28,10 +29,33 @@ async function enter(day,{mode='3d',savedMode=mode,tutorial=false,activeStep,pro
     localStorage.setItem('wildgrid-save-v1',JSON.stringify({version:1,current:day,completed:Array.from({length:day-1},(_,i)=>i+1),
       progress:{[day]:progress},settings:{muted:true,facilityNames:names,facilityTips:true}}));
   },{day,mode:savedMode,tutorial,activeStep,progress,names});
-  await p.goto(session.url);await p.locator('.menu-art .hero-art').waitFor();
+  await p.goto(session.url);
+  const hero=p.locator('.home-landscape .hero-art');await hero.waitFor();
   assert.equal(await p.locator('.screen-menu .board-mode').count(),0,'the cover has no view switch');
   assert.equal(await p.locator('.menu-landscape-background canvas').count(),0);
-  assert.ok((await p.locator('.menu-art .hero-art').boundingBox()).height<viewport.height*.8,'the camp cover stays within the menu');
+  const box=await hero.boundingBox();
+  assert.deepEqual(box,{x:0,y:0,width:viewport.width,height:viewport.height},'the camp view fills the viewport');
+  if(!coverChecked){
+    await hero.evaluate(img=>img.decode());await p.evaluate(()=>document.fonts.ready);
+    await p.waitForLoadState('networkidle');await frame(p);
+    // Compare the unobstructed middle of the panorama while leaving the real menu interactive.
+    const clip={x:Math.round(box.width*.43),y:Math.round(box.height*.16),width:Math.round(box.width*.49),height:Math.round(box.height*.67)};
+    const coverShot=()=>p.screenshot({clip});
+    let clean=await coverShot();
+    for(let i=0;i<5;i++){
+      await frame(p);const next=await coverShot();if(clean.equals(next))break;
+      assert.ok(i<4,'the still cover must finish rasterizing before testing selection');clean=next;
+    }
+    await p.keyboard.press('Control+a');
+    assert.ok(await p.evaluate(()=>getSelection().isCollapsed),'Select All created a selection on the menu');
+    assert.ok(clean.equals(await coverShot()),'Select All highlighted the camp cover');
+    assert.equal(await hero.evaluate(el=>getComputedStyle(el).userSelect),'none');
+    await p.evaluate(()=>getSelection().removeAllRanges());await p.mouse.move(clip.x,clip.y+clip.height-2);
+    await p.mouse.down();await p.mouse.move(clip.x+clip.width-2,clip.y+2,{steps:12});await p.mouse.up();
+    assert.ok(await p.evaluate(()=>getSelection().isCollapsed),'dragging created a selection on the menu');
+    assert.ok(clean.equals(await coverShot()),'dragging selected the camp cover');
+    coverChecked=true;
+  }
   await p.locator('.menu-adventure').click();await p.locator('.mode-adventure').click();
   await ready(p);
   if(mode==='2d'){await p.locator('.board-mode').click();await p.locator('[data-renderer="2d"]').waitFor();}

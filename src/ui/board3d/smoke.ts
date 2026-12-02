@@ -4,7 +4,7 @@ import type { ModelInstance } from './landscape';
 
 // One soft billboard batch. The chimney/ember outlets use the building's actual rotation.
 export function smokePlumes(buildings:ModelInstance[],clock:{value:number}) {
-  const outlets=buildings.flatMap(obj=>obj.model==='cabin_el'?[detailAt(obj,'smoke',-.55,.94,-.44)]:
+  const outlets=buildings.flatMap(obj=>obj.model==='cabin_el'?[detailAt(obj,'smoke',-.55,1.22,-.44)]:
     obj.model==='fire_single'?[detailAt(obj,'bonfire',0,.28,0)]:[]);
   if(!outlets.length)return;
   const quad=new T.PlaneGeometry(1,1),geo=new T.InstancedBufferGeometry();

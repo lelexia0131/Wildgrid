@@ -45,7 +45,14 @@ app.whenReady().then(async () => {
         assert.equal(await js(`document.querySelector('.camp-title').getAttribute('aria-label')`), language === 'zh' ? '野格' : 'WILDGRID');
         assert.equal(await js(`[...document.querySelectorAll('.camp-title img')].every(img => img.complete && img.naturalWidth > 0)`), true);
         assert.equal(await js(`document.querySelector('.title-lettering').src.includes('logo-${language}') && document.querySelector('.title-lettering').src.endsWith('.png')`), true);
-        assert.equal(await js(`(() => { const title = document.querySelector('.camp-title').getBoundingClientRect(); const buttons = document.querySelector('.menu-buttons').getBoundingClientRect(); return title.top >= 0 && buttons.bottom <= innerHeight && buttons.left >= 0 && buttons.right <= innerWidth; })()`), true);
+        assert.equal(await js(`(async () => {
+          const image=document.querySelector('.hero-art'); await image.decode();
+          const cover=image.getBoundingClientRect(), title=document.querySelector('.camp-title').getBoundingClientRect();
+          const buttons=document.querySelector('.menu-buttons').getBoundingClientRect();
+          return (image.naturalHeight>image.naturalWidth)===matchMedia('(orientation: portrait)').matches
+            && cover.x===0 && cover.y===0 && cover.width===innerWidth && cover.height===innerHeight
+            && title.top>=0 && title.bottom<=buttons.top && buttons.bottom<=innerHeight && buttons.left>=0 && buttons.right<=innerWidth;
+        })()`),true);
         await shot(`home-${language}-${width}`);
         await click('.menu-buttons button:last-child'); await layout(); await shot(`manual-${language}-${width}`); await click('.modal-close');
         await click('.menu-buttons button:nth-child(2)'); await layout(); await shot(`diary-${language}-${width}`);

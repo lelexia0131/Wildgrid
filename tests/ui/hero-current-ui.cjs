@@ -35,8 +35,8 @@ app.whenReady().then(async () => {
     assert.ok(steps.every(delta=>delta>0),'the cover changes between every two frames');
     const maxStep=Math.max(...steps.slice(0,-1));
     assert.ok(steps.at(-1)<maxStep*1.2,'the last frame joins the first without a jump');
-    assert.ok(difference(samples[12],samples[36])>maxStep*2,'the orbit has visible depth');
-    console.log('PASS: all 48 packaged cover frames animate and the orbit loops continuously.');
+    assert.ok(difference(samples[12],samples[36])>maxStep*2,'the river and campfire show distinct phases');
+    console.log('PASS: all 48 packaged panorama frames animate and loop continuously.');
     clearTimeout(deadline);app.exit(0);
   } catch(error){console.error(error);clearTimeout(deadline);app.exit(1);}
 });

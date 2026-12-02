@@ -1,5 +1,8 @@
 // Local assets only. Vite emits files rather than Base64 strings.
-const files = import.meta.glob<string>(['./objects/*.svg', './backgrounds/home-woodland*.webp', './icons/*.svg', './survival-ranks/*.svg', './achievements/challenge-*.svg', './progress/xp-leaf.svg', './panels/survival-facilities.webp', './branding/*.png', './3d/icons/*.webp', './3d/scenes/*.webp'], { eager: true, query: '?url', import: 'default' });
+const files = import.meta.glob<string>(['./objects/*.svg', './backgrounds/camp-diary.webp', './backgrounds/wilderness-survival.webp', './backgrounds/chapter-*.svg',
+  './illustrations/chapter-*.svg', './illustrations/journal-*.svg', './icons/*.svg', './survival-ranks/*.svg',
+  './achievements/challenge-*.svg', './progress/xp-leaf.svg', './panels/survival-facilities.webp', './branding/*.png',
+  './3d/icons/*.webp', './3d/scenes/home*.webp', './3d/scenes/chapter-1.webp'], { eager: true, query: '?url', import: 'default' });
 const asset = (path: string) => files[`./${path}`];
 const svg = (path: string) => asset(`${path}.svg`);
 const defaultModel: Record<string,string> = {forest:'forest_0',rock:'rock_0',water:'water',anchor:'anchor',cloud:'cloud_0',cabin:'cabin_el',picnic:'picnic_domino',airship:'airship_domino',kite:'kite_long'};
@@ -12,7 +15,12 @@ export const art = {
   modelScene: (name:string) => asset(`3d/scenes/${name}.webp`),
 
 
-  backgrounds:{home:asset('backgrounds/home-woodland.webp'),portrait:asset('backgrounds/home-woodland-portrait.webp')},
+  backgrounds: {
+    diary: asset('backgrounds/camp-diary.webp'), survival: asset('backgrounds/wilderness-survival.webp'),
+    chapters: [0, 1, 2].map(i => svg(`backgrounds/chapter-${i}`)),
+  },
+  chapters: [0, 1, 2].map(i => ({ base: svg(`illustrations/chapter-${i}`), cloud: svg(`illustrations/chapter-${i}-cloud`), ripples: svg(`illustrations/chapter-${i}-ripples`) })),
+  journal: Array.from({ length: 45 }, (_, i) => svg(`illustrations/journal-${String(i + 1).padStart(2, '0')}`)),
   branding: { zh: asset('branding/logo-zh.png'), en: asset('branding/logo-en.png') },
   object: (kind: string) => svg(`objects/${kind}`),
   menuIcon: (kind: string) => svg(`icons/menu-${kind}`),

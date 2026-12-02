@@ -18,7 +18,7 @@ export function GameTitle({ entering = false }: { entering?: boolean }) {
     <span ref={signRef} className="title-sign" data-ready={ready} data-motion={running ? 'running' : 'paused'}>
       <span ref={motionRef} className="title-interaction"><span className="title-float">
         {failed === language ? <span className="title-fallback">{t('野格')}</span> : <>
-          <img ref={imageRef} className="title-lettering title-hit-image" src={art.branding[language]} alt="" draggable={false} onError={() => setFailed(language)}/>
+          <img ref={imageRef} className="title-lettering title-hit-image" src={art.branding[language]} alt="" fetchPriority="high" decoding="sync" draggable={false} onError={() => setFailed(language)}/>
           <TitleArtwork language={language} src={art.branding[language]} running={ready && running}/>
         </>}
       </span></span>

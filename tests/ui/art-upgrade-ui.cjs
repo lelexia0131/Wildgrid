@@ -54,7 +54,7 @@ app.whenReady().then(async () => {
         const fixture = await prepare(language, 490);
         await js(`window.dispatchEvent(new Event('pointerdown'))`); await wait();
         await js('document.fonts.ready');
-        assert.ok(await js(`(() => {const title=document.querySelector('.camp-title'), img=title.querySelector('img'), b=document.querySelector('.menu-buttons').getBoundingClientRect();return img.complete && img.naturalWidth>0 && title.getBoundingClientRect().top>=0 && b.bottom<=innerHeight && b.left>=0 && b.right<=innerWidth && !!document.querySelector('.home-landscape picture img')})()`));
+        assert.ok(await js(`(() => {const title=document.querySelector('.camp-title'), img=title.querySelector('img'), b=document.querySelector('.menu-buttons').getBoundingClientRect(), cover=document.querySelector('.home-landscape .hero-art').getBoundingClientRect();return img.complete && img.naturalWidth>0 && title.getBoundingClientRect().top>=0 && b.bottom<=innerHeight && b.left>=0 && b.right<=innerWidth && cover.width===innerWidth && cover.height===innerHeight})()`));
         await shot(`home-${language}-${w}`);
         await solve(fixture); await wait(1650); await fits();
         assert.equal(await js(`document.querySelector('.reward-xp-caption').textContent`), '+10500 / 1000');

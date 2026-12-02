@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { adventureFacilityLibrary, getLevelById, levels, offsets } from '../../src/engine';
 import type { Level } from '../../src/engine';
 import { facilityInstance, landscape } from '../../src/ui/board3d/landscape';
@@ -8,9 +8,9 @@ import { BufferGeometry, DoubleSide, InstancedMesh, LineSegments, Matrix4, Mesh,
 import { MeshBVH } from 'three-mesh-bvh';
 import { terrainMesh } from '../../src/ui/board3d/terrainMesh';
 import { groundTransform } from '../../src/ui/board3d/camera';
-import { passingSwallows } from '../../src/ui/board3d/birds';
+import { passingBirds } from '../../src/ui/board3d/birds';
 
-test('the GLB and model-derived icons cover the registry, both layers and every journal preview',()=>{
+test('the model libraries cover both layers and the scene directory matches the menu artwork',()=>{
   const root='src/assets/3d',glb=readFileSync(root+'/campsite.glb');
   assert.equal(glb.toString('ascii',0,4),'glTF');
   const model=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12)));
@@ -25,15 +25,17 @@ test('the GLB and model-derived icons cover the registry, both layers and every 
   for(const id of ['water','anchor','cloud_0','cloud_1',...Array.from({length:4},(_,i)=>'forest_'+i)])assert.ok(nodes.has(id));
   const rocks=readFileSync(root+'/rocks.glb'), rockLibrary=JSON.parse(rocks.toString('utf8',20,20+rocks.readUInt32LE(12)));
   assert.deepEqual(rockLibrary.nodes.map((n:{name:string})=>n.name),Array.from({length:6},(_,i)=>'rock_'+i));
-  for(const l of levels)assert.ok(existsSync(`${root}/scenes/day-${l.id}.webp`));
+  assert.deepEqual(readdirSync(root+'/scenes').sort(),['chapter-1.webp','home-motion-portrait.webp','home-motion.webp','home-portrait.webp','home.webp']);
   const table=model.meshes[nodes.get('picnic_domino')!.mesh].primitives[0];
   const bounds=model.accessors[table.attributes.POSITION];
   assert.ok(bounds.max[0]-bounds.min[0]<1.45 && bounds.max[0]-bounds.min[0]>1.15,'a compact table within two cells');
   assert.ok(model.materials[0].normalTexture&&model.materials[0].pbrMetallicRoughness.baseColorTexture);
+  assert.ok(model.materials[0].pbrMetallicRoughness.metallicRoughnessTexture,'hardware and matte surfaces require separate material response');
   const pylon=model.meshes[nodes.get('powerTower_single')!.mesh].primitives[0];
   assert.ok(model.accessors[pylon.attributes.POSITION].max[1]>1.16,'the cap rises above both crossarms');
   for(const id of ['pool_surface','footbridge','round_grove','apple_tree','pear_tree','willow','birch','mushrooms','stump','fallen_log','cairn','waymark',
-    'swallow_body','swallow_left','swallow_right'])assert.ok(nodes.has(id),id);
+    'trail_bench','camp_pack','apple_crate','woodpile','bluebells','fern',
+    ...['swallow','magpie','goose','heron'].flatMap(kind=>['body','left','right'].map(part=>kind+'_'+part))])assert.ok(nodes.has(id),id);
 });
 test('connected water retains one wet surface and no internal horizontal or vertical grid stroke',()=>{
   const level:Level={...getLevelById(1)!,terrain:[{r:2,c:2,kind:'water'},{r:2,c:3,kind:'water'},{r:3,c:2,kind:'water'},{r:3,c:3,kind:'water'}]};
@@ -104,27 +106,42 @@ test('each adventure clearing has a distinct exterior and keeps decorative trees
     }
   }
   assert.equal(arrangements.size,75);
-  for(const id of ['apple_tree','pear_tree','willow','birch','mushrooms','stump','fallen_log','cairn','waymark'])assert.ok(models.has(id),id);
+  for(const id of ['apple_tree','pear_tree','willow','birch','mushrooms','stump','fallen_log','cairn','waymark',
+    'trail_bench','camp_pack','apple_crate','woodpile','bluebells','fern'])assert.ok(models.has(id),id);
 });
 
-test('birds cross the scene, flap at their shoulders and leave a quiet interval between passes',()=>{
+test('wild birds fly alone, in flocks and mixed parties at random 30–120 second start intervals',()=>{
   const geometry=new BufferGeometry(),material=new MeshStandardMaterial(),mesh=new Mesh(geometry,material),texture=new Texture();
-  const models=new Map(['swallow_body','swallow_left','swallow_right'].map(id=>[id,mesh]));
+  const kinds=['swallow','goose','heron','magpie'];
+  const models=new Map(kinds.flatMap(kind=>['body','left','right'].map(part=>[kind+'_'+part,mesh] as const)));
+  const sizes=new Set<number>(),seen=new Set<string>(),intervals=new Set<number>();let mixed=false;
   for(const layer of ['ground','sky'] as const){
     const land=landscape(getLevelById(60)!,layer,'low',true);
-    const birds=passingSwallows(land,{models,meadow:texture,granite:texture},'low');
-    const [body,wing]=birds.group.children as InstancedMesh[];
+    let probes=0;
+    const birds=passingBirds(land,{models,meadow:texture,granite:texture},81524,()=>{probes++;return 6;});
     const pose=(batch:InstancedMesh)=>{const matrix=new Matrix4();batch.getMatrixAt(0,matrix);return matrix;};
-    assert.equal(birds.update(0,true),0);assert.equal(body.count,2);
-    const initial=pose(body),localWing=initial.clone().invert().multiply(pose(wing));
-    birds.update(.15,true);
-    assert.ok(new Vector3().setFromMatrixPosition(initial).distanceTo(new Vector3().setFromMatrixPosition(pose(body)))>.15);
-    assert.ok(!localWing.equals(pose(body).invert().multiply(pose(wing))));
-    const wait=birds.update(13,true);assert.ok(wait>0 && !birds.group.visible);
-    assert.equal(birds.update(13+wait+.05,true),0);assert.ok(birds.group.visible);
-    assert.equal(birds.update(14+wait,false),Infinity);assert.ok(!birds.group.visible);
+    let start=birds.update(0,true);
+    assert.ok(start>=30&&start<=120&&!birds.group.visible);
+    for(let pass=0;pass<36;pass++){
+      assert.equal(birds.update(start+2,true),0);assert.ok(birds.group.visible);
+      const active=(birds.group.children as InstancedMesh[]).filter(m=>m.count>0 && m.name.endsWith('_body'));
+      sizes.add(active.reduce((n,m)=>n+m.count,0));mixed ||= active.length===2;
+      for(const m of active)seen.add(m.name.split('_')[0]);
+      const body=active[0],wing=birds.group.getObjectByName(body.name.replace('_body','_left')) as InstancedMesh;
+      const initial=pose(body),localWing=initial.clone().invert().multiply(pose(wing)),before=probes;
+      birds.update(start+2.15,true);
+      assert.equal(probes,before,'no terrain scans in the flight animation loop');
+      assert.ok(pose(body).elements[13]>6.6);
+      assert.ok(new Vector3().setFromMatrixPosition(initial).distanceTo(new Vector3().setFromMatrixPosition(pose(body)))>.15);
+      assert.ok(!localWing.equals(pose(body).invert().multiply(pose(wing))));
+      const interval=14+birds.update(start+14,true);assert.ok(!birds.group.visible && interval>=30 && interval<=120);
+      intervals.add(Math.round(interval));start+=interval;
+    }
+    assert.equal(birds.update(start+1,false),Infinity);assert.ok(!birds.group.visible);
     birds.dispose();
   }
+  assert.deepEqual([...seen].sort(),[...kinds].sort());assert.ok(mixed && sizes.has(1) && sizes.has(2) && Math.max(...sizes)>=5);
+  assert.ok(intervals.size>10);
   geometry.dispose();material.dispose();texture.dispose();
 });
 

@@ -2,7 +2,7 @@ import { Matrix4, PerspectiveCamera, Plane, Raycaster, Vector2, Vector3 } from '
 import { clamp } from './landscape';
 
 export type CameraPreset = 'home' | 'top' | 'turn';
-const home = { yaw: .18, pitch: .82, zoom: 1, x: 0, z: 0 };
+const home = { yaw: .47, pitch: .75, zoom: 1, x: 0, z: 0 };
 const cellPixels=64, planeY=.014;
 // Ground area varies with the square of the viewing distance.
 const minZoom=.68/Math.sqrt(.8),maxZoom=2.8;

@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, nativeImage } = require('electron');
 const assert = require('node:assert/strict');
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
@@ -183,9 +183,12 @@ app.whenReady().then(async () => {
       const liveFrames = [];
       for(const time of [0,.5*1.8]) {
         await js(`document.querySelector('.title-artwork').setCurrentTime(${time}); void 0;`);
-        await wait(80);
-        const frame=await contents.capturePage(fireBounds); liveFrames.push(frame.toBitmap());
-        writeFileSync(path.join(output,`${language}-live-flame-${liveFrames.length}.png`),frame.toPNG());
+        // Read the composited frame. Hidden offscreen windows can return a stale
+        // capturePage bitmap after SMIL seeks, even after an offscreen paint event.
+        const {data}=await contents.debugger.sendCommand('Page.captureScreenshot',{clip:{...fireBounds,scale:1}});
+        const png=Buffer.from(data,'base64');
+        liveFrames.push(nativeImage.createFromBuffer(png).toBitmap());
+        writeFileSync(path.join(output,`${language}-live-flame-${liveFrames.length}.png`),png);
       }
       let liveChanges=0;
       for(let i=0;i<liveFrames[0].length;i+=4) if(Math.abs(liveFrames[0][i]-liveFrames[1][i])+Math.abs(liveFrames[0][i+1]-liveFrames[1][i+1])+Math.abs(liveFrames[0][i+2]-liveFrames[1][i+2])>30) liveChanges++;

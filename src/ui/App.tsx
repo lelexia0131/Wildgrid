@@ -12,7 +12,6 @@ import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, Eye, EyeOff, Grid
 import { CampToolIcon } from './components/CampToolIcon';
 import { Art, FacilityArt } from './components/Art';
 import { GameTitle } from './components/GameTitle';
-import { MenuLandscapeBackground } from './components/MenuLandscapeBackground';
 import { SurvivalRewardPanel } from './components/SurvivalRewardPanel';
 import { SurvivalNotice } from './components/SurvivalNotice';
 import { HeroArt } from './components/HeroArt';
@@ -325,15 +324,19 @@ export default function App() {
     if ((event.target as Element).closest('.board-with-clues')) { event.preventDefault(); event.stopPropagation(); skipCelebration(); }
     else setCelebration(null);
   }}>
-    {screen === 'menu' && <MenuLandscapeBackground scene="home"/>}
+    {screen === 'menu' && <HeroArt/>}
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="header">
       <div className="header-actions"><button className="icon-button sound-toggle" data-sound="select" aria-label={localize(save.settings.muted ? t("开启声音") : t("静音"))} onClick={() => { updateSettings(s => ({ ...s, muted: !s.muted })); }}>{save.settings.muted ? <VolumeX size={19}/> : <Volume2 size={19}/>}</button>{playingBoard && <button className={`icon-button rules-toggle ${save.settings.ruleDisplay ? 'active' : ''}`} data-sound="select" aria-label={t('规则显示')} title={t('规则显示')} aria-pressed={save.settings.ruleDisplay} onClick={() => { updateSettings(s => ({ ...s, ruleDisplay: !s.ruleDisplay })); }}>{save.settings.ruleDisplay ? <Eye size={20}/> : <EyeOff size={20}/>}</button>}<button className="icon-button" data-tutorial="settings" aria-label={t("设置")} onClick={() => { setSettingsOpen(true); }}><Settings2 size={20}/></button></div>
     </header>
 
     {screen === 'menu' && <main className="menu-page">
-      <div className="menu-art"><GameTitle entering={homeEntering}/><HeroArt/></div>
-      <div className="menu-copy"><div className="menu-buttons"><button className="primary menu-adventure" data-sound="confirm" onClick={() => { setScreen('adventure'); }}>{t("开始冒险")}<ArrowRight size={23}/></button><button className="secondary menu-journal" onClick={() => { setDiaryChapter(null); setScreen('levels'); }}><Map size={21}/>  {t("营地日记")}</button><button className="secondary menu-guide" onClick={() => { setManualOpen(true); }}><BookOpen size={21}/>  {t("野外手册")}</button></div></div>
+      <GameTitle entering={homeEntering}/>
+      <nav className="menu-buttons">
+        <button className="primary menu-adventure" data-sound="confirm" onClick={() => setScreen('adventure')}>{t("开始冒险")}<ArrowRight size={23}/></button>
+        <button className="secondary menu-journal" onClick={() => { setDiaryChapter(null); setScreen('levels'); }}><Map size={21}/>{t("营地日记")}</button>
+        <button className="secondary menu-guide" onClick={() => setManualOpen(true)}><BookOpen size={21}/>{t("野外手册")}</button>
+      </nav>
     </main>}
 
     {(screen === 'adventure' || screen === 'sandbox' || screen === 'sandbox-size' || screen === 'sandbox-theme' || screen === 'sandbox-import' || screen === 'local-maps') && <SandboxMenu key={screen} screen={screen} localMaps={localMaps} onOpenLocalMap={openLocalMap} onEditLocalMap={editLocalMap} onSurvival={openSurvivalMenu} onLocalMapsChange={sandbox.refreshLocalMaps} onBack={() => { setScreen(screen === 'adventure' ? 'menu' : screen === 'sandbox' || screen === 'local-maps' ? 'adventure' : screen === 'sandbox-theme' ? 'sandbox-size' : 'sandbox'); }} onContinue={() => { if (!survivalController.continueAdventure()) start(adventureContinueId(save)); }} onNavigate={setScreen} onCreate={openSandbox} onImport={importSandbox}/>}

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
+import { BoxGeometry, InstancedMesh, Mesh, MeshToonMaterial } from 'three';
 import type { JournalLevelSceneArt as SceneComponent } from '../../src/ui/components/JournalLevelSceneArt';
 import { levels, evaluate, placementHints } from '../../src/engine';
 import { JOURNAL_LEVEL_COVERS, JOURNAL_PALETTES } from '../../src/ui/components/journalArt';
@@ -26,8 +27,13 @@ test('all 60 cover briefs use facilities and terrain available in their level', 
     for (const kind of cover.environment) assert.ok(level.terrain.some(t => t.kind === kind), `Level ${level.id}: ${kind}`);
     assert.ok([...cover.subjects, ...cover.environment].includes(cover.main));
     const markup = renderToStaticMarkup(createElement(JournalLevelSceneArt, { id: level.id }));
-    assert.match(markup, new RegExp(`src="[^"]*day-${level.id}\\.webp"`));
-    assert.match(markup, /alt=""/);
+    if (level.id <= 45) {
+      assert.match(markup, new RegExp(`src="[^"]*journal-${String(level.id).padStart(2, '0')}\\.svg"`));
+      assert.match(markup, /alt=""/);
+    } else {
+      assert.ok(markup.includes(`data-scene-composition="${cover.composition}"`));
+      assert.ok(markup.includes(`data-scene-prop="${cover.main}"`));
+    }
     assert.match(markup, /aria-hidden="true"/);
     assert.ok(markup.includes(`data-cover-level="${level.id}"`));
     assert.doesNotMatch(markup, /src="undefined"/);
@@ -37,6 +43,21 @@ test('all 60 cover briefs use facilities and terrain available in their level', 
     assert.equal(new Set(covers.map(c => c.composition)).size, 15);
     assert.ok(new Set(covers.map(c => JOURNAL_PALETTES[c.palette].paper)).size >= 3);
   }
+});
+
+test('facilities in the studio and live board draw only their painted geometry', async () => {
+  const { modelBatches, disposeBatches } = await server.ssrLoadModule('/src/ui/board3d/models.ts');
+  const tent = new Mesh(new BoxGeometry(), new MeshToonMaterial());
+  const assets = { models: new Map([['camp_single', tent]]) };
+  const group = modelBatches(assets, [{ model: 'camp_single', x: 1, z: 2 }]);
+  const surfaces = group.getObjectsByProperty('isMesh', true);
+  assert.equal(surfaces.length, 1, 'an extra silhouette mesh adds a dark border');
+  assert.ok(surfaces[0] instanceof InstancedMesh);
+  assert.equal(surfaces[0].geometry, tent.geometry);
+  assert.equal(surfaces[0].material, tent.material);
+  disposeBatches(group);
+  tent.geometry.dispose();
+  tent.material.dispose();
 });
 
 test('sky projections and placement colours coexist, with compact controls and the original board title', () => {

@@ -1,8 +1,31 @@
-/* The lettering and island share one headpiece; the illustration keeps its space. */
-.menu-page { gap: 12px; }
-.menu-art { width: min(680px, 100%, calc((100dvh - var(--safe-top) - var(--safe-bottom) - 355px) * 1.29)); display: flex; flex-direction: column; align-items: center; flex: none; pointer-events: none; }
-.camp-title { --title-height: clamp(108px, 21dvh, 184px); width: 100%; height: var(--title-height); min-width: 0; margin: 0; position: relative; z-index: 1; }
-.camp-title { display: grid; place-items: center; }
+/* Let the camp occupy the entire viewport. The landscape composition leaves the left foreground open. */
+.screen-menu { --menu-gutter: clamp(24px, 5.6vw, 104px); isolation: isolate; }
+.home-landscape { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #739c89; pointer-events: none; }
+.home-landscape > .hero-art { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.screen-menu > .ambient { display: none; }
+.screen-menu > :is(.menu-page,.home-landscape) { -webkit-user-select: none; user-select: none; }
+.screen-menu :is(.camp-title,.home-landscape) :is(img,svg,image) { -webkit-user-drag: none; }
+.screen-menu > .header {
+  position: absolute; inset: calc(var(--safe-top) + clamp(14px, 2.8vh, 32px)) calc(var(--safe-right) + clamp(16px, 2.8vw, 56px)) auto auto;
+  width: auto; height: auto; min-height: 0; padding: 0; margin: 0;
+}
+.screen-menu .header-actions { gap: 10px; }
+.screen-menu .header-actions .icon-button {
+  width: 44px; height: 44px; border: 2px solid #70513d; border-radius: 14px;
+  background: linear-gradient(#fff2cd, #ead2a1); color: #493c30;
+  box-shadow: inset 0 2px 0 #fff5dc, 0 3px 0 #694f39, 0 5px 9px #192e233e;
+}
+.screen-menu .menu-page {
+  position: relative; z-index: 1; width: 100%; max-width: none; min-height: 0; margin: 0;
+  padding: clamp(28px, 6vh, 84px) var(--menu-gutter) clamp(32px, 7.8vh, 98px);
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between;
+  pointer-events: none;
+}
+.screen-menu .camp-title {
+  --title-height: clamp(98px, 12.7vw, 205px); flex: none; width: min(38vw, 540px);
+  height: var(--title-height); margin: 0; position: relative; display: grid; place-items: center start;
+}
+
 .title-sign { position: relative; display: block; width: min(100%, calc(var(--title-height) * 2079 / 756)); height: 100%; min-width: 0; }
 /* Match the visible artwork; the English PNG has extra transparent space above and below. */
 .camp-title-en .title-sign { width: min(95%, calc(var(--title-height) * 1774 / 699)); }
@@ -44,42 +67,32 @@
   .title-sign[data-ready='true'] { pointer-events: auto; }
 }
 @keyframes camp-title-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
-.menu-page .hero-art { margin-top: -26px; flex: none; animation: camp-island-float 7s ease-in-out infinite; }
-@keyframes camp-island-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-.menu-copy { width: min(440px, 100%); }
-.menu-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 14px; }
-.menu-buttons button {
-  position: relative; width: 100%; min-width: 0; height: 60px; padding: 0 18px; gap: 10px;
-  border: 2px solid var(--button-edge); border-radius: 18px;
-  color: var(--button-ink); font-size: 19px; letter-spacing: .6px; line-height: 1.2;
-  text-shadow: 0 1px 0 #fff6;
-  box-shadow: inset 0 2px 0 #fff8, inset 0 -3px 0 #0000000c, 0 6px 0 var(--button-base), 0 10px 16px #42604420;
-  background-position: 0% 0%; transition: background-position .3s, transform .16s, box-shadow .16s;
+.screen-menu .menu-buttons {
+  width: clamp(300px, 28.5vw, 420px); display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 12px 10px; pointer-events: auto;
 }
-.menu-buttons button::before { content: ''; position: absolute; inset: 5px 11px auto; height: 12px; border-radius: 10px; background: linear-gradient(#fff4, #fff0); pointer-events: none; }
-.menu-buttons .menu-adventure {
-  --button-light: #ffe99a; --button-color: #f4ca5f; --button-shade: #e9a84b;
-  --button-edge: #bc893f; --button-base: #a77336; --button-ink: #654421;
-  grid-column: 1 / -1; height: 68px; font-size: 24px; gap: 22px;
+.screen-menu .menu-buttons button {
+  display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-width: 0; min-height: 47px;
+  height: auto; padding: 10px 9px; position: relative; border: 2px solid #58432f; border-radius: 13px;
+  background: linear-gradient(172deg, #fff1cf, #f4dfb7 68%, #dec194);
+  color: #514231; font-size: clamp(16px, 1.38vw, 21px); line-height: 1.2;
+  box-shadow: inset 0 2px 0 #fff6dc, inset 0 -2px 0 #c09963, 0 4px 0 #715235, 0 7px 11px #1b30293d;
+  transition: transform 140ms ease-out, filter 140ms ease-out;
 }
-.menu-buttons .menu-journal {
-  --button-light: #caddad; --button-color: #a9c692; --button-shade: #84ac7e;
-  --button-edge: #6a8d63; --button-base: #55774f; --button-ink: #304f3b;
+.screen-menu .menu-buttons .menu-adventure {
+  grid-column: 1/-1; justify-content: space-between; min-height: 62px; padding: 12px 20px;
+  background: linear-gradient(173deg, #ffd778, #fbb343 65%, #e9983a); color: #53361c;
+  border-color: #7b5128; font-size: clamp(22px, 1.85vw, 30px); letter-spacing: 1px;
+  box-shadow: inset 0 2px 0 #ffe8a3, inset 0 -3px 0 #d58b3e, 0 4px 0 #79502d, 0 8px 13px #25332640;
 }
-.menu-buttons .menu-guide {
-  --button-light: #c4e2de; --button-color: #9ac8c6; --button-shade: #7bb0b3;
-  --button-edge: #628e8c; --button-base: #4d7578; --button-ink: #2b5158;
-}
-.menu-buttons button svg { flex: none; }
-.menu-buttons button, .menu-buttons button:hover, .menu-buttons button:active { background-image: linear-gradient(155deg, var(--button-light), var(--button-color) 55%, var(--button-shade)); background-size: 160% 160%; }
-.menu-buttons button:hover, .menu-buttons button:focus-visible, .menu-buttons button:active { background-position: 100% 100%; }
+.menu-buttons svg { flex: none; }
+.menu-adventure svg { width: 34px; height: 29px; padding: 4px; border-left: 1px solid #96632175; }
+.screen-menu :is(.menu-buttons button,.header-actions button):focus-visible { outline: 3px solid #fff4ce; outline-offset: 4px; }
 @media (hover: hover) {
-  .menu-buttons button:hover { transform: translateY(-2px); box-shadow: inset 0 2px 0 #fffa, inset 0 -3px 0 #0000000c, 0 8px 0 var(--button-base), 0 13px 20px #42604426; }
+  .screen-menu :is(.menu-buttons button,.header-actions button):hover { filter: brightness(1.07); transform: translateY(-2px); }
 }
-.menu-buttons button:active { transform: translateY(4px); box-shadow: inset 0 2px 0 #fff6, inset 0 -2px 0 #0000000c, 0 2px 0 var(--button-base), 0 4px 8px #42604420; }
+.screen-menu .menu-buttons button:active { transform: translateY(2px); }
 
-.hero-art[data-motion='paused'] { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .menu-page .hero-art { animation: none !important; } }
 @media (prefers-reduced-motion: no-preference) {
   .home-entering::before, .home-entering::after { content: ''; position: absolute; pointer-events: none; z-index: 3; }
   .home-entering::before {
@@ -91,12 +104,11 @@
     background: linear-gradient(135deg, transparent 38%, #f4bd5308 43%, #fbd17b28 48%, #ffe9b338 50%, #fbd17b18 54%, transparent 62%);
     animation: home-sunlight .7s cubic-bezier(.25, .1, .35, 1) .5s both;
   }
-  .home-entering .camp-title, .home-entering .hero-art,
+  .home-entering .camp-title,
   .home-entering .menu-buttons, .home-entering .header-actions { opacity: 0; }
   .home-entering .camp-title { animation: home-title .45s ease-out both; }
   .home-entering .hero-art {
-    transform-origin: 50% 60%;
-    animation: home-island .75s ease-out .45s both;
+    animation: home-landscape-arrive .75s ease-out .45s both;
     animation-play-state: running;
   }
   .home-entering .menu-buttons, .home-entering .header-actions { animation: home-button .45s ease-out 1.2s both; }
@@ -112,12 +124,7 @@
   0% { transform: translateY(8px); opacity: 0; }
   100% { transform: translateY(0); opacity: 1; }
 }
-@keyframes home-island {
-  0% { transform: translateY(14px) scale(.94); opacity: 0; }
-  65% { transform: translateY(-3px) scale(1.015); opacity: 1; }
-  82% { transform: translateY(1px) scale(.997); }
-  100% { transform: translateY(0) scale(1); opacity: 1; }
-}
+@keyframes home-landscape-arrive { from { opacity: .85; } to { opacity: 1; } }
 @keyframes home-button {
   0% { transform: translateY(12px); opacity: 0; }
   65% { transform: translateY(-2px); opacity: 1; }
@@ -125,22 +132,22 @@
   100% { transform: translateY(0); opacity: 1; }
 }
 
-@media (max-width: 600px) {
-  .menu-buttons { gap: 14px 12px; }
-  .menu-buttons button { height: 56px; font-size: 17px; padding: 0 12px; gap: 8px; border-radius: 16px; }
-  .menu-buttons .menu-adventure { height: 64px; font-size: 22px; }
-  .menu-page .hero-art { margin-top: -22px; }
+@media (orientation: portrait) {
+  .screen-menu .menu-page {
+    align-items: center; padding: clamp(66px, 8.7vh, 96px) clamp(16px, 6vw, 54px) clamp(24px, 4.8vh, 67px);
+  }
+  .screen-menu .camp-title { --title-height: clamp(83px, 25vw, 170px); width: min(80vw, 455px); place-items: center; }
+  .screen-menu .menu-buttons { width: min(100%, 380px); }
 }
-@media (max-width: 360px) {
-  [lang='en'] .menu-buttons .secondary { padding: 0 8px; gap: 6px; font-size: 15px; letter-spacing: .2px; white-space: nowrap; }
-  [lang='en'] .menu-buttons .secondary svg { width: 19px; height: 19px; }
+@media (max-width: 400px) {
+  .screen-menu .menu-buttons { gap: 10px 8px; }
+  .screen-menu .menu-buttons .secondary { font-size: 16px; gap: 5px; }
+  .screen-menu .menu-buttons .secondary svg { width: 17px; }
 }
-@media (max-height: 500px) and (min-width: 601px) {
-  .menu-page { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(230px, 1fr); gap: 16px; padding-bottom: 12px; max-width: 900px; }
-  .menu-art { width: min(420px, 100%, calc((100dvh - var(--safe-top) - var(--safe-bottom) - 150px) * 1.29)); justify-self: center; }
-  .camp-title { --title-height: 100px; }
-  .menu-page .hero-art { margin-top: -38px; }
-  .menu-copy { justify-self: center; }
-  .menu-buttons button { padding: 0 12px; font-size: 17px; }
-  .menu-buttons .menu-adventure { font-size: 22px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .screen-menu .menu-page { padding: max(14px, 4vh) var(--menu-gutter) max(17px, 5vh); }
+  .screen-menu .camp-title { --title-height: clamp(70px, 26vh, 106px); width: min(34vw, 280px); }
+  .screen-menu .menu-buttons { width: clamp(245px, 34vw, 320px); gap: 8px; }
+  .screen-menu .menu-buttons button { min-height: 40px; padding: 7px 5px; font-size: 15px; }
+  .screen-menu .menu-buttons .menu-adventure { min-height: 46px; padding: 8px 15px; font-size: 20px; }
 }

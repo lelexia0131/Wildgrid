@@ -10,8 +10,10 @@ export const tau = Math.PI * 2;
 const paint = new T.MeshStandardMaterial({ vertexColors: true, roughness: .84, side: T.DoubleSide });
 const up = new T.Vector3(0, 1, 0);
 const vector = a => new T.Vector3(...a);
-const surfaceIndex={canvas:0,wood:1,stone:2,needle:3};
+const surfaceIndex={canvas:0,wood:1,stone:2,leaf:3};
 const timber=new Set([wood,bark,honey,'#ba8053','#a67840','#91683e','#b27948','#9b6342','#c39863','#c08b53']);
+const metal=new Set([brass,'#3e6275','#83a7ac','#49636c','#c57942','#345d75']);
+const finishUV={metal:.038,clay:.063,glass:.087};
 
 export function part(group, geometry, color, pos = [0,0,0], rot = [0,0,0]) {
   const mesh = new T.Mesh(geometry, paint);
@@ -80,11 +82,11 @@ export function bake(name, author) {
     if (!node.isMesh) return;
     const geo = node.geometry.index ? node.geometry.toNonIndexed() : node.geometry.clone();
     geo.applyMatrix4(node.matrixWorld);
-    const authored=geo.getAttribute('color');
+    const authored=geo.getAttribute('color'),authoredUV=geo.getAttribute('uv');
     for (const attr of Object.keys(geo.attributes)) if (!['position','normal'].includes(attr)) geo.deleteAttribute(attr);
     const pos=geo.getAttribute('position'), normal=geo.getAttribute('normal'), rgb=new Uint8Array(pos.count*3), uv=new Float32Array(pos.count*2);
     const color=new T.Color(node.userData.color);
-    const surface=node.userData.surface || (timber.has(node.userData.color)?'wood':name.startsWith('forest')?'needle':null);
+    const surface=node.userData.surface || (timber.has(node.userData.color)?'wood':null);
     const tile=surfaceIndex[surface];
     geo.computeBoundingBox();
     const {min,max}=geo.boundingBox;
@@ -99,13 +101,16 @@ export function bake(name, author) {
         const tongue=node.userData.tongue;
         uv[i*2]=(node.userData.color==='#ffe878'?0:.5)+(tongue+.5)/10;
         uv[i*2+1]=Math.min(.999,Math.max(0,(pos.getY(i)-.1)/(tongue?.26+tongue%2*.1:.46)));
+      }else if(surface==='leaf'){
+        uv[i*2]=(.515+.47*authoredUV.getX(i));uv[i*2+1]=(.515+.47*authoredUV.getY(i));
       }else if(tile!==undefined){
         const x=(pos.getX(i)-min.x)/Math.max(.001,max.x-min.x),y=(pos.getY(i)-min.y)/Math.max(.001,max.y-min.y),z=(pos.getZ(i)-min.z)/Math.max(.001,max.z-min.z);
         const u=max.z-min.z>max.x-min.x?z:x, v=Math.abs(normal.getY(i))>.8?(u===x?z:x):y;
         uv[i*2]=((tile%2)+.03+.94*u)/2;uv[i*2+1]=(Math.floor(tile/2)+.03+.94*v)/2;
       }else{
         const glowing=['#ffd98a','#ffd083'].includes(node.userData.color);
-        uv[i*2]=glowing?.012:.003;uv[i*2+1]=.004;
+        uv[i*2]=finishUV[surface] ?? (metal.has(node.userData.color)?finishUV.metal:glowing?.012:.003);
+        uv[i*2+1]=.004;
       }
     }
     geo.setAttribute('uv',new T.BufferAttribute(uv,2));geo.setAttribute('color',new T.Uint8BufferAttribute(rgb,3,true)); parts.push(geo);
