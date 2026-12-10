@@ -24,7 +24,7 @@ app.whenReady().then(async () => {
     await contents.debugger.sendCommand('Page.addScriptToEvaluateOnNewDocument', { source: `
       localStorage.setItem('wildgrid-tutorial-v1', JSON.stringify({ version: 1, enabled: false, language: localStorage.getItem('entrance-language') || 'zh' }));
       const observer = new MutationObserver(() => {
-        const elements = ['.camp-title', '.hero-art', '.menu-buttons', '.header-actions'].map(selector => document.querySelector(selector));
+        const elements = ['.camp-title', '.menu-vista', '.menu-buttons', '.header-actions'].map(selector => document.querySelector(selector));
         if (elements.some(element => !element)) return;
         observer.disconnect();
         window.entranceElements = elements;
@@ -59,7 +59,7 @@ app.whenReady().then(async () => {
       assert.deepEqual(frames[5].slice(0, 2), [1, 1]);
       assert.ok(frames[5][2] > 0 && frames[5][2] < 1);
       assert.deepEqual(frames[6], [1, 1, 1, 1]);
-      assert.equal(await js(`window.entranceAnimations[1].effect.target === document.querySelector('.hero-art')`), true);
+      assert.equal(await js(`window.entranceAnimations[1].effect.target === document.querySelector('.menu-vista')`), true);
       // Re-render the title via its real image-error fallback; animation identity must survive.
       await js(`document.querySelector('.title-lettering').dispatchEvent(new Event('error')); new Promise(resolve => requestAnimationFrame(resolve))`);
       assert.equal(await js(`document.querySelector('.camp-title').getAnimations()[0] === window.entranceAnimations[0]`), true);
@@ -71,7 +71,7 @@ app.whenReady().then(async () => {
       await js(`document.querySelector('.modal-close').click(); new Promise(resolve => requestAnimationFrame(resolve))`);
       await js(`document.querySelector('.menu-adventure').click(); new Promise(resolve => requestAnimationFrame(resolve))`);
       await js(`document.querySelector('.sandbox-back').click(); new Promise(resolve => requestAnimationFrame(resolve))`);
-      assert.equal(await js(`!!document.querySelector('.hero-art') && !document.querySelector('.home-entering')`), true, 'returning home does not replay');
+      assert.equal(await js(`!!document.querySelector('.menu-vista[data-view="home"]') && !document.querySelector('.home-entering')`), true, 'returning home does not replay');
     }
     await media('reduce');
     await win.loadFile(path.join(root, 'dist', 'index.html'));

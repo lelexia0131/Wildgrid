@@ -10,6 +10,7 @@ const profile = path.join(root, '.desktop-smoke', 'hero-current', 'profile-' + p
 mkdirSync(profile, { recursive: true });
 app.setPath('userData', profile);
 app.disableHardwareAcceleration();
+app.commandLine.appendSwitch('disable-webgl');
 const deadline = setTimeout(() => app.exit(1), 30000);
 app.whenReady().then(async () => {
   const win = new BrowserWindow({show:false, webPreferences:{offscreen:true,backgroundThrottling:false}});

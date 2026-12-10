@@ -10,6 +10,9 @@ if(!coverOnly)await prepareTexturesAndModels();
 async function prepareTexturesAndModels(){
   await import('./build-models.mjs');
   await import('./build-rocks.mjs');
+  await import('./build-highlands.mjs');
+  await import('./build-field-stations.mjs');
+  await import('./build-trail-kit.mjs');
   // Low painted blades sit between the taller grass meshes. Keep each clump within its tile.
   const blades=[];
   let seed=5187;
@@ -59,3 +62,4 @@ try{
     console.log(`Rendered ${count} frames for the ${portrait?'portrait':'landscape'} camp cover.`);
   }
 }finally{await session.close();}
+if(!coverOnly)await import('./build-menu-posters.mjs');

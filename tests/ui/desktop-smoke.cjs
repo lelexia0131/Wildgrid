@@ -29,20 +29,23 @@ app.on('web-contents-created', (_event, contents) => {
       assert.equal(JSON.parse(readFileSync(path.join(packaged, 'package.json'), 'utf8')).version,
         JSON.parse(readFileSync(path.join(root, 'package.json'), 'utf8')).version);
       const state = await contents.executeJavaScript(`new Promise(resolve => requestAnimationFrame(() => {
-        const cover = document.querySelector('.home-landscape .hero-art')?.getBoundingClientRect();
+        const cover = document.querySelector('.menu-vista[data-view="home"]')?.getBoundingClientRect();
         const title = document.querySelector('.camp-title')?.getBoundingClientRect();
         const buttons = document.querySelector('.menu-buttons')?.getBoundingClientRect();
         const branding = [...document.querySelectorAll('.camp-title img')];
         resolve({ menu: Boolean(buttons), heading: Boolean(document.querySelector('.menu-page h1')), brandingLoaded: branding.length === 1 && branding.every(img => img.complete && img.naturalWidth > 0), fullCover: cover?.width === innerWidth && cover?.height === innerHeight, controlsFit: Boolean(title && buttons && buttons.top >= title.bottom && buttons.bottom <= innerHeight), protocol: location.protocol });
       }))`);
       if (!state.menu || !state.heading || !state.brandingLoaded || !state.fullCover || !state.controlsFit || state.protocol !== 'wildgrid:' || failures.length) throw new Error(JSON.stringify({ state, failures }));
-      await contents.executeJavaScript(`Promise.all([document.fonts.ready, document.querySelector('.hero-art').decode(),
+      await contents.executeJavaScript(`Promise.all([document.fonts.ready,
+        new Promise(resolve => {function ready(){if(document.querySelector('.menu-vista[data-view="home"][data-ready="true"] canvas[data-ready="true"]'))resolve();else requestAnimationFrame(ready)}ready()}),
         new Promise(resolve => {function settled(){if(document.querySelector('.home-entering'))requestAnimationFrame(settled);else requestAnimationFrame(resolve)}settled()})]).then(()=>true)`);
       const screenshot = await contents.capturePage();
       writeFileSync(path.join(output, 'menu-preview.png'), screenshot.toPNG());
+      // Navigation commits after the click; a hidden window can throttle paint to 1 Hz.
+      // Wait for an actual GPU frame at the panorama and board checks.
       const click = selector => contents.executeJavaScript(`new Promise(resolve => {
         document.querySelector(${JSON.stringify(selector)}).click();
-        requestAnimationFrame(() => resolve());
+        queueMicrotask(resolve);
       })`, true);
       await click('.header [aria-label="设置"]');
       await click('.settings-about');
@@ -56,7 +59,7 @@ app.on('web-contents-created', (_event, contents) => {
       assert.equal(await contents.executeJavaScript(`document.querySelector('dialog').open`), false);
       assert.equal(failures.length, 0, JSON.stringify(failures));
       assert.equal(await contents.executeJavaScript("document.querySelector('.header-actions .board-mode')"), null);
-      assert.ok(await contents.executeJavaScript("document.querySelector('img.hero-art').decode().then(()=>document.querySelector('.hero-art').naturalWidth>0)"));
+      assert.ok(await contents.executeJavaScript("document.querySelector('.menu-vista canvas').getContext('webgl2').drawingBufferWidth>0"));
       await click('.menu-adventure');await click('.mode-sandbox');await click('.sandbox-choice');await click('.sandbox-size-card');
       const modelState=await contents.executeJavaScript(`new Promise((resolve,reject)=>{
         const start=performance.now();function poll(){

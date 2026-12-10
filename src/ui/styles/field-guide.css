@@ -1,0 +1,155 @@
+/* Pages of the camp field guide sit in front of the landscape. */
+.app.vista-menu {
+  --guide-ink: #514231;
+  --guide-paper: #fcf5e4;
+  --guide-rule: #d7cbb4;
+  --guide-margin: clamp(20px, 4.5vw, 84px);
+  --guide-shadow: 0 2px 0 #b2a68c, 0 5px 0 #f3e5c7, 0 6px 0 #786c56, 0 12px 28px #513b2636;
+  isolation: isolate;
+}
+.vista-menu > .menu-vista { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; user-select: none; }
+.menu-vista canvas { display: block; width: 100%; height: 100%; }
+.vista-menu > .ambient { display: none; }
+.vista-menu > main { position: relative; z-index: 1; }
+.app.vista-menu > .header {
+  position: absolute; z-index: 3; inset: calc(var(--safe-top) + 16px) calc(var(--safe-right) + var(--guide-margin)) auto auto;
+  width: auto; min-height: 0; height: auto; padding: 0;
+}
+.app.vista-menu .header-actions { gap: 5px; padding: 3px; border: 1px solid #d7c49e; border-radius: 30px; background: var(--guide-paper); box-shadow: 0 3px 8px #513b2638; }
+.app.vista-menu .header-actions .icon-button { width: 40px; height: 40px; border: 0; border-radius: 50%; color: var(--guide-ink); background: transparent; box-shadow: none; }
+.app.vista-menu .header-actions .icon-button:hover { background: #f4dfb7; }
+.app.vista-menu .back-link {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex: none;
+  width: fit-content; min-height: 44px; height: auto; margin: 0; padding: 7px 15px;
+  color: var(--guide-ink); font-size: 15px; line-height: 1.2; text-shadow: none;
+  border: 1px solid #d7c49e; border-radius: 24px; background: var(--guide-paper); box-shadow: 0 2px 5px #513b2626;
+}
+.app.vista-menu :is(.back-link,.header-actions .icon-button,.sandbox-choice,.sandbox-size-card):focus-visible { outline: 3px solid #bd772c; outline-offset: 3px; }
+
+.vista-menu .sandbox-menu-page:not(.local-maps-page) {
+  display: flex; flex-direction: column; width: 100%; max-width: none; margin: 0;
+  padding: 17px var(--guide-margin) clamp(24px, 7vh, 80px);
+}
+.vista-menu .sandbox-menu-page:not(.local-maps-page) .sandbox-menu-layout { display: flex; flex: 1 0 auto; min-height: 0; align-items: flex-end; padding-top: 20px; }
+.vista-menu .sandbox-menu-page:not(.local-maps-page) .sandbox-menu-copy {
+  --sheet-pad: clamp(16px, 1.8vw, 28px);
+  width: clamp(315px, 34vw, 490px); max-width: 100%; margin: 0; padding: 0 var(--sheet-pad) var(--sheet-pad);
+  border: 1px solid #967857; border-radius: 5px 16px 12px 4px; color: var(--guide-ink); background: var(--guide-paper); box-shadow: var(--guide-shadow);
+}
+.vista-menu .sandbox-menu-copy > h1 {
+  position: relative; isolation: isolate; overflow: hidden; margin: -1px calc(-1 * var(--sheet-pad) - 1px) 9px;
+  padding: .6em var(--sheet-pad) .62em; border-radius: 5px 16px 0 0; border-bottom: 3px solid #c6a570;
+  color: #fff5db; background: var(--binding, #79502d); font: 400 clamp(28px, 3vw, 46px)/1.15 var(--heading-font); text-shadow: none; text-wrap: balance;
+}
+.vista-menu .sandbox-menu-copy > h1::after {
+  content: ''; position: absolute; bottom: 0; right: 0; z-index: -1; width: 43%; height: 74%; background: #f3e7c5; opacity: .12;
+  clip-path: polygon(0 100%, 20% 59%, 26% 66%, 42% 27%, 48% 38%, 63% 0, 80% 51%, 87% 34%, 100% 73%, 100% 100%);
+}
+.screen-sandbox, .screen-sandbox-size { --binding: #375877; }
+.screen-sandbox-theme { --binding: #6e587f; }
+.screen-sandbox-import { --binding: #745a46; }
+.vista-menu .sandbox-choices { gap: 0; }
+.vista-menu .sandbox-choice {
+  min-height: clamp(60px, 8.8vh, 87px); gap: clamp(10px, 1.1vw, 19px); padding: 6px 4px 6px 0;
+  color: var(--guide-ink); background: transparent; border: 0; border-bottom: 1px solid var(--guide-rule); border-radius: 0; box-shadow: none;
+}
+.vista-menu .mode-adventure { color: #7b5128; }
+.vista-menu .mode-survival { color: #89543f; }
+.vista-menu .mode-sandbox { color: #375877; }
+.vista-menu .mode-maps { color: #6e587f; }
+.vista-menu .sandbox-choice:last-child { border-bottom-color: transparent; }
+.vista-menu .sandbox-choice-art { display: grid; place-items: center; width: clamp(44px, 4.4vw, 62px); height: auto; aspect-ratio: 1; }
+.vista-menu .sandbox-choice-art img { display: block; width: 100%; height: 100%; object-fit: contain; filter: sepia(.92) saturate(1.2); }
+.vista-menu .sandbox-choice-copy strong { font: 400 clamp(18px, 1.85vw, 28px)/1.2 var(--heading-font); }
+.vista-menu .sandbox-choice > svg { width: 24px; height: 24px; padding: 3px; color: inherit; }
+@media (hover: hover) {
+  .vista-menu .sandbox-choice:enabled:hover { background: #f4dfb7; border-radius: 6px; box-shadow: none; transform: none; }
+  .vista-menu .sandbox-choice:enabled:hover > svg { transform: translateX(3px); }
+}
+.vista-menu .sandbox-size-choices { padding-top: 6px; gap: 10px; }
+.vista-menu .sandbox-size-card { color: var(--guide-ink); border: 1px solid var(--guide-rule); border-radius: 6px; background: #f3edd9; box-shadow: 0 2px 0 #c9bfa6; }
+.vista-menu .sandbox-size-card:hover { border-color: #a67b41; background: #f4dfb7; }
+.vista-menu .sandbox-theme-card.theme-sky { border-color: #a6bacd; background: #e7edf3; }
+.vista-menu .sandbox-theme-card.theme-sky:hover { border-color: #879db1; background: #dae6ef; }
+.vista-menu .sandbox-import-card { padding: 10px 0 0; border: 0; background: none; box-shadow: none; }
+.vista-menu .sandbox-import-card textarea { margin-top: 8px; border-radius: 5px; border-color: #c9b594; background: #fffdf4; }
+.vista-menu .sandbox-paste { color: var(--guide-ink); background: #f4dfb7; }
+.vista-menu .sandbox-paste:hover { background: #edd2a1; }
+
+/* Collection views keep their original scrolling surfaces and map preview sizes. */
+.vista-menu .local-maps-page, .vista-menu .survival-page, .vista-menu .camp-diary { margin-top: 16px; }
+.vista-menu .local-maps-topline, .vista-menu .survival-heading { padding-right: 112px; }
+.vista-menu :is(.local-maps-topline,.survival-heading,.page-heading) h1 {
+  display: table; margin: 0; padding: .18em .5em .22em; color: #fff6e1; background: #79502d; border-radius: 3px 10px 3px 3px;
+  box-shadow: 0 2px 0 #c7aa76; text-shadow: none; font-weight: 400;
+}
+.vista-menu .camp-diary { padding-bottom: 18px; }
+.vista-menu .adventure-badge-stats > div { background: var(--guide-paper); border-radius: 5px; border-bottom: 2px solid #b0a084; }
+.vista-menu .chapter-card {
+  border: 1px solid #ad9374; border-left: 5px solid #927353; border-radius: 4px 12px 8px 4px;
+  background: #f6efd9; box-shadow: inset 2px 0 #d0bd8d, 0 3px 0 #d6c8a7, 0 5px 0 #998567, 0 9px 17px #513b2625;
+}
+.vista-menu .chapter-card.recommended { border-left-color: #b38a3d; }
+.vista-menu .chapter-card.locked { background: #eae4d8; border-color: #c6b8a4; }
+.vista-menu .local-map-detail, .vista-menu .local-map-card { background: var(--guide-paper); border-radius: 5px 12px 10px 5px; border-color: var(--guide-rule); }
+.vista-menu .local-map-card:hover { background: #faecd3; }
+.vista-menu .local-map-card.active { background: #f4dfb7; border-color: #a67b41; }
+.vista-menu .local-map-empty {
+  flex: 0 1 auto; align-items: flex-start; justify-content: center; align-self: flex-start;
+  width: min(400px, 100%); margin: auto 0 clamp(8px, 6vh, 56px); padding: clamp(24px, 3vw, 40px); text-align: left;
+  border: 1px solid var(--guide-rule); border-top: 5px solid #79502d; border-radius: 4px 12px 10px 4px;
+  background: var(--guide-paper); box-shadow: var(--guide-shadow);
+}
+.vista-menu .local-map-empty-art { width: 64px; height: 64px; }
+.vista-menu .local-map-empty h2 { font-size: 25px; color: var(--guide-ink); }
+.vista-menu .local-map-empty p { color: #725e49; }
+.app.vista-menu .survival-identity {
+  border: 1px solid #78553f; border-left: 5px solid #c4a26a; border-radius: 4px 12px 10px 4px;
+  background: linear-gradient(120deg, #65452f, #80583f); box-shadow: 0 4px 8px #513b2625;
+}
+.vista-menu .survival-identity h2 { color: #fff4d6; }
+.vista-menu .survival-identity p { color: #f1e4c9; }
+.vista-menu .survival-difficulty { border-width: 1px; border-top-width: 4px; border-radius: 5px 10px 7px 5px; }
+.vista-menu .survival-difficulty:enabled:hover { transform: none; filter: brightness(1.04); }
+.vista-menu.screen-survival .survival-notice-region { height: clamp(68px, 12vh, 96px); }
+@media (min-width: 1050px) {
+  .vista-menu .survival-page { align-self: flex-start; width: min(66%, 860px); margin-left: var(--guide-margin); }
+}
+.app.vista-menu.screen-menu .menu-buttons button { border-radius: 5px 12px 8px 5px; }
+
+@media (orientation: portrait) {
+  .app.vista-menu { --guide-margin: clamp(14px, 4vw, 36px); }
+  .vista-menu .sandbox-menu-page:not(.local-maps-page) { padding-bottom: clamp(17px, 4vh, 45px); }
+  .vista-menu .sandbox-menu-page:not(.local-maps-page) .sandbox-menu-copy { width: min(100%, 450px); margin-inline: auto; }
+  .vista-menu .sandbox-choice { min-height: clamp(48px, 7.2vh, 68px); }
+  .vista-menu .sandbox-choice-art { width: clamp(38px, 5.6vh, 56px); }
+  .vista-menu .local-map-empty { align-self: center; }
+  .vista-menu .survival-heading { min-height: 48px; gap: 9px; }
+  .vista-menu .survival-heading h1 { font-size: clamp(19px, 5vw, 28px); }
+}
+@media (max-width: 400px) and (orientation: portrait) {
+  .vista-menu :is(.survival-heading,.local-maps-topline) { flex-direction: column; align-items: flex-start; gap: 10px; padding-right: 0; }
+  .vista-menu .survival-heading .back-link { align-self: flex-start; }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .app.vista-menu { --guide-margin: clamp(14px, 3.7vw, 48px); }
+  .app.vista-menu > .header { top: calc(var(--safe-top) + 6px); }
+  .vista-menu .sandbox-menu-page:not(.local-maps-page) { padding-block: 6px 14px; }
+  .vista-menu .sandbox-menu-page:not(.local-maps-page) .sandbox-menu-layout { padding-top: 8px; }
+  .vista-menu .sandbox-menu-page:not(.local-maps-page) .sandbox-menu-copy { --sheet-pad: 12px; width: clamp(250px, 37vw, 370px); }
+  .vista-menu .sandbox-menu-copy > h1 { font-size: 26px; padding-block: .35em; margin-bottom: 4px; }
+  .vista-menu .sandbox-choice { min-height: 44px; padding-block: 3px; }
+  .vista-menu .sandbox-choice-art { width: 36px; }
+  .vista-menu .sandbox-choice-copy strong { font-size: 18px; }
+  .vista-menu .local-maps-page, .vista-menu .survival-page, .vista-menu .camp-diary { margin-top: 4px; }
+  .vista-menu .survival-heading h1 { font-size: 24px; line-height: 1.25; }
+  .vista-menu .survival-page { gap: 5px; }
+  .vista-menu .survival-page .survival-bottom { margin: 0; }
+  .vista-menu .survival-page .survival-bottom > button { min-height: 44px; padding-block: 6px; }
+  .vista-menu .survival-identity .survival-badge { width: 65px; height: 65px; }
+  .vista-menu .survival-identity p, .vista-menu .survival-xp-track { margin-top: 3px; }
+  .vista-menu .survival-difficulties { min-height: 108px; }
+}
+@media (pointer: coarse) {
+  .app.vista-menu .header-actions .icon-button { width: 44px; height: 44px; }
+}

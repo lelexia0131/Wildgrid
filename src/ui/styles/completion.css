@@ -18,8 +18,8 @@
 .win-modal::after { right: 18px; transform: rotate(28deg) scaleX(-1); }
 .app .win-modal .modal-close {
   top: 12px; right: 12px; z-index: 2; width: 36px; height: 36px; border-radius: 50%;
-  color: #6b8057; border: 1.5px solid #cbd2ac; background: linear-gradient(#fffbee, #eae9cf);
-  box-shadow: inset 0 2px 0 #fffdf5, 0 2px 0 #b6c09c;
+  color: #795e40; border: 1.5px solid #cbd2ac; background: linear-gradient(#fffbee, #efdfbf);
+  box-shadow: inset 0 2px 0 #fffdf5, 0 2px 0 #c0a681;
 }
 .app .win-modal .win-content > h2 {
   margin: 0; padding: 0; color: #496b43; font-size: clamp(28px, 4.5dvh, 36px); line-height: 1.2; letter-spacing: 1px;
@@ -29,15 +29,15 @@
 .app .win-modal .win-level { margin: 0; font-size: 18px; color: #819166; line-height: 1.3; overflow-wrap: anywhere; }
 .app .win-modal .win-content > .primary {
   position: relative; min-height: 48px; height: auto; padding: 10px 12px; gap: 8px; border-radius: 16px;
-  border: 2px solid #456747; background: linear-gradient(#88a66a, #5f8758); color: #fff8dd; font-size: 19px;
-  box-shadow: inset 0 2px 0 #c2d6a1, inset 0 -2px 0 #51764c, 0 5px 0 #3d5e40, 0 8px 12px #4d6b4026;
+  border: 2px solid #7b5128; background: linear-gradient(#ffd778, #fbb343); color: #53361c; font-size: 19px;
+  box-shadow: inset 0 2px 0 #ffe8a3, inset 0 -2px 0 #d58b3e, 0 5px 0 #79502d, 0 8px 12px #79502d26;
   text-shadow: 0 1px 0 #41663b; white-space: normal; line-height: 1.2;
 }
 .win-content > .primary > svg { flex: none; stroke-width: 2.5; filter: drop-shadow(0 1px 0 #41663b); }
-.app .win-modal .win-content > .primary:enabled:hover { background: linear-gradient(#94b176, #6a915f); }
-.app .win-modal .win-content > .primary:enabled:active { transform: translateY(3px); box-shadow: inset 0 2px 0 #b5ca94, 0 2px 0 #3d5e40; }
-.app .win-modal .text-button { position: relative; min-height: 42px; height: auto; margin: 0; padding: 8px; gap: 6px; font-size: 16px; color: #7c8d64; white-space: normal; line-height: 1.2; }
-.app .win-modal .text-button:hover { color: #426645; }
+.app .win-modal .win-content > .primary:enabled:hover { background: linear-gradient(#ffdf90, #ffbd57); }
+.app .win-modal .win-content > .primary:enabled:active { transform: translateY(3px); box-shadow: inset 0 2px 0 #ffe8a3, 0 2px 0 #79502d; }
+.app .win-modal .text-button { position: relative; min-height: 42px; height: auto; margin: 0; padding: 8px; gap: 6px; font-size: 16px; color: #795e40; white-space: normal; line-height: 1.2; }
+.app .win-modal .text-button:hover { color: #53361c; }
 .app .win-modal .survival-win h3 { margin: 0; font-size: clamp(18px, 2.8dvh, 22px); line-height: 1.25; color: #7b8b5b; }
 .app .win-modal .survival-win p { font-size: 14px; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
 .survival-reward { display: grid; gap: 8px; }
@@ -65,7 +65,7 @@
 .win-modal[open] .survival-win > :is(h2, h3) { animation: screen-arrive 300ms 160ms both; }
 .win-modal[open] .reward-earned { animation: screen-arrive 250ms 280ms both; }
 @keyframes reward-xp-glow { 0% { transform: scale(.55); opacity: 0; } 30% { opacity: .7; } 100% { transform: scale(1.6); opacity: 0; } }
-.app .win-modal .survival-win > .secondary { min-height: 42px; height: auto; margin: 0; padding: 8px; gap: 6px; font-size: 16px; line-height: 1.2; background: #faf7e6; border-color: #cdd4af; color: #71845c; box-shadow: none; }
+.app .win-modal .survival-win > .secondary { min-height: 42px; height: auto; margin: 0; padding: 8px; gap: 6px; font-size: 16px; line-height: 1.2; background: #fff1cf; border-color: #d7c49e; color: #795e40; box-shadow: none; }
 .app .win-modal .survival-win > .survival-error { padding: 6px 8px; }
 [lang='en'] .win-modal .win-content > h2 { font-size: clamp(27px, 4.3dvh, 33px); letter-spacing: .3px; }
 [lang='en'] .win-modal .win-content > .primary { font-size: 18px; }

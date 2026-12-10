@@ -145,6 +145,27 @@ test('wild birds fly alone, in flocks and mixed parties at random 30–120 secon
   geometry.dispose();material.dispose();texture.dispose();
 });
 
+test('the mountains keep rooted timber and crags beyond the valley at both quality settings',()=>{
+  const glb=readFileSync('src/assets/3d/highlands.glb');
+  const models=JSON.parse(glb.toString('utf8',20,20+glb.readUInt32LE(12))).nodes.map((node:{name:string})=>node.name);
+  const level=getLevelById(30)!,texture=new Texture(),ray=new Ray(new Vector3(),new Vector3(0,-1,0));
+  const counts=[];
+  for(const quality of ['low','high'] as const){
+    const world=landscape(level,'ground',quality,true),surface=terrainMesh(world,texture,texture,quality);
+    const tree=new MeshBVH((surface.group.children[0] as Mesh).geometry);
+    const distant=surface.objects.filter(p=>p.model.startsWith('alpine_') && world.country.outside(p.x,p.z)>16);
+    assert.deepEqual(new Set(distant.map(p=>p.model)),new Set(models));
+    assert.ok(distant.some(p=>p.model==='alpine_crag') && distant.some(p=>p.model==='alpine_spruce'));
+    for(const p of distant){
+      ray.origin.set(p.x,60,p.z);
+      const floor=tree.raycastFirst(ray,DoubleSide)!.point.y;
+      assert.ok(p.y!<=floor+.001 && p.y!>floor-.5,'floating or buried '+p.model);
+    }
+    counts.push(distant.length);surface.dispose();
+  }
+  texture.dispose();assert.ok(counts[1]>counts[0]);
+});
+
 test('all 60 camp paths meet an open gate, keep dry footing, and connect both ends of any bridge',()=>{
   let bridges=0,banks=0;
   const texture=new Texture(),ray=new Ray(new Vector3(),new Vector3(0,-1,0));

@@ -1,6 +1,6 @@
 .board-mode {
-  margin-inline: auto 5px; border: 1px solid #bec6ac; border-radius: 6px;
-  padding: 2px 8px; background: #f4f1dd; color: #425b45; line-height: 1.3;
+  margin-inline: auto 5px; border: 1px solid #ccb998; border-radius: 6px;
+  padding: 2px 8px; background: #fbefda; color: #694b2e; line-height: 1.3;
   font-family: inherit; font-weight: 700; font-size: 11px; min-height: 22px;
 }
 .board-mode:only-of-type:last-child { margin-right: 0; }
@@ -51,10 +51,10 @@
 [data-renderer="3d"] .clue.complete { color: #385d41; background: #dae7c2; }
 [data-renderer="3d"] .board-legend { margin-top: 7px; }
 .camera-tools { position: absolute; right: 7px; bottom: 7px; display: flex; gap: 2px; z-index: 5; padding: 2px; border: 1px solid #a79b75; border-radius: 8px; background: #fff6dfed; }
-.camera-tools button { display: grid; place-items: center; padding: 4px; min-width: 27px; height: 26px; border: 0; color: #4b5f48; border-radius: 5px; background: none; }
+.camera-tools button { display: grid; place-items: center; padding: 4px; min-width: 27px; height: 26px; border: 0; color: #694b2e; border-radius: 5px; background: none; }
 .camera-tools button:hover { background: #e2d9b5; }
 .camera-tools button[aria-pressed="true"] { color: #fff9ec; background: #925331; }
-.camera-tools button:focus-visible, .board-mode:focus-visible { outline: 2px solid #446a52; }
+.camera-tools button:focus-visible, .board-mode:focus-visible { outline: 2px solid #a67b41; }
 
 
 
@@ -119,7 +119,7 @@
 .world-game .board-section .board .tile[data-cell] { outline:0; background-color:transparent; border:0; box-shadow:none; }
 .world-cell-label { position:absolute; z-index:5; left:-100vw; display:flex; align-items:center; gap:4px; padding:3px 7px; border:1px solid #b9a479; border-radius:6px; background:#fff3d8f2; color:#41563e; font:600 12px/1.35 system-ui; transform:translate(-50%,-100%); pointer-events:none; }
 .world-cell-label .art { width:19px; height:18px; object-fit:contain; }
-.tutorial-replay { align-self:flex-start; color:#456349; background:#f4eccf; border:1px solid #c0b28b; border-radius:7px; padding:4px 9px; font:inherit; }
+.tutorial-replay { align-self:flex-start; color:#755b3e; background:#f4eccf; border:1px solid #c0b28b; border-radius:7px; padding:4px 9px; font:inherit; }
 .app.world-game .tools-panel :is(.facility-panel,.operations) { flex: 0 1 auto; display: flex; flex-direction: column; min-height: 0; padding: 0; background: none; border: 0; border-image: none; box-shadow: none; }
 .app.world-game .tools-panel .panel-heading { flex: none; margin: 0 0 5px; padding: 0 3px 5px; border-bottom: 1px solid #b6a783; color: #3c523b; }
 .world-game .panel-heading h2 { color: #3c523b; }
@@ -145,7 +145,7 @@
 .app.world-game .facility-card:hover:not(:disabled) { background: #f8e7bd; }
 .app.world-game .facility-card.empty { opacity: .67; }
 .app.world-game .facility-art { width: 51px; height: 42px; max-height: 100%; }
-.world-game .quantity { background: transparent; color: #4d604a; }
+.world-game .quantity { background: transparent; color: #755b3e; }
 .app.world-game .tools-panel .rule-dock { flex: none; min-height: 0; height: auto; max-height: 17dvh; overflow: auto; border: 0; border-radius: 0; border-top: 1px solid #c3b48f; background: none; padding: 6px 2px 2px; margin: 5px 0 0; }
 .app.world-game .tools-panel .operations { flex: none; margin: 7px 0 0; border-top: 1px solid #bbad89; padding-top: 7px; }
 .app.world-game .camp-tool-grid { display: flex; justify-content: space-evenly; gap: 3px; }

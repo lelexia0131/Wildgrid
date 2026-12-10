@@ -40,5 +40,5 @@
 .chapter-art { position: relative; aspect-ratio: 320 / 275; }
 .chapter-art > img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
 .journal-chapter-background { object-fit: cover; }
-.level-cover-art, .sandbox-illustration, img.art { object-fit: contain; }
+.level-cover-art, img.art { object-fit: contain; }
 .reward-mark > img { object-fit: contain; }

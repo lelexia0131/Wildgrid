@@ -26,7 +26,11 @@ app.whenReady().then(async () => {
       for (const step of ['welcome','board','viewsDemo','viewsTry','cameraHelp','clues','camp','wrong','right']) {
         assert.equal(await js(`document.querySelector('.tutorial-overlay').dataset.step`), step);
         if (step === 'wrong' || step === 'right') {
-          assert.deepEqual(await js(`(() => { const svg = document.querySelector('.tutorial-example'); return { images: svg.querySelectorAll('image').length, htmlImages: svg.querySelectorAll('img').length, hrefs: [...svg.querySelectorAll('image')].every((img,i) => img.getAttribute('href').includes(i===0?'water-0':'camp_single-0') && img.getAttribute('href').endsWith('.webp')) }; })()`), { images: 2, htmlImages: 0, hrefs: true });
+          assert.equal(await js(`document.querySelector('.board-section').dataset.renderer`), '2d');
+          const hrefs = await js(`Array.from(document.querySelectorAll('.tutorial-example image'), image => image.getAttribute('href'))`);
+          assert.equal(hrefs.length, 2);
+          assert.match(hrefs[0], /\/water-[\w-]+\.svg$/);
+          assert.match(hrefs[1], /\/camp-[\w-]+\.svg$/);
           writeFileSync(path.join(output, `${step}-${language}.png`), (await wc.capturePage()).toPNG());
         }
         if(step==='viewsDemo'){
@@ -38,7 +42,7 @@ app.whenReady().then(async () => {
       assert.equal(await js(`document.querySelector('.tutorial-overlay').dataset.step`), 'select');
     }
     assert.deepEqual(errors, []);
-    console.log('PASS: bilingual tutorial wrong/right examples use the model thumbnails inside the teaching grid and advance to selection.');
+    console.log('PASS: bilingual tutorial examples use the flat water and camp symbols after switching to the plan.');
     clearTimeout(deadline); app.exit(0);
   } catch (error) { console.error(error); clearTimeout(deadline); app.exit(1); }
 });

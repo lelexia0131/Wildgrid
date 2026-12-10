@@ -35,14 +35,15 @@ test('chapter arrows follow the data order, with correct boundaries and real SVG
   assert.doesNotMatch(render(null), /journal-chapter-arrow/);
 });
 
-test('the diary overview and all four chapters display their original landscapes', () => {
-  for (const page of [0, 1]) {
-    assert.match(render(null, completed, 'zh', page), /data-scene="diary"[^>]*><img src="[^"]*camp-diary\.webp"/);
+test('the diary and every chapter start with their matching landscape and portrait 3D posters', () => {
+  for (const chapter of [null, 0, 1, 2, 3]) {
+    const shot = chapter === null ? 'diary' : `chapter-${chapter}`;
+    const markup = render(chapter);
+    assert.ok(markup.includes(`data-shot="${shot}"`));
+    assert.match(markup, new RegExp(`<img[^>]*src="[^"]*/vistas/${shot}\\.webp"`));
+    assert.match(markup, new RegExp(`<source[^>]*media="\\(orientation: portrait\\)"[^>]*srcSet="[^"]*/vistas/${shot}-portrait\\.webp"`, 'i'));
+    assert.doesNotMatch(markup, /journal-chapter-background|camp-diary\.webp/);
   }
-  for (let chapter = 0; chapter < 3; chapter++) {
-    assert.match(render(chapter), new RegExp(`class="journal-chapter-background" src="[^"]*backgrounds/chapter-${chapter}\\.svg"`));
-  }
-  assert.match(render(3), /<svg class="journal-chapter-background cloudsea-background"/);
 });
 
 test('locked chapters retain a disabled arrow and existing level unlocks', () => {

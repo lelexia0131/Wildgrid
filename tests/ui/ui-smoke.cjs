@@ -36,9 +36,10 @@ app.whenReady().then(async () => {
     try { return await contents.executeJavaScript(code, userGesture); }
     catch (error) { throw new Error(`Renderer check failed: ${code.slice(0,240)} (${error.message})`); }
   };
-  const settle = () => new Promise(resolve => setTimeout(resolve, 60));
+  const settle = () => js('new Promise(resolve => requestAnimationFrame(() => resolve()))');
   async function until(expression) {
-    for (let i = 0; i < 50; i++) { if (await js(expression)) return; await settle(); }
+    const end = Date.now() + 3000;
+    do { if (await js(expression)) return; await settle(); } while (Date.now() < end);
     assert.fail(`Timed out: ${expression}`);
   }
   async function click(selector, touch = false) {
@@ -58,7 +59,7 @@ app.whenReady().then(async () => {
     return {board:rect('.board-section'),tools:rect('.tools-panel'),list:rect('.facility-list'),operations:rect('.operations'),dock:!!document.querySelector('.rule-dock'),overflow:document.documentElement.scrollWidth>innerWidth};
   })()`);
   async function load(progress = [], tips = true, current = 30, completed = Array.from({length:29},(_,i)=>i+1)) {
-    await win.loadFile(path.join(root, 'dist', 'index.html'));
+    // The window is already on the game origin. Seed the fixture before its one reload.
     await js(`localStorage.setItem('wildgrid-display-v1','{"mode":"2d","quality":"medium"}'); localStorage.setItem('wildgrid-tutorial-v1', '{"version":1,"enabled":false}'); localStorage.setItem('wildgrid-save-v1', ${JSON.stringify(JSON.stringify({ version: 1, completed, current, progress:{[current]:progress}, settings:{music:.35,effects:.65,muted:false,facilityTips:tips} }))})`);
     await win.loadFile(path.join(root, 'dist', 'index.html'));
     await settle();
@@ -91,11 +92,19 @@ app.whenReady().then(async () => {
       await click('.blueprint-button');
       assert.equal(await js(`document.querySelector('dialog').open`), false);
       assert.ok(await js(`document.querySelectorAll('.board > .tile').length === 64`));
-      await click('[aria-label^="选择L 形林间木屋"]', viewport.touch);
-      const beforeRotation = await js(`document.querySelector('[aria-label^="选择L 形林间木屋"] .model-icon').getAttribute('src')`);
-      await click('[aria-label^="选择L 形林间木屋"]', viewport.touch);
-      assert.match(beforeRotation,/cabin_el-0/);
-      assert.notEqual(await js(`document.querySelector('[aria-label^="选择L 形林间木屋"] .model-icon').getAttribute('src')`), beforeRotation);
+      const cabin = '[data-facility="cabin"][data-shape="el"]';
+      const footprint = () => js(`document.querySelector('${cabin} svg.footprint-art clipPath path')?.getAttribute('d')`);
+      assert.equal(await js(`document.querySelectorAll('.facility-card .model-icon').length`), 0, 'Flat planning uses plan symbols in the inventory');
+      await click(cabin, viewport.touch);
+      const beforeRotation = await footprint();
+      assert.ok(beforeRotation, 'The L-shaped cabin has a plan footprint');
+      await click(cabin, viewport.touch);
+      const rotated = await footprint();
+      assert.ok(rotated && rotated !== beforeRotation, 'Rotating changes the plan footprint');
+      await click('.board-mode', viewport.touch);
+      assert.match(await js(`document.querySelector('${cabin}[aria-pressed="true"] .model-icon').src`), /\/cabin_el-1-(?!plan-)[^/]+\.webp$/);
+      await click('.board-mode', viewport.touch);
+      assert.equal(await footprint(), rotated);
       await toggleTips(viewport.touch);
       const after = await geometry();
       assert.equal(after.dock, false);
@@ -162,6 +171,14 @@ app.whenReady().then(async () => {
       await click('.menu-buttons .primary', viewport.touch);
       assert.equal(await js(`document.querySelectorAll('.placed-facility-art[data-kind="picnic"]').length`), 1);
       const shape = level30.pieces.find(p=>p.id===picnic.id).shape;
+      const placedCells = () => js(`Array.from(document.querySelectorAll('.board .tile[data-piece-id="${picnic.id}"]'), tile => tile.dataset.cell)`);
+      const occupied = await placedCells();
+      assert.ok(occupied.length > 0);
+      await click('.board-mode', viewport.touch);
+      assert.deepEqual(await placedCells(), occupied);
+      await click('.board-mode', viewport.touch);
+      assert.deepEqual(await placedCells(), occupied);
+      assert.deepEqual(await js(`JSON.parse(localStorage.getItem('wildgrid-save-v1')).progress[30]`), [picnic]);
       const cells = shape === 'domino' && picnic.rotation%2 ? [{r:0,c:0},{r:1,c:0}] : [{r:0,c:0},{r:0,c:1}];
       const pickup = (picnic.r+cells[1].r)*8+picnic.c+cells[1].c+1;
       await click(`.board > .tile:nth-child(${pickup})`, viewport.touch);

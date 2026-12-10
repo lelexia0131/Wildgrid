@@ -1,3 +1,5 @@
+@import './field-guide.css';
+
 /* Let the camp occupy the entire viewport. The landscape composition leaves the left foreground open. */
 .screen-menu { --menu-gutter: clamp(24px, 5.6vw, 104px); isolation: isolate; }
 .home-landscape { position: absolute; inset: 0; z-index: 0; overflow: hidden; background: #739c89; pointer-events: none; }
@@ -107,7 +109,7 @@
   .home-entering .camp-title,
   .home-entering .menu-buttons, .home-entering .header-actions { opacity: 0; }
   .home-entering .camp-title { animation: home-title .45s ease-out both; }
-  .home-entering .hero-art {
+  .home-entering > .menu-vista {
     animation: home-landscape-arrive .75s ease-out .45s both;
     animation-play-state: running;
   }

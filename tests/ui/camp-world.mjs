@@ -30,13 +30,13 @@ async function enter(day,{mode='3d',savedMode=mode,tutorial=false,activeStep,pro
       progress:{[day]:progress},settings:{muted:true,facilityNames:names,facilityTips:true}}));
   },{day,mode:savedMode,tutorial,activeStep,progress,names});
   await p.goto(session.url);
-  const hero=p.locator('.home-landscape .hero-art');await hero.waitFor();
+  const hero=p.locator('.menu-vista[data-view="home"][data-ready="true"]');await hero.waitFor();
   assert.equal(await p.locator('.screen-menu .board-mode').count(),0,'the cover has no view switch');
-  assert.equal(await p.locator('.menu-landscape-background canvas').count(),0);
+  assert.equal(await hero.locator('canvas[data-ready="true"]').count(),1);
   const box=await hero.boundingBox();
   assert.deepEqual(box,{x:0,y:0,width:viewport.width,height:viewport.height},'the camp view fills the viewport');
   if(!coverChecked){
-    await hero.evaluate(img=>img.decode());await p.evaluate(()=>document.fonts.ready);
+    assert.equal(await hero.getAttribute('data-motion'),'paused');await p.evaluate(()=>document.fonts.ready);
     await p.waitForLoadState('networkidle');await frame(p);
     // Compare the unobstructed middle of the panorama while leaving the real menu interactive.
     const clip={x:Math.round(box.width*.43),y:Math.round(box.height*.16),width:Math.round(box.width*.49),height:Math.round(box.height*.67)};

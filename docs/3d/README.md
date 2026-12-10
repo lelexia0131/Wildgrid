@@ -2,7 +2,11 @@
 
 建筑、地貌、渲染和复拍标准见[护林营地美术规范](art-direction.md)。[关卡全景](previews/ranger-clearing.webp) · [木屋近景](previews/ranger-details.webp) · [转向观察](previews/ranger-reverse.webp)
 
-每次进入关卡默认打开实景营地。点“平面规划”可切换到方便数格和摆放的棋盘，两种视图共享对局。第一关在玩家实际棋盘上先示范、再引导手动切换。图纸使用平面图案。首页的全屏营地由同一批模型渲染。横屏把木屋留在中右部，竖屏采用更高的独立镜位，同时容纳桥、帐篷、木屋和瞭望塔。系统开启减少动态效果时显示静帧。[横屏首页](previews/home-panorama.webp) · [竖屏首页](previews/home-portrait.webp)
+每次进入关卡默认打开实景营地。点“平面规划”可切换到方便数格和摆放的棋盘，两种视图共享对局。第一关在玩家实际棋盘上先示范、再引导手动切换。图纸使用平面图案。
+
+首页、模式选择、沙盒各步骤、本地地图、荒野求生和日记各章都有实时三维镜位。模式页的路标、沙盒的测绘站、导入页的小舟和求生页的营火各自标记一处营地。菜单镜头缓慢移动，云、水面和部分道具有独立运动。开启系统“减少动态效果”后画面静止，切到后台会停绘。[两处营地的动态实录](previews/menu-vistas-motion.webp) · [模式选择实拍](previews/menu-trailhead.webp) · [沙盒测绘站实拍](previews/menu-survey.webp)
+
+游戏外景从近岸树林延伸到两道山脊。山腰分布云杉和落叶松，幼冷杉沿等高线生长，较高处留有矮桧与岩壁。[第 30 关山地实拍](previews/highland-horizon.webp)
 
 ## 改模型与美术
 
@@ -14,6 +18,9 @@
 | 长椅、背包、果筐、柴捆、蕨丛和风铃草 | [营地物件](../../scripts/art-3d/camp-props.mjs)，[鸟种与物件近景](previews/camp-birds-and-props.webp) |
 | 燕子、喜鹊、加拿大雁和大蓝鹭 | [燕子体型](../../scripts/art-3d/nature.mjs)，[鸟体与翼形](../../scripts/art-3d/birds.mjs)，[飞行与出场时间](../../src/ui/board3d/birds.ts) |
 | 六组原创岩体、坡脚和矿物纹理 | [岩体生成器](../../scripts/art-3d/build-rocks.mjs) |
+| 高山树种、矮桧与节理岩壁 | [山地模型](../../scripts/art-3d/build-highlands.mjs) |
+| 路标、遮阳篷、独木舟、水准仪、测量杆与制图工具 | [野外测绘站](../../scripts/art-3d/build-field-stations.mjs)，[测绘桌、地图与罗盘](../../scripts/art-3d/trail-kit.mjs) |
+| 各菜单的布景、镜头与动态 | [分镜和道具摆位](../../src/ui/board3d/menuShots.ts)，[实时渲染](../../src/ui/board3d/menuVistaScene.ts) |
 | 各关的外景地貌、配色、植被、水岸和山坡 | [关卡外景](../../src/ui/board3d/countryside.ts)，[景观生成](../../src/ui/board3d/landscape.ts)，[地表网格](../../src/ui/board3d/terrainMesh.ts) |
 | 光照、材质、镜头、动效与 GPU 生命周期 | [渲染层](../../src/ui/board3d) |
 | 实际随游戏分发的模型、材质及渲染图 | [游戏资源](../../src/assets/3d) |
@@ -29,9 +36,9 @@ npm run art:3d
 npm run dev
 ```
 
-`art:3d` 导出本地 GLB、烘焙材质并在真实 WebGL 中渲染 68 张透明设施及地形视图、沙盒场景和首页全景。手册中的多格示例使用同一模型的正俯视图，设施卡片使用斜俯视角。通关图纸沿用平面符号。发布包从 `dist/` 取材。可编辑源、研究记录、原始参考图和验收图片都位于发行资源树以外。
+`art:3d` 导出本地 GLB、烘焙材质并在真实 WebGL 中渲染 68 张透明设施及地形视图、沙盒场景和首页全景。手册中的多格示例使用同一模型的正俯视图。实景营地的设施卡片使用斜俯视角。平面规划的设施卡片和地形画笔使用与棋盘一致的平面图案。通关图纸沿用平面符号。发布包从 `dist/` 取材。可编辑源、研究记录、原始参考图和验收图片都位于发行资源树以外。
 
-单独重新生成横竖屏封面（横屏静帧 1920 × 1080、动图 1440 × 810；竖屏静帧 900 × 1600、动图 720 × 1280；动图各 48 帧）可运行 `node scripts/art-3d/build-art.mjs --cover`。首页播放本地 WebP，进入关卡时再加载实时三维渲染器。手绘树冠、建筑轮廓与模型缩略图使用同一套材质。[实景画面](previews/ranger-windows.webp) · [美术与实物参考](sources.md)
+改动制图工具后，用 `node scripts/art-3d/build-trail-kit.mjs` 同步导出 GLB 和六枚透明菜单图标。调整分镜后，运行 `node scripts/art-3d/build-menu-posters.mjs` 更新模式、沙盒、本地地图、营地日记及四个关卡篇章的横竖屏静帧。篇章翻页时使用目标三维场景的首帧淡入，随后接上实时画面。首页后备全景仍可用 `node scripts/art-3d/build-art.mjs --cover` 单独重烘。菜单实拍与动静帧回归可在 `npm run build` 后执行 `node tests/ui/menu-vistas.mjs`。[美术与实物参考](sources.md)
 
 果筐出现在苹果树附近，长椅、背包和柴捆落在小径旁的干燥平地。地面和云海都可能遇到 1～6 只鸟，部分飞行由两个鸟种错开高度和队形经过。首次出现以及相邻两次开场的间隔分别随机取 30～120 秒，只累计可见且允许动态效果的游玩时间。飞鸟与装饰共用真实地形高度，飞行前采样树冠，飞行中在预先计算的航线上插值。[模型对照](previews/camp-style-comparison.webp) · [混合鸟群实录](previews/mixed-flight.mp4)
 

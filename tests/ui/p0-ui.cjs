@@ -63,7 +63,15 @@ app.whenReady().then(async () => {
     })()`);
   }
   async function board() {
-    const state = await js(`(()=>{const b=document.querySelector('.board'),ids=[...b.querySelectorAll('[id]')].map(el=>el.id);return {tiles:b.querySelectorAll(':scope>.tile').length,ids:ids.length===new Set(ids).size,clips:[...b.querySelectorAll('[clip-path]')].every(el=>el.closest('svg').querySelector('clipPath')?.id===el.getAttribute('clip-path').slice(5,-1)),aligned:[...b.querySelectorAll('.placed-facility-art')].every(el=>{const cells=[...b.querySelectorAll('[data-piece-id]')].filter(t=>t.dataset.pieceId===el.dataset.artId).map(t=>t.getBoundingClientRect()),r=el.getBoundingClientRect();return Math.abs(r.left-Math.min(...cells.map(c=>c.left)))<1 && Math.abs(r.right-Math.max(...cells.map(c=>c.right)))<1 && Math.abs(r.top-Math.min(...cells.map(c=>c.top)))<1 && Math.abs(r.bottom-Math.max(...cells.map(c=>c.bottom)))<1}),strokes:[...b.querySelectorAll('.footprint-outline')].every(el=>parseFloat(getComputedStyle(el).strokeWidth)/2===2 && el.hasAttribute('clip-path') && el.getAttribute('vector-effect')==='non-scaling-stroke'),previews:[...document.querySelectorAll('.facility-card .art')].every(el=>el instanceof HTMLImageElement && el.complete && el.naturalWidth>0 && getComputedStyle(el).objectFit==='contain'),android:document.querySelector('.app').hasAttribute('data-android'),filters:[...b.querySelectorAll('.art')].every(el=>getComputedStyle(el).filter==='none')};})()`);
+    const state = await js(`(()=>{const b=document.querySelector('.board'),ids=[...b.querySelectorAll('[id]')].map(el=>el.id);return {tiles:b.querySelectorAll(':scope>.tile').length,ids:ids.length===new Set(ids).size,clips:[...b.querySelectorAll('[clip-path]')].every(el=>el.closest('svg').querySelector('clipPath')?.id===el.getAttribute('clip-path').slice(5,-1)),aligned:[...b.querySelectorAll('.placed-facility-art')].every(el=>{const cells=[...b.querySelectorAll('[data-piece-id]')].filter(t=>t.dataset.pieceId===el.dataset.artId).map(t=>t.getBoundingClientRect()),r=el.getBoundingClientRect();return Math.abs(r.left-Math.min(...cells.map(c=>c.left)))<1 && Math.abs(r.right-Math.max(...cells.map(c=>c.right)))<1 && Math.abs(r.top-Math.min(...cells.map(c=>c.top)))<1 && Math.abs(r.bottom-Math.max(...cells.map(c=>c.bottom)))<1}),strokes:[...b.querySelectorAll('.footprint-outline')].every(el=>parseFloat(getComputedStyle(el).strokeWidth)/2===2 && el.hasAttribute('clip-path') && el.getAttribute('vector-effect')==='non-scaling-stroke'),android:document.querySelector('.app').hasAttribute('data-android'),filters:[...b.querySelectorAll('.art')].every(el=>getComputedStyle(el).filter==='none')};})()`);
+    state.previews = await js(`[...document.querySelectorAll('.facility-card')].every(card => {
+      const symbol = card.querySelector('.facility-art > .art');
+      if (symbol instanceof HTMLImageElement) {
+        return symbol.src.endsWith('.svg') && symbol.complete && symbol.naturalWidth > 0 && getComputedStyle(symbol).objectFit === 'contain';
+      }
+      return symbol instanceof SVGSVGElement && symbol.viewBox.baseVal.width > 0 && symbol.viewBox.baseVal.height > 0
+        && symbol.preserveAspectRatio.baseVal.meetOrSlice === SVGPreserveAspectRatio.SVG_MEETORSLICE_MEET;
+    })`);
     assert.ok(state.ids && state.clips && state.aligned && state.strokes && state.previews,JSON.stringify(state));
     if(state.android) assert.ok(state.filters,JSON.stringify(state));
     results.push({type:'board',...state});
@@ -130,9 +138,13 @@ app.whenReady().then(async () => {
     for(const [kind,shape] of [['camp','long'],['camp','domino'],['camp','el'],['picnic','domino'],['cabin','el']]) {
       const card=`[data-facility="${kind}"][data-shape="${shape}"]`;
       await click(card);
+      const outline = () => js(`document.querySelector('${card} svg.footprint-art clipPath path').getAttribute('d')`);
+      let previous = await outline();
       for(let direction=0;direction<4;direction++) {
         await click(card);await wait(160);await board();
-        assert.ok(await js(`(()=>{const img=document.querySelector('${card} .model-icon');return img.complete && img.naturalWidth>0 && getComputedStyle(img).objectFit==='contain' && img.src.includes('${kind}_${shape}-')})()`));
+        const current = await outline();
+        assert.notEqual(current, previous, `${kind} ${shape} footprint after rotation ${direction + 1}`);
+        previous = current;
       }
       await click('[data-cell="3,3"]');
       for(let i=0;i<4;i++) {
@@ -151,7 +163,11 @@ app.whenReady().then(async () => {
     const scenes=[];
     for(let i=0;i<3;i++) {
       scenes.push(await js(`document.querySelector('.survival-generation-page').dataset.scene`));
-      assert.ok(await js(`!!document.querySelector('.generation-background img[src*=\"chapter-\"]')`));
+      assert.ok(await js(`(() => {
+        const scene=document.querySelector('.survival-generation-page').dataset.scene;
+        const vista=document.querySelector('.menu-vista[data-view="chapter"]');
+        return vista?.dataset.shot==='chapter-'+scene && (vista.dataset.ready==='true' || !!vista.querySelector('.journal-chapter-background'));
+      })()`));
       await wait(1600); await shot(`generation-${i}`); await click('.survival-generation-page button'); assert.ok(await js(`!!document.querySelector('.survival-identity')`));
       if(i<2) await click('.survival-difficulty');
     }

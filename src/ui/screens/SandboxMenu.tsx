@@ -1,9 +1,9 @@
 import { useI18n } from '../../localization/LanguageContext';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ClipboardPaste, Image, Map, Pencil, PencilRuler, Trash2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ClipboardPaste, Image, Pencil, PencilRuler, Trash2, X } from 'lucide-react';
 import { Art, FacilityArt } from '../components/Art';
 import { MenuIcon } from '../components/MenuIcon';
-import { SandboxArt } from '../components/SandboxArt';
+import { art } from '../../assets/art';
 import { readClipboard } from '../../platform/clipboard';
 import { audio } from '../../platform/audio/WildernessAudio';
 import { key } from '../../engine';
@@ -14,8 +14,13 @@ import { deleteLocalMap, renameLocalMap, setLocalMapIcon } from '../../save-syst
 import { MAP_ICON_CHOICES } from '../../game-modes/sandbox/mapIcons';
 import type { MapIconId } from '../../game-modes/sandbox/mapIcons';
 
-function ModeLettering({ children }: { children: string }) {
-  return <strong className="mode-lettering" aria-label={children}>{[...children].map((letter, i) => <span key={i} aria-hidden="true">{letter}</span>)}</strong>;
+function TrailChoice({ label, icon, className = '', sound, onClick }: {
+  label: string; icon: Parameters<typeof art.trailIcon>[0]; className?: string; sound?: 'handled'; onClick: () => void;
+}) {
+  return <button className={`sandbox-choice ${className}`} data-sound={sound} onClick={onClick}>
+    <span className="sandbox-choice-art"><img className="art" src={art.trailIcon(icon)} alt="" draggable={false}/></span>
+    <span className="sandbox-choice-copy"><strong>{label}</strong></span><ArrowRight size={18}/>
+  </button>;
 }
 
 type SandboxScreen = 'adventure' | 'sandbox' | 'sandbox-size' | 'sandbox-theme' | 'sandbox-import' | 'local-maps';
@@ -105,20 +110,20 @@ export function SandboxMenu({ screen, onBack, onContinue, onSurvival, onNavigate
     catch (cause) { setError(cause instanceof Error ? cause.message : '地图代码无效或已损坏'); audio.feedback('error'); }
   }
 
-  return <main className={`sandbox-menu-page ${screen === 'sandbox-import' ? 'sandbox-import-page' : ''} ${screen === 'local-maps' ? 'local-maps-page' : ''}`}>
+  return <main className={screen === 'local-maps' ? 'sandbox-menu-page local-maps-page' : 'sandbox-menu-page'}>
     {screen === 'local-maps' ? <div className="local-maps-topline"><button className="back-link sandbox-back" data-sound="close" aria-label={t("返回上一页")} onClick={onBack}><ArrowLeft size={16}/>{t("返回")}</button><h1>{localize(title)}</h1></div> : <button className="back-link sandbox-back" data-sound="close" aria-label={t("返回上一页")} onClick={onBack}><ArrowLeft size={16}/>{t("返回")}</button>}
     <div className="sandbox-menu-layout">
       <div className="sandbox-menu-copy">
         {screen !== 'local-maps' && <h1>{localize(title)}</h1>}
         {screen === 'adventure' && <div className="sandbox-choices">
-          <button className="sandbox-choice mode-adventure" data-sound="handled" onClick={onContinue}><span className="sandbox-choice-art"><MenuIcon kind="adventure"/></span><span className="sandbox-choice-copy"><ModeLettering>{t("继续冒险")}</ModeLettering></span><ArrowRight size={18}/></button>
-          <button className="sandbox-choice survival-entry mode-survival" data-sound="handled" onClick={onSurvival}><span className="sandbox-choice-art"><MenuIcon kind="survival"/></span><span className="sandbox-choice-copy"><ModeLettering>{t("荒野求生")}</ModeLettering></span><ArrowRight size={18}/></button>
-          <button className="sandbox-choice mode-sandbox" onClick={() => onNavigate('sandbox')}><span className="sandbox-choice-art"><MenuIcon kind="sandbox"/></span><span className="sandbox-choice-copy"><ModeLettering>{t("沙盒模式")}</ModeLettering></span><ArrowRight size={18}/></button>
-          <button className="sandbox-choice mode-maps" onClick={() => onNavigate('local-maps')}><span className="sandbox-choice-art"><MenuIcon kind="maps"/></span><span className="sandbox-choice-copy"><ModeLettering>{t("本地地图")}</ModeLettering></span><ArrowRight size={18}/></button>
+          <TrailChoice label={t("继续冒险")} icon="trail_compass" className="mode-adventure" sound="handled" onClick={onContinue}/>
+          <TrailChoice label={t("荒野求生")} icon="camp_pack" className="survival-entry mode-survival" sound="handled" onClick={onSurvival}/>
+          <TrailChoice label={t("沙盒模式")} icon="survey_table" className="mode-sandbox" onClick={() => onNavigate('sandbox')}/>
+          <TrailChoice label={t("本地地图")} icon="folded_map" className="mode-maps" onClick={() => onNavigate('local-maps')}/>
         </div>}
         {screen === 'sandbox' && <div className="sandbox-choices">
-          <button className="sandbox-choice" onClick={() => onNavigate('sandbox-size')}><span className="sandbox-choice-icon"><PencilRuler size={25}/></span><span className="sandbox-choice-copy"><strong>{t("创造地图")}</strong></span><ArrowRight size={18}/></button>
-          <button className="sandbox-choice" onClick={() => onNavigate('sandbox-import')}><span className="sandbox-choice-icon"><Map size={25}/></span><span className="sandbox-choice-copy"><strong>{t("导入地图")}</strong></span><ArrowRight size={18}/></button>
+          <TrailChoice label={t("创造地图")} icon="field_dividers" onClick={() => onNavigate('sandbox-size')}/>
+          <TrailChoice label={t("导入地图")} icon="map_case" onClick={() => onNavigate('sandbox-import')}/>
         </div>}
         {screen === 'sandbox-size' && <div className="sandbox-size-choices">
           {([6, 8] as const).map(size => <button key={size} className="sandbox-size-card" data-sound={size === 6 ? 'handled' : 'confirm'} onClick={() => size === 6 ? onCreate(size) : onNavigate('sandbox-theme')}>
@@ -154,7 +159,6 @@ export function SandboxMenu({ screen, onBack, onContinue, onSurvival, onNavigate
           </section>
         </div> : <div className="local-map-empty"><span className="local-map-empty-art"><MenuIcon kind="maps"/></span><h2>{t("还没有本地地图")}</h2><p>{t("创造或导入地图后，点击保存，就能在这里找到本地存档。")}</p></div>)}
       </div>
-      {screen !== 'local-maps' && <div className="sandbox-menu-art" aria-hidden="true"><SandboxArt variant={screen === 'adventure' ? 'adventure' : 'sandbox'}/></div>}
     </div>
     {mapAction && <dialog ref={dialogRef} className="modal local-map-modal" aria-labelledby="local-map-dialog-title" onCancel={event => { event.preventDefault(); closeMapDialog(); }} onClick={event => {
       if (event.target !== event.currentTarget) return;

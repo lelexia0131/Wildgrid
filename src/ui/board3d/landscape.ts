@@ -275,6 +275,45 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
       }
       add(id,x,z,rand(r,c,59)*Math.PI*2,scale,height(x,z)-.022);
     }
+    // At this distance the crowns read as patches of forest. Keep individual
+    // trees on the actual hillside so the skyline and parallax survive a turn.
+    const spacing=quality==='low'?3.1:quality==='medium'?2.55:2.20;
+    const edge=Math.ceil((size/2+38)/spacing);
+    for(let r=-edge;r<=edge;r++)for(let c=-edge;c<=edge;c++){
+      const x=size/2+(c+rand(r,c,112)*.85)*spacing,z=size/2+(r+rand(r,c,113)*.85)*spacing;
+      const d=distanceOutside(x,z);
+      if(d<Math.max(6.8,reach-4) || d>38 || country.river(x,z)<.9)continue;
+      const y=height(x,z);
+      if(sky&&y<-1.38)continue;
+      const timber=.47+.27*Math.sin(.33*x+.20*z+seed)+.26*Math.cos(.42*z+.8*Math.sin(x*.28));
+      const h=country.relief(x,z),treeline=6.1+2.1*timber;
+      const riseX=country.relief(x+.8,z)-h,riseZ=country.relief(x,z+.8)-h;
+      const grade=Math.hypot(riseX,riseZ)/.8;
+      const v=rand(r,c,114),aspect=rand(r,c,115),s=rand(r,c,116);
+      let model:string,scale:number,angle=aspect*Math.PI*2;
+      if(grade>.67 && v<.035+.060*timber){
+        model='alpine_crag';scale=.84+1.15*s;
+        angle=Math.atan2(riseX,riseZ)+aspect*.46;
+      }else{
+        if(v>timber*(1-smooth(treeline-1,treeline+3,h)) || grade>1.72)continue;
+        model=h>treeline || grade>1.42?'alpine_juniper':aspect>.77?'alpine_larch':'alpine_spruce';
+        scale=(.66+.74*s)*(1-.25*smooth(treeline-3,treeline,h));
+      }
+      add(model,x,z,angle,scale,y-(model==='alpine_crag'?.24:.055)*scale);
+      if((model==='alpine_larch'||model==='alpine_spruce') && grade>.20 && h<treeline-.3 && v<.23+timber*.39){
+        const bearing=Math.atan2(-riseX,riseZ)+.35*(s-.5);
+        const tx=Math.cos(bearing),tz=Math.sin(bearing);
+        const count=3+Math.floor(rand(r,c,117)*(timber>.67?6:3));
+        for(let i=0;i<count;i++){
+          const along=(i-(count-1)/2+.75*rand(r,c,120+i))*.64;
+          const across=(rand(r,c,130+i)-.5)*1.42+.28*Math.sin(along+angle);
+          const px=x+tx*along-tz*across,pz=z+tz*along+tx*across,root=height(px,pz);
+          if((sky&&root<=-1.38)||distanceOutside(px,pz)<6.4||distanceOutside(px,pz)>38||country.river(px,pz)<=.85)continue;
+          const young=(.51+.58*rand(r,c,140+i))*(1-.12*Math.abs(along)/3);
+          add('alpine_young_fir',px,pz,angle+i*2.4,young,root-.045);
+        }
+      }
+    }
   }
   const waterCell=(r:number,c:number)=>kind(r,c)==='water';
   const banks:{x:number;z:number;dx:number;dz:number}[]=[];

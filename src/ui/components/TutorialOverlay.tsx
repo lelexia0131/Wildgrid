@@ -53,7 +53,7 @@ function placeNarration(targets: Rect[], width: number, height: number, viewport
 }
 type Props = { lesson: TutorialLesson; step: TutorialStep; index: number; language: Language; onNext: () => void; onBack: () => void; onSkip: () => void; portal?: HTMLElement | null };
 export function TutorialOverlay({ lesson, step, index, language, onNext, onBack, onSkip, portal }: Props) {
-  const {mode,preview,fallback}=useDisplay(),miniature=mode==='3d',illustration=art.modelIcon;
+  const {mode,preview,fallback}=useDisplay(),miniature=mode==='3d',illustration=miniature?art.modelIcon:art.object;
   const [demoReady,setDemoReady]=useState(false),[replay,setReplay]=useState(0);
   useEffect(()=>{
     if(step.id!=='viewsDemo'&&step.id!=='cameraHelp')return;

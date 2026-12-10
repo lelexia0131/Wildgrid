@@ -8,6 +8,8 @@ const root = path.resolve(__dirname, '../..');
 const output = path.join(root, '.desktop-smoke', 'home-visual');
 mkdirSync(output, { recursive: true });
 app.disableHardwareAcceleration();
+// This fixture covers the animated and still posters when WebGL is unavailable.
+app.commandLine.appendSwitch('disable-webgl');
 app.setPath('userData', path.join(output, `profile-${process.pid}`));
 const deadline = setTimeout(() => app.exit(1), 60000);
 app.whenReady().then(async () => {

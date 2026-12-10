@@ -8,10 +8,12 @@ function groundedObjects(land:Landscape,pos:number[],faces:number[],start:number
   if(!land.surround)return land.objects;
   const objects=land.objects.map(obj=>({...obj}));
   const bins=new Map<number,{obj:typeof objects[number];offset:number}[]>();
-  const key=(x:number,z:number)=>(x+32)*128+z+32;
+  const key=(x:number,z:number)=>x*256+z;
+  let xmin=Infinity,zmin=Infinity,xmax=-Infinity,zmax=-Infinity;
   for(const obj of objects){
     if(land.country.outside(obj.x,obj.z)<.48||obj.model.startsWith('cloud')||obj.model==='footbridge')continue;
-    const bin=key(Math.floor(obj.x),Math.floor(obj.z)),items=bins.get(bin)??[];
+    const x=Math.floor(obj.x),z=Math.floor(obj.z),bin=key(x,z),items=bins.get(bin)??[];
+    xmin=Math.min(xmin,x);xmax=Math.max(xmax,x);zmin=Math.min(zmin,z);zmax=Math.max(zmax,z);
     items.push({obj,offset:(obj.y??0)-land.height(obj.x,obj.z)});bins.set(bin,items);
   }
   // Sample the actual coarse hillside triangles, not the smooth function used to author
@@ -20,8 +22,8 @@ function groundedObjects(land:Landscape,pos:number[],faces:number[],start:number
     const a=faces[i]*3,b=faces[i+1]*3,c=faces[i+2]*3,ax=pos[a],az=pos[a+2];
     const bx=pos[b]-ax,bz=pos[b+2]-az,cx=pos[c]-ax,cz=pos[c+2]-az,det=bx*cz-bz*cx;
     if(Math.abs(det)<1e-8)continue;
-    const xl=Math.max(-18,Math.floor(ax+Math.min(0,bx,cx))),xh=Math.min(land.size+18,Math.floor(ax+Math.max(0,bx,cx)));
-    const zl=Math.max(-18,Math.floor(az+Math.min(0,bz,cz))),zh=Math.min(land.size+18,Math.floor(az+Math.max(0,bz,cz)));
+    const xl=Math.max(xmin,Math.floor(ax+Math.min(0,bx,cx))),xh=Math.min(xmax,Math.floor(ax+Math.max(0,bx,cx)));
+    const zl=Math.max(zmin,Math.floor(az+Math.min(0,bz,cz))),zh=Math.min(zmax,Math.floor(az+Math.max(0,bz,cz)));
     for(let x=xl;x<=xh;x++)for(let z=zl;z<=zh;z++)for(const {obj,offset} of bins.get(key(x,z))??[]){
       const dx=obj.x-ax,dz=obj.z-az,u=(dx*cz-dz*cx)/det,v=(bx*dz-bz*dx)/det;
       if(u>=0&&v>=0&&u+v<=1)obj.y=pos[a+1]+u*(pos[b+1]-pos[a+1])+v*(pos[c+1]-pos[a+1])+offset;
@@ -76,7 +78,7 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
     // A single opaque mesh continues through the visible valley out to the fog horizon.
     const nearSteps=quality==='high'?48:30;
     const expansion=[...Array.from({length:nearSteps},(_,i)=>(i+1)*4.8/nearSteps),
-      ...Array.from({length:15},(_,i)=>4.8+(i+1)*.36),11.5,13,15,18,22,28,36,47,62,82];
+      ...Array.from({length:15},(_,i)=>4.8+(i+1)*.36),11.5,13,15,17,19,22,25,28,31,34,38,42,47,62,82];
     for(const distance of expansion){
       const next:number[]=[];
       for(const vertex of rim){
@@ -116,13 +118,34 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
   }
   const trailMap=new T.DataTexture(mask,cols,rows,T.RedFormat);
   trailMap.minFilter=trailMap.magFilter=T.LinearFilter;trailMap.needsUpdate=true;
+  // Mountain woods lie outside the camp's directional shadow map. Paint their
+  // short, soft shadows onto the hillside itself, including slopes above the clouds.
+  const shadeSpan=size+80,texels=4,side=land.surround?shadeSpan*texels:1;
+  const shade=new Uint8Array(side*side);
+  for(const obj of land.objects){
+    if(!obj.model.startsWith('alpine_'))continue;
+    const s=obj.scale??1,crag=obj.model==='alpine_crag';
+    const cx=(obj.x+40+(crag?.22:.36)*s)*texels,cz=(obj.z+40-.25*s)*texels;
+    const radius=(crag?1.42:1.02)*s*texels;
+    for(let j=Math.max(0,Math.floor(cz-radius));j<Math.min(side,cz+radius);j++){
+      for(let i=Math.max(0,Math.floor(cx-radius));i<Math.min(side,cx+radius);i++){
+        const dx=(i+.5-cx)/radius,dz=(j+.5-cz)/radius;
+        const along=dx*.81-dz*.59,across=dz*.81+dx*.59;
+        const occlusion=Math.max(0,1-along*along-across*across*2.2);
+        shade[j*side+i]=Math.max(shade[j*side+i],Math.round(255*occlusion*occlusion));
+      }
+    }
+  }
+  const ridgeShade=new T.DataTexture(shade,side,side,T.RedFormat);
+  ridgeShade.minFilter=ridgeShade.magFilter=T.LinearFilter;ridgeShade.needsUpdate=true;
   const surfaceMaterial=new T.MeshStandardMaterial({vertexColors:true,map:sky?(land.surround?granite:null):meadow,roughness:.94});
   if(sky && land.surround)surfaceMaterial.onBeforeCompile=shader=>{
     shader.uniforms.cloudLight={value:new T.Color('#f7f8ef').lerp(new T.Color(palette.paper),.30)};
     shader.uniforms.cloudShade={value:new T.Color('#a0c4d6').lerp(new T.Color(palette.haze),.20)};
     shader.uniforms.wind={value:seed%27};
+    shader.uniforms.ridgeShade={value:ridgeShade};shader.uniforms.shadeSpan={value:shadeSpan};
     shader.vertexShader='varying vec3 plateau;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nplateau=position;');
-    shader.fragmentShader='varying vec3 plateau;uniform vec3 cloudLight,cloudShade;uniform float wind;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    shader.fragmentShader='varying vec3 plateau;uniform vec3 cloudLight,cloudShade;uniform float wind,shadeSpan;uniform sampler2D ridgeShade;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       #include <color_fragment>
       vec2 p=plateau.xz;
       vec2 drift=p+vec2(1.7*sin(p.y*.46+wind),1.1*cos(p.x*.38-wind));
@@ -132,15 +155,18 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
       float exposed=smoothstep(-1.74,-.79,plateau.y+.14*curl);
       vec3 summit=mix(vec3(.21,.34,.41),vec3(.55,.68,.69),diffuseColor.g);
       diffuseColor.rgb=mix(vapor,summit,exposed);
+      diffuseColor.rgb*=1.-.42*texture2D(ridgeShade,(p+40.)/shadeSpan).r*exposed;
     `);
   };
   else if(!sky)surfaceMaterial.onBeforeCompile=shader=>{
     shader.uniforms.granite={value:granite};shader.uniforms.boardWidth={value:size};
+    shader.uniforms.ridgeSeed={value:seed};
+    shader.uniforms.ridgeShade={value:ridgeShade};shader.uniforms.shadeSpan={value:shadeSpan};
     shader.uniforms.rockSlope={value:form==='bluff'?.065:.13};
     shader.uniforms.trailMap={value:trailMap};shader.uniforms.trailBounds={value:new T.Vector4(bounds.xmin,bounds.zmin,width,depth)};
     shader.uniforms.gridSeam={value:showGrid?1:0};
     shader.vertexShader='attribute float shoreDistance; varying float shore; varying vec3 soilPosition,soilNormal;\n'+shader.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nsoilPosition=position;soilNormal=normal;shore=shoreDistance;');
-    shader.fragmentShader='uniform sampler2D granite,trailMap; uniform vec4 trailBounds; uniform float boardWidth,rockSlope,gridSeam; varying float shore; varying vec3 soilPosition,soilNormal;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
+    shader.fragmentShader='uniform sampler2D granite,trailMap,ridgeShade; uniform vec4 trailBounds; uniform float boardWidth,rockSlope,gridSeam,ridgeSeed,shadeSpan; varying float shore; varying vec3 soilPosition,soilNormal;\n'+shader.fragmentShader.replace('#include <color_fragment>',`
       vec2 p=soilPosition.xz;float verge=max(max(-p.x,-p.y),max(p.x-boardWidth,p.y-boardWidth));
       float grain=dot(diffuseColor.rgb,vec3(.22,.67,.11));
       float fieldTone=sin(p.x*.92+1.4*sin(.73*p.y))*cos(.64*p.y+sin(.35*p.x));
@@ -151,8 +177,17 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
       float slope=1.-abs(gn.y)+.035*sin(soilPosition.y*5.7+p.x*.83-p.y*.36);
       float facet=smoothstep(rockSlope,rockSlope+.29,slope)*smoothstep(.6,1.8,verge);
       vec3 stone=texture2D(granite,vec2(p.x*.40+p.y*.35,soilPosition.y*.8+p.y*.16)).rgb;
-      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.77,.85,.83),smoothstep(9.,34.,verge)*.30);
+      stone=mix(stone,vec3(.36,.40,.37)*(.92+.10*fieldTone),smoothstep(9.,24.,verge)*.75);
       diffuseColor.rgb=mix(diffuseColor.rgb,stone,facet);
+      // Continuous forest / heath / shale bands keep the mountain legible behind
+      // individual crowns. Exposed ridgelines pick up cooler atmospheric light.
+      float upland=smoothstep(8.,18.,verge);
+      float timber=.47+.27*sin(.33*p.x+.20*p.y+ridgeSeed)+.26*cos(.42*p.y+.8*sin(.28*p.x));
+      float belt=smoothstep(.26,.81,timber)*(1.-smoothstep(6.,9.,soilPosition.y));
+      diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(.49,.68,.70),upland*belt*(1.-.7*facet));
+      float shoulder=smoothstep(6.0,11.5,soilPosition.y+fieldTone);
+      diffuseColor.rgb=mix(diffuseColor.rgb,stone*vec3(.79,.88,.94),upland*shoulder*(.34+.45*facet));
+      diffuseColor.rgb*=1.-.49*texture2D(ridgeShade,(p+40.)/shadeSpan).r;
       float grains=texture2D(granite,p*1.5).r;
       float lip=shore+.018*sin(15.*p.x+6.*p.y)+.015*cos(13.*p.y);
       float sandbar=.50+.42*sin(2.7*p.x+sin(2.1*p.y))*cos(2.0*p.y);
@@ -291,7 +326,7 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
   const lines=new T.BufferGeometry();lines.setAttribute('position',new T.Float32BufferAttribute(grid,3));
   group.add(new T.LineSegments(lines,new T.LineBasicMaterial({color:sky?0x65878e:0x475c32,transparent:true,opacity:sky?.43:.24})));
   return {group,time,objects:groundedObjects(land,positions,indices,innerFaces),dispose(){
-    trailMap.dispose();
+    trailMap.dispose();ridgeShade.dispose();
     group.removeFromParent();
     group.traverse(node=>{if(node instanceof T.Mesh || node instanceof T.LineSegments){node.geometry.dispose();node.material.dispose();}});
   }};

@@ -6,7 +6,7 @@ import type { BoardLayer, Cell, GameMode, Level, Piece, Placement, Status } from
 import { BoardCanvas } from '../board3d/BoardCanvas';
 import { useDisplay } from '../board3d/display';
 import { useI18n } from '../../localization/LanguageContext';
-import { Art, FacilityArt, FootprintSurface, PlanArtwork } from './Art';
+import { Art, FacilityArt, FootprintSurface } from './Art';
 import { HintBoardOverlay } from './HintBoardOverlay';
 
 const names = { ...facilityNames, ...terrainNames, anchor: '系留桩', cloud: '低云' };
@@ -53,7 +53,7 @@ export function GameBoard({ boardRef, mode, level, placements, result, celebrati
   const inspectedFixed=inspect && (layer==='sky'?level.sky?.clouds:level.sky?.anchors)?.some(p=>key(p)===key(inspect));
   const inspectedKind=inspectedAt?level.pieces.find(p=>p.id===inspectedAt.id)!.kind:inspectedFixed?(layer==='sky'?'cloud':'anchor'):
     inspect && layer==='ground'?level.terrain.find(p=>key(p)===key(inspect))?.kind:undefined;
-  return <PlanArtwork.Provider value={!is3d}><section ref={boardRef} data-layer={layer} data-renderer={display.mode} className={`board-section ${celebration ? 'celebrating' : ''} ${mode === 'survival' ? 'reward-board' : ''} ${level.sky ? 'layered-board' : ''}`} aria-label={t("营地棋盘")}><div className="board-topline"><span><Compass size={16}/>  {t("营地规划图")}</span><button type="button" className="board-mode" data-tutorial="board-view" title={t(is3d ? '平面规划' : '实景营地')} aria-label={t(is3d ? '平面规划' : '实景营地')} onClick={()=>{const next=is3d?'2d':'3d';setHover(null);display.change({mode:next});onViewSwitch?.(next);}}>{t(is3d?'平面规划':'实景营地')}</button>{level.sky && <div className="board-view-controls"><div className="board-layer-switch" role="group" aria-label={t('切换棋盘')}>
+  return <section ref={boardRef} data-layer={layer} data-renderer={display.mode} className={`board-section ${celebration ? 'celebrating' : ''} ${mode === 'survival' ? 'reward-board' : ''} ${level.sky ? 'layered-board' : ''}`} aria-label={t("营地棋盘")}><div className="board-topline"><span><Compass size={16}/>  {t("营地规划图")}</span><button type="button" className="board-mode" data-tutorial="board-view" title={t(is3d ? '平面规划' : '实景营地')} aria-label={t(is3d ? '平面规划' : '实景营地')} onClick={()=>{const next=is3d?'2d':'3d';setHover(null);display.change({mode:next});onViewSwitch?.(next);}}>{t(is3d?'平面规划':'实景营地')}</button>{level.sky && <div className="board-view-controls"><div className="board-layer-switch" role="group" aria-label={t('切换棋盘')}>
     {(['ground', 'sky'] as const).map(view => {
       const pieces = level.pieces.filter(p => facilityLayer(p.kind) === view);
       const invalid = pieces.some(p => result.issues[p.id]?.status === 'INVALID');
@@ -105,5 +105,5 @@ export function GameBoard({ boardRef, mode, level, placements, result, celebrati
         </div>
         <div className="board-legend"><span><i className="yellow-dash"/> {localize(mode === 'sandbox-editor' ? t("自动生成行列目标") : t("待占格数"))}</span><span><span className="legend-dot"/> {localize(mode === 'sandbox-editor' ? t("地形画笔可修改") : t("固定地形不可移动"))}</span><span><MousePointer2 size={13}/>  {t("点击放置 / 拿起")}</span></div>
         {display.fallback && <p className="render-status" role="status">{t('已打开平面规划，可在视图设置中重试营地实景。')}</p>}
-      </section></PlanArtwork.Provider>;
+      </section>;
 }

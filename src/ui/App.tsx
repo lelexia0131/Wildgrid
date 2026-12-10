@@ -10,11 +10,12 @@ import { isAndroidPlatform } from '../platform/runtime';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, Eye, EyeOff, Grid2X2, Leaf, Map, Megaphone, MousePointer2, RotateCcw, Save, ScrollText, Settings2, Tags, Volume2, VolumeX, X } from 'lucide-react';
 import { CampToolIcon } from './components/CampToolIcon';
-import { Art, FacilityArt } from './components/Art';
+import { Art, FacilityArt, PlanArtwork } from './components/Art';
 import { GameTitle } from './components/GameTitle';
 import { SurvivalRewardPanel } from './components/SurvivalRewardPanel';
 import { SurvivalNotice } from './components/SurvivalNotice';
 import { HeroArt } from './components/HeroArt';
+import { MenuVista } from './components/MenuVista';
 import { version } from '../../package.json';
 import { Blueprint } from './components/Blueprint';
 import { Manual } from './components/Manual';
@@ -300,7 +301,7 @@ export default function App() {
   }
   function reviewSurvival(record: SurvivalRecord) {
     const collected = localMaps.find(map => map.survival?.challengeId === record.id);
-    const draft = record.code ? decodeMap(record.code) : collected?.draft;
+    const draft = record.code ? decodeMap(record.code, 'save') : collected?.draft;
     if (!draft) return;
     sandbox.openSandboxPlay(draft, record.code ? record.placements : record.finishedAt === undefined ? collected?.progress || [] : draft.placements);
     setReplay(record);
@@ -313,7 +314,7 @@ export default function App() {
     setCelebration(null); setSettingsOpen(false); setWinOpen(false); setManualOpen(false); setBlueprintOpen(false); setLeaveOpen(false); sandbox.closeMapCode(); survivalController.closeSurvivalDialogs();
   }
 
-  return <LanguageContext.Provider value={tutorial.state.language}><div data-tray-folded={screen==='game'&&trayFolded||undefined} data-camp-finished={screen==='game' && winOpen || undefined} data-art={display.mode} data-android={isAndroidPlatform() ? '' : undefined} lang={tutorial.state.language === 'zh' ? 'zh-CN' : 'en'} className={`app screen-${screen} ${screen === 'game' && display.mode === '3d' ? 'world-game' : ''} ${homeEntering ? 'home-entering' : ''} ${screen === 'game' && mode === 'survival' ? 'survival-game' : replay ? 'replay-game' : ''}`} onPointerDown={() => { void audio.start(); }} onClick={event => {
+  return <LanguageContext.Provider value={tutorial.state.language}><div data-tray-folded={screen==='game'&&trayFolded||undefined} data-camp-finished={screen==='game' && winOpen || undefined} data-art={display.mode} data-android={isAndroidPlatform() ? '' : undefined} lang={tutorial.state.language === 'zh' ? 'zh-CN' : 'en'} className={`app screen-${screen} ${screen !== 'game' ? 'vista-menu' : ''} ${screen === 'game' && display.mode === '3d' ? 'world-game' : ''} ${homeEntering ? 'home-entering' : ''} ${screen === 'game' && mode === 'survival' ? 'survival-game' : replay ? 'replay-game' : ''}`} onPointerDown={() => { void audio.start(); }} onClick={event => {
     const button = (event.target as Element).closest<HTMLElement>('button, a[href]');
     if (!button || button instanceof HTMLButtonElement && button.disabled || button.dataset.sound === 'handled' || button.dataset.sound === 'none') return;
     const name = button.dataset.sound as Parameters<typeof audio.play>[0] | undefined;
@@ -324,7 +325,9 @@ export default function App() {
     if ((event.target as Element).closest('.board-with-clues')) { event.preventDefault(); event.stopPropagation(); skipCelebration(); }
     else setCelebration(null);
   }}>
-    {screen === 'menu' && <HeroArt/>}
+    {screen !== 'game' && screen !== 'levels' && screen !== 'survival' && <MenuVista view={screen === 'menu' ? 'home' : screen}>
+      {screen === 'menu' ? <HeroArt/> : undefined}
+    </MenuVista>}
     <div className="ambient ambient-one"/><div className="ambient ambient-two"/>
     <header className="header">
       <div className="header-actions"><button className="icon-button sound-toggle" data-sound="select" aria-label={localize(save.settings.muted ? t("开启声音") : t("静音"))} onClick={() => { updateSettings(s => ({ ...s, muted: !s.muted })); }}>{save.settings.muted ? <VolumeX size={19}/> : <Volume2 size={19}/>}</button>{playingBoard && <button className={`icon-button rules-toggle ${save.settings.ruleDisplay ? 'active' : ''}`} data-sound="select" aria-label={t('规则显示')} title={t('规则显示')} aria-pressed={save.settings.ruleDisplay} onClick={() => { updateSettings(s => ({ ...s, ruleDisplay: !s.ruleDisplay })); }}>{save.settings.ruleDisplay ? <Eye size={20}/> : <EyeOff size={20}/>}</button>}<button className="icon-button" data-tutorial="settings" aria-label={t("设置")} onClick={() => { setSettingsOpen(true); }}><Settings2 size={20}/></button></div>
@@ -347,7 +350,7 @@ export default function App() {
 
     {screen === 'levels' && <CampDiary completed={save.completed} badges={save.badges} currentId={continueId} chapter={diaryChapter} page={diaryPage} onPage={setDiaryPage} onChapter={setDiaryChapter} onStart={id => start(id)} onBack={() => { setScreen('menu'); }}/>}
 
-    {screen === 'game' && <main className="game-page">
+    {screen === 'game' && <PlanArtwork.Provider value={display.mode === '2d'}><main className="game-page">
       <div className="game-heading"><div className="game-title"><button className="icon-button" data-sound="handled" aria-label={localize(mode === 'survival' ? t("返回荒野求生") : mode === 'adventure' ? t("返回营地日记") : localMapId !== undefined ? t("返回本地地图") : t("返回沙盒模式"))} onClick={leaveGame}><ArrowLeft size={20}/></button><div><h1>{localize(mode === 'sandbox-editor' ? t("创造地图") : mode === 'survival' ? t("荒野求生 · {0}难", challenge?.difficulty) : mode === 'sandbox-play' ? sandboxName : levelLabel(level.id))}</h1></div></div>{mode === 'sandbox-editor' ? <div className="status-pill"><Leaf size={14}/>{level.size} × {level.size}</div> : result.won && <div className="status-pill finished"><span/>{t("规划完成")}</div>}</div>
       <div className="play-layout"><GameBoard key={`${mode}-${level.id}`} finished={winOpen || celebration==='board'} onViewSwitch={value=>onTutorialAction({type:'switchView',value})} selected={hints.open ? null : selected} rotation={rotation} ghostStatus={gamePlacement.ghostStatus} layer={activeLayer} onLayer={changeLayer} boardRef={boardRef} mode={mode} level={level} placements={placements} result={result} celebration={celebration} showFacilityNames={save.settings.facilityNames} hover={hover} ghost={hints.open ? [] : ghost} ghostBlocked={ghostBlocked} ruleHints={hints.open ? undefined : ruleHints} hintRegion={hints.region} hintPlacement={hints.placement} setHover={setHover} clickCell={cell => { hints.close(); clickCell(cell); }} rotatePlaced={(at, pivot) => { hints.close(); rotatePlaced(at, pivot); }}/>
       <aside ref={toolsRef} className={`tools-panel ${mode === 'sandbox-editor' ? 'sandbox-editor-tools' : ''}`}>{display.mode==='3d'&&!hints.open&&!tutorial.active&&<button type="button" className="tray-handle" aria-controls="camp-inventory camp-operations" aria-expanded={!trayFolded} aria-label={t(trayFolded?'展开设施栏':'收起设施栏')} title={t(trayFolded?'展开设施栏':'收起设施栏')} onClick={()=>setTrayCollapsed(!trayFolded)}><ChevronRight size={18}/></button>}<section id="camp-inventory" inert={trayFolded} className={`facility-panel ${showFacilityTips ? '' : 'tips-hidden'}`}><div className="panel-heading"><h2>{localize(mode === 'sandbox-editor' ? t("设施库") : t("待放设施"))}</h2>{mode !== 'sandbox-editor' && <span>{layerPieces.filter(p => !placements.some(at => at.id === p.id)).length} <small>/ {layerPieces.length}</small></span>}</div>
@@ -385,7 +388,7 @@ export default function App() {
       </aside></div>
       <div key={display.mode} ref={guideRef} className={`guide-strip ${invalidCount || (mode !== 'adventure' && check && check.status !== 'unique') ? 'warning' : ''}`} role="status" aria-live="polite"><span className="guide-icon"><Megaphone size={18}/></span><div><p>{notice ? localize(notice) : guideTip}</p></div>{invalidCount > 0 && <span className="issue-count">{invalidCount}  {t("处待调整")}</span>}</div>
       {mode === 'survival' && survivalError && <div className="survival-error" role="alert">{localize(survivalError)}{result.won && !survivalReward && <button className="secondary" data-sound="handled" onClick={() => challenge && settleSurvival(challenge)}>{t("重试结算")}</button>}</div>}
-    </main>}
+    </main></PlanArtwork.Provider>}
 
     {!saved && <div className="save-error" role="alert">{t("进度暂未保存，原存档已保留。请检查存储空间后重试。")}<button className="text-button" data-sound="handled" onClick={adventure.retrySave}>{t("重试保存")}</button></div>}
     <dialog ref={dialogRef} className={`modal ${winOpen ? 'win-modal' : ''} ${blueprintOpen ? 'blueprint-modal' : manualOpen ? 'manual-modal' : ''} ${replaceChallenge !== null || abandonOpen || (mode === 'survival' && winOpen) ? 'survival-modal' : ''}`} onCancel={e => { e.preventDefault(); closeDialog(); }} onClick={e => { if (e.target === e.currentTarget) { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeDialog(); } }}>

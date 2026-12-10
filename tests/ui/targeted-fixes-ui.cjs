@@ -50,7 +50,7 @@ app.whenReady().then(async () => {
     await wc.debugger.sendCommand('DOM.enable'); await wc.debugger.sendCommand('CSS.enable');
     const styles = () => js(`Array.from(document.querySelectorAll('.local-map-actions button')).map(el=>{const s=getComputedStyle(el);return {background:s.background,border:s.borderColor,width:s.borderWidth,shadow:s.boxShadow,radius:s.borderRadius};})`);
     const normal = await styles();
-    assert.equal(normal[0].border, 'rgb(41, 78, 62)'); assert.equal(normal[1].border, 'rgb(169, 185, 155)');
+    assert.equal(normal[0].border, 'rgb(123, 81, 40)'); assert.equal(normal[1].border, 'rgb(184, 155, 114)');
     assert.equal(normal[2].border, 'rgb(133, 71, 61)'); assert.equal(normal[3].border, 'rgb(120, 97, 136)');
     assert.ok(normal.every(s => s.width === '2px' && s.radius === '14px'));
     for (const [index, color] of [[2, 'rgb(118, 62, 53)'], [3, 'rgb(110, 86, 126)']]) {

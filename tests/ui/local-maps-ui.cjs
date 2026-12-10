@@ -44,7 +44,10 @@ app.whenReady().then(async () => {
   const contents = win.webContents;
   const errors = [];
   contents.on('console-message', event => { if (event.level === 'error') errors.push(event.message); });
-  const js = code => contents.executeJavaScript(code);
+  const js = async code => {
+    try { return await contents.executeJavaScript(code); }
+    catch (error) { throw new Error(`Renderer check failed: ${code.slice(0, 180)} (${error.message})`); }
+  };
   const settle = () => new Promise(resolve => setTimeout(resolve, 60));
   async function waitFor(expression, label) {
     const until = Date.now() + 8000;
@@ -108,8 +111,9 @@ app.whenReady().then(async () => {
     for (const rect of [state.preview, state.enter, state.edit, state.delete]) assert.ok(rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.top >= -1 && rect.right <= state.width + 1 && rect.bottom <= state.height + 1, JSON.stringify(state));
     assert.ok(state.enter.right <= state.edit.left && Math.abs(state.enter.top - state.edit.top) < 1 && Math.abs(state.enter.width - state.edit.width) < 1, JSON.stringify(state));
     assert.ok(state.delete.top >= state.enter.bottom && Math.abs(state.enter.width - state.delete.width) < 1, JSON.stringify(state));
-    const [green, red] = state.actionColors;
-    assert.ok(green[1] > green[0] && green[1] > green[2] && red[0] > red[1] && red[0] > red[2], JSON.stringify(state));
+    const [enter, remove] = state.actionColors;
+    assert.deepEqual(enter, [251, 179, 67]);
+    assert.ok(remove[0] > remove[1] && remove[0] > remove[2], JSON.stringify(remove));
     assert.ok(Math.abs(state.preview.width - state.preview.height) < 1, JSON.stringify(state));
     assert.ok(state.preview.left >= state.view.left - 1 && state.preview.right <= state.view.right + 1 && state.preview.top >= state.view.top - 1 && state.preview.bottom <= state.view.bottom + 1 && state.preview.bottom <= state.enter.top, JSON.stringify(state));
     assert.equal(state.artFits, true, JSON.stringify(state));
@@ -152,7 +156,7 @@ app.whenReady().then(async () => {
     const beforeBlueprint = await stored();
     assert.equal(await js(`document.querySelector('.blueprint-button').disabled`), false);
     await click('.blueprint-button');
-    assert.equal(await js(`document.querySelector('.blueprint-content h2').textContent`), '本地地图1 · 图纸');
+    assert.equal(await js(`document.querySelector('dialog[open] .blueprint-sheet').getAttribute('aria-label')`), '本地地图1 的完整营地答案，全部 1 个设施已放置');
     assert.equal(await js(`document.querySelectorAll('.blueprint-board > .tile.placed-camp').length`), 1);
     await click('.modal-close');
     assert.equal(await js(`document.querySelectorAll('.board > .tile.placed').length`), 0);
@@ -169,7 +173,7 @@ app.whenReady().then(async () => {
     assert.equal(await stored(), beforeBlueprint, 'discarding local edits must keep the saved blueprint');
     await click('.local-map-enter');
     await click('[aria-label="选择单格营地，剩余 1"]'); await tile(0, 1);
-    assert.equal(await js(`Boolean(document.querySelector('.win-content'))`), true);
+    await waitFor(`Boolean(document.querySelector('dialog[open] .win-content'))`, 'local map completion');
 
     // Imported maps retain partial progress across a reload and update the same save.
     await importMap(camps);
@@ -265,7 +269,7 @@ app.whenReady().then(async () => {
     `);
     await click('.sandbox-save');
     await waitFor(`Boolean(window.__heldWorkerResult)`, 'held worker result');
-    assert.equal(await js(`document.querySelector('.sandbox-save').disabled`), true);
+    assert.equal(await js(`document.querySelector('.sandbox-save').getAttribute('aria-label')`), '取消');
     await click('.terrain-tools button:first-child'); await tile(5, 5);
     assert.equal(await js(`document.querySelector('.sandbox-save').disabled`), false);
     assert.ok(await js('window.__workerTerminations > 0'));
@@ -277,7 +281,7 @@ app.whenReady().then(async () => {
     await js(`window.wildgridClipboard.writeText = text => new Promise(resolve => { window.__resolveClipboard = () => { window.__clipboardWrites.push(text); resolve(); }; }); void 0;`);
     await click('.sandbox-export');
     await waitFor(`Boolean(window.__resolveClipboard)`, 'pending clipboard export');
-    assert.equal(await js(`document.querySelector('.sandbox-save').disabled`), true);
+    assert.equal(await js(`document.querySelector('.sandbox-save').getAttribute('aria-label')`), '取消');
     await click('.game-title .icon-button'); await clickText('确定返回');
     await js('window.__resolveClipboard(); void 0;'); await settle();
     assert.equal(await js(`Boolean(document.querySelector('.map-code')) || document.querySelector('dialog').open`), false);

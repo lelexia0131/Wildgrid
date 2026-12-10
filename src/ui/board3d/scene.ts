@@ -98,7 +98,8 @@ export function createBoardScene(stage:HTMLElement,canvas:HTMLCanvasElement,asse
       staticObjects=ground.objects;
       crowns.length=0;
       for(const obj of staticObjects){
-        if(!layout.country.outside(obj.x,obj.z)|| !/^(grove_|round_grove|forest_|rock_|apple_tree|pear_tree|birch|willow)/.test(obj.model))continue;
+        const outside=layout.country.outside(obj.x,obj.z);
+        if(!outside || outside>17 || !/^(alpine_|grove_|round_grove|forest_|rock_|apple_tree|pear_tree|birch|willow)/.test(obj.model))continue;
         const geometry=assets.models.get(obj.model)!.geometry;
         if(!geometry.boundingBox)geometry.computeBoundingBox();
         const {min,max}=geometry.boundingBox!,s=obj.scale??1;
@@ -121,7 +122,7 @@ export function createBoardScene(stage:HTMLElement,canvas:HTMLCanvasElement,asse
     if(landscapeChanged||piecesChanged){
       renderer.shadowMap.needsUpdate=true;
       contacts?.removeFromParent();contacts?.dispose();
-      const major=[...staticObjects,...placedObjects].filter(obj=>!/^(meadow|reeds|pebble|flame|propeller|pennant|pool_surface|footbridge|mushrooms|stump|fallen_log|cairn|waymark|fern|bluebells|camp_pack|trail_bench|apple_crate|woodpile)/.test(obj.model)&&
+      const major=[...staticObjects,...placedObjects].filter(obj=>!/^(alpine_|meadow|reeds|pebble|flame|propeller|pennant|pool_surface|footbridge|mushrooms|stump|fallen_log|cairn|waymark|fern|bluebells|camp_pack|trail_bench|apple_crate|woodpile)/.test(obj.model)&&
         !(obj.model.startsWith('cloud_')&&layout!.country.outside(obj.x,obj.z)));
       contacts=new T.InstancedMesh(contactGeometry,contactMaterial,major.length);
       major.forEach((obj,i)=>{

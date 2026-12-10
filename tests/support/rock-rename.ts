@@ -1,4 +1,4 @@
-// Evidence adapters for frozen, pre-rename fixtures. The game accepts only the current ID.
+// Evidence adapters for frozen, pre-rename fixtures.
 import type { Level, Terrain } from '../../src/engine';
 
 export const fixtureTerrain = (cells: readonly {kind:string;r:number;c:number}[]): Terrain[] => cells.map(t=>{

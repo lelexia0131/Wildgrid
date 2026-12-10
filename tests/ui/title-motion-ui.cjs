@@ -48,7 +48,7 @@ app.whenReady().then(async () => {
     assert.equal(await js(`document.querySelector('.title-sign').dataset.ready`), 'false');
     await move(.7, .65);
     assert.equal((await snapshot()).transform, '', 'interaction must wait for title entrance');
-    assert.deepEqual(await js(`['.camp-title','.hero-art','.menu-buttons'].map(s => { const t = document.querySelector(s).getAnimations()[0].effect.getTiming(); return [t.delay,t.duration]; })`), [[0,450],[450,750],[1200,450]]);
+    assert.deepEqual(await js(`['.camp-title','.menu-vista','.menu-buttons'].map(s => { const t = document.querySelector(s).getAnimations()[0].effect.getTiming(); return [t.delay,t.duration]; })`), [[0,450],[450,750],[1200,450]]);
     await contents.debugger.sendCommand('Animation.setPlaybackRate', { playbackRate: 1 });
     await until(`document.querySelector('.title-sign').dataset.ready === 'true'`);
     await until(`!document.querySelector('.home-entering')`);

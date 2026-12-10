@@ -2,6 +2,7 @@ import * as T from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import libraryUrl from '../../assets/3d/campsite.glb?url';
 import rockUrl from '../../assets/3d/rocks.glb?url';
+import highlandUrl from '../../assets/3d/highlands.glb?url';
 import meadowUrl from '../../assets/3d/meadow.webp';
 import graniteUrl from '../../assets/3d/granite.webp';
 import type { ModelInstance, Quality } from './landscape';
@@ -9,12 +10,12 @@ import type { ModelInstance, Quality } from './landscape';
 export interface ArtLibrary { models: Map<string,T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>>; meadow: T.Texture; granite:T.Texture }
 let pending: Promise<ArtLibrary> | undefined;
 export function loadArtLibrary(): Promise<ArtLibrary> {
-  return pending ??= Promise.all([new GLTFLoader().loadAsync(libraryUrl),new GLTFLoader().loadAsync(rockUrl),new T.TextureLoader().loadAsync(meadowUrl),new T.TextureLoader().loadAsync(graniteUrl)]).then(([file,rocks,meadow,granite])=>{
+  return pending ??= Promise.all([new GLTFLoader().loadAsync(libraryUrl),new GLTFLoader().loadAsync(rockUrl),new GLTFLoader().loadAsync(highlandUrl),new T.TextureLoader().loadAsync(meadowUrl),new T.TextureLoader().loadAsync(graniteUrl)]).then(([file,rocks,highlands,meadow,granite])=>{
     for(const texture of [meadow,granite]){
       texture.colorSpace=T.SRGBColorSpace; texture.wrapS=texture.wrapT=T.RepeatWrapping; texture.anisotropy=4;
     }
     const models: ArtLibrary['models']=new Map();
-    for(const node of [...file.scene.children,...rocks.scene.children])if(node instanceof T.Mesh){
+    for(const node of [...file.scene.children,...rocks.scene.children,...highlands.scene.children])if(node instanceof T.Mesh){
       models.set(node.name,node);
     }
     for(const id of ['camp_single','rock_0'])if(!models.get(id)?.material.map)throw new Error('Missing embedded material for '+id);
@@ -61,7 +62,7 @@ export function modelBatches(assets:ArtLibrary, objects:ModelInstance[], overrid
     if(!source)throw new Error('Missing campsite model '+id);
     const material=typeof override==='function'?override(source.material,id):override||source.material;
     const mesh=new T.InstancedMesh(source.geometry,material,items.length);
-    mesh.name=id; mesh.castShadow=shadows && id!=='flame'&&id!=='pool_surface'&&!id.startsWith('cloud_'); mesh.receiveShadow=shadows;
+    mesh.name=id; mesh.castShadow=shadows && id!=='flame'&&id!=='pool_surface'&&!id.startsWith('cloud_')&&!id.startsWith('alpine_'); mesh.receiveShadow=shadows;
     items.forEach((obj,i)=>{
       matrix.position.set(obj.x,obj.y??.012,obj.z); matrix.rotation.set(0,obj.angle??0,0);
       const scale=obj.scale??1;matrix.scale.set(scale,scale*(obj.heightScale??1),scale);matrix.updateMatrix();mesh.setMatrixAt(i,matrix.matrix);

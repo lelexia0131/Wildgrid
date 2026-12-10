@@ -52,8 +52,21 @@ export function countryside(level:Level,seed:number){
     const crest=.5+.5*Math.sin(x*.33+Math.sin(z*.25+phase)+phase*.7);
     const ridge=.5+.5*Math.cos(z*.27+Math.cos(x*.18-phase));
     const height=form==='bluff'?5.7:form==='cloudbank'?6.2:form==='cove'?2.4:form==='meadow'?2.0:3.5;
-    const hills=near*(-.22+rolling+shoulder*(form==='bluff'?2.1:.47))+far*(.45+height*crest*ridge)+
+    let hills=near*(-.22+rolling+shoulder*(form==='bluff'?2.1:.47))+far*(.45+height*crest*ridge)+
       smooth(11,28,d)*(2.4+2.5*Math.cos(x*.14+z*.13+phase));
+    if(d>8){
+      // Two folded watersheds, each with spurs and passes. The inner ridge breaks
+      // up the apron of the more distant, higher massif when viewed from camp.
+      const azimuth=Math.atan2(z-half,x-half),radius=Math.hypot(x-half,z-half)-half;
+      const a=azimuth+phase;
+      const shoulder=21+4.8*Math.sin(3*a)+2.6*Math.cos(5*a-.7);
+      const divide=38+6.3*Math.cos(2*a)+3.2*Math.sin(5*a);
+      const inner=Math.max(0,1-Math.abs(radius-shoulder)/9);
+      const outer=Math.max(0,1-Math.abs(radius-divide)/15);
+      const spines=1-Math.abs(Math.sin(5*a+.78*Math.sin(3*a)+.038*radius));
+      const basin=.56+.44*Math.sin(2*a+.52*Math.cos(3*a));
+      hills+=smooth(8,14,d)*((inner*(.75+2.5*spines)+outer*(1.8+6.3*spines))*(.34+.66*basin)-1.10);
+    }
     const valley=water.length?smooth(.08,2.6+d*.14,river(x,z)):1;
     return hills*(.04+.96*valley);
   }

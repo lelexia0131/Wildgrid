@@ -17,7 +17,7 @@
 .hint-certainty { color: #887035; font-size: 12px; }
 .hint-panel footer { flex: none; padding-top: 8px; }
 .hint-panel .secondary { width: 100%; min-height: 40px; padding: 6px; font-size: 11px; }
-.hint-panel .icon-button:focus-visible, .hint-panel .secondary:focus-visible { outline: 2px solid #829167; outline-offset: 1px; }
+.hint-panel .icon-button:focus-visible, .hint-panel .secondary:focus-visible { outline: 2px solid #a67b41; outline-offset: 1px; }
 .camp-tools .camp-tool.tool-hint { background: linear-gradient(#fff5d8,#eee1b9); border-color: #cfbc8d; }
 .hint-tool-level { position: absolute; bottom: 2px; display: flex; gap: 3px; }
 .hint-tool-level i { width: 4px; height: 4px; }

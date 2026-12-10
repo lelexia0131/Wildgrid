@@ -26,7 +26,7 @@ export function parseSurvivalSave(stored: string | null): SurvivalSave {
       if (!entry || typeof entry.id !== 'string' || save.records.some(r => r.id === entry.id) || !difficultyValid(entry.difficulty) || !Number.isInteger(entry.seed)) continue;
       let code: string | undefined, placements: readonly Placement[] = [];
       if (typeof entry.code === 'string') {
-        try { const draft = decodeMap(entry.code); code = entry.code; placements = validatePlacements(draft.level, entry.placements, 'recover').placements; } catch { /* Retain record metadata if its map is unavailable. */ }
+        try { const draft = decodeMap(entry.code, 'save'); code = entry.code; placements = validatePlacements(draft.level, entry.placements, 'recover').placements; } catch { /* Retain record metadata if its map is unavailable. */ }
       }
       save.records.push({ id: entry.id, difficulty: entry.difficulty, seed: entry.seed, startedAt: Number.isFinite(entry.startedAt) ? entry.startedAt : undefined, finishedAt: Number.isFinite(entry.finishedAt) ? entry.finishedAt : undefined, code, placements });
     }
@@ -36,7 +36,7 @@ export function parseSurvivalSave(stored: string | null): SurvivalSave {
     const c = raw.challenge, p = raw.progress;
     if (c && typeof c.id === 'string' && difficultyValid(c.difficulty) && Number.isInteger(c.seed) && typeof c.code === 'string' && p?.id === c.id && p.status === 'active') {
       try {
-      const draft = decodeMap(c.code);
+      const draft = decodeMap(c.code, 'save');
       // Generation limits change over time; a saved map is validated on its own rules.
       if (draft.level.size !== 8 || !evaluate(draft.level, draft.placements).won) return save;
       const valid = (value: unknown): Placement[] => {

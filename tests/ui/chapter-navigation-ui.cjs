@@ -15,7 +15,18 @@ app.whenReady().then(async () => {
   const contents = win.webContents, errors = [];
   contents.on('console-message', event => { if (event.level === 'error') errors.push(event.message); });
   const js = code => contents.executeJavaScript(code, true);
-  const settle = () => new Promise(resolve => setTimeout(resolve, 480));
+  const settle = async () => {
+    await new Promise(resolve => setTimeout(resolve, 480));
+    await js(`new Promise((resolve, reject) => {
+      const start = performance.now();
+      function poll() {
+        if (!document.querySelector('.camp-diary [aria-busy="true"]')) return resolve();
+        if (performance.now() - start > 1800) return reject(new Error('Diary page turn did not finish'));
+        setTimeout(poll, 30);
+      }
+      poll();
+    })`);
+  };
   let touch = false;
   async function click(selector) {
     if (touch) {
@@ -81,6 +92,16 @@ app.whenReady().then(async () => {
     assert.equal(await js(`!!document.querySelector('.journal-chapter-previous')`), chapter > 0);
     assert.equal(await js(`!!document.querySelector('.journal-chapter-next')`), chapter < count - 1);
     assert.deepEqual(await js(`[...document.querySelectorAll('.level-card')].map(el => Number(el.dataset.level))`), levels.slice(chapter * 15, chapter * 15 + 15).map(level => level.id));
+    const backdrop = await js(`(async () => {
+      const vista = document.querySelector('.menu-vista');
+      const img = vista.querySelector('.menu-vista-poster');
+      if (img) await img.decode();
+      return { shot: vista.dataset.shot, poster: img?.currentSrc, live: vista.dataset.ready === 'true' && getComputedStyle(vista.querySelector('canvas')).visibility === 'visible' };
+    })()`);
+    const shot = 'chapter-' + chapter + (viewport.width < viewport.height ? '-portrait' : '');
+    assert.equal(backdrop.shot, 'chapter-' + chapter);
+    if (backdrop.poster) assert.match(backdrop.poster, new RegExp('/' + shot + '(?:-[A-Za-z0-9_-]{8})?[.]webp$'));
+    else assert.ok(backdrop.live, 'Each settled chapter must show its poster or rendered scene');
     const layout = await js(`(() => {
       const grid = document.querySelector('.level-grid'), stage = document.querySelector('.journal-level-stage');
       const g = grid.getBoundingClientRect(), s = stage.getBoundingClientRect();
@@ -109,7 +130,8 @@ app.whenReady().then(async () => {
     const state = await js(`(async () => {
       const selector = ${JSON.stringify(next ? '.journal-chapter-next' : '.journal-chapter-previous')};
       const arrow = document.querySelector(selector), before = document.querySelector('.journal-level-controls').getBoundingClientRect();
-      const background = document.querySelector('.app > .journal-chapter-background').outerHTML;
+      const vista = document.querySelector('.menu-vista[data-view="chapter"]');
+      window.chapterCanvasBeforeTurn = vista.querySelector('canvas');
       const grid = document.querySelector('.level-grid').getBoundingClientRect();
       const title = document.querySelector('.journal-chapter-page h1').getBoundingClientRect();
       for (let i = 0; i < 10; i++) arrow.click();
@@ -119,6 +141,8 @@ app.whenReady().then(async () => {
       const pages = [...document.querySelectorAll('.journal-chapter-page')];
       const rects = pages.map(page => ({ x: page.getBoundingClientRect().x, grid: page.querySelector('.level-grid').getBoundingClientRect().x, title: page.querySelector('h1').getBoundingClientRect().x }));
       const after = document.querySelector('.journal-level-controls').getBoundingClientRect(), incoming = document.querySelector('.journal-chapter-background-incoming');
+      const poster = incoming.querySelector('.menu-vista-poster');
+      await poster.decode();
       document.querySelector('.chapter-entering .level-card').click();
       const result = {
         pages: pages.length, levels: document.querySelectorAll('.level-card').length,
@@ -126,12 +150,15 @@ app.whenReady().then(async () => {
         separation: Math.abs(rects[1].grid - rects[0].grid), width: grid.width,
         arrowDelta: Math.abs(after.x - before.x) + Math.abs(after.y - before.y),
         clipped: getComputedStyle(document.querySelector('.journal-chapter-viewport')).overflow,
-        backgroundChanged: incoming.firstElementChild.outerHTML !== background,
+        currentShot: vista.dataset.shot,
+        incomingArtwork: poster.currentSrc,
+        legacyBackground: !!document.querySelector('.journal-chapter-background, .menu-vista [data-scene="diary"]'),
+        outgoingOpacity: Number(getComputedStyle(vista).opacity),
         backgroundOpacity: Number(getComputedStyle(incoming).opacity),
         busy: document.querySelector('.journal-level-navigation').getAttribute('aria-busy'),
         previous: !!document.querySelector('.journal-chapter-previous'), next: !!document.querySelector('.journal-chapter-next'),
         inert: pages.every(page => page.inert), game: !!document.querySelector('.game-page'),
-        durations: animations.map(a => a.effect.getTiming().duration),
+        animations: animations.map(a => [a.animationName, a.effect.getTiming().duration]),
       };
       for (const animation of animations) animation.play();
       return result;
@@ -141,14 +168,20 @@ app.whenReady().then(async () => {
     assert.ok(Math.abs(state.delta - state.titleDelta) < 1, JSON.stringify(state));
     assert.ok(Math.abs(state.separation - state.width - 24) < 1, JSON.stringify(state));
     assert.ok(state.arrowDelta < 1); assert.equal(state.clipped, 'hidden');
-    assert.ok(state.backgroundChanged && state.backgroundOpacity > 0 && state.backgroundOpacity < 1);
+    assert.equal(state.currentShot, 'chapter-' + (next ? target - 1 : target + 1));
+    assert.match(state.incomingArtwork, new RegExp('/chapter-' + target + '(?:-[A-Za-z0-9_-]{8})?[.]webp$'));
+    assert.equal(state.legacyBackground, false);
+    assert.equal(state.outgoingOpacity, 1);
+    assert.ok(state.backgroundOpacity > 0 && state.backgroundOpacity < 1);
     assert.equal(state.busy, 'true'); assert.ok(state.inert && !state.game);
     assert.equal(state.previous, target > 0, 'Previous arrow must follow the incoming chapter before the animation ends');
     assert.equal(state.next, target < levels.length / 15 - 1, 'Next arrow must follow the incoming chapter before the animation ends');
-    assert.ok(state.durations.length >= 4 && state.durations.every(duration => duration === 400));
+    assert.deepEqual(state.animations.sort(), [['journal-background-in', 400], ['journal-chapter-in', 400], ['journal-chapter-out', 400]]);
     await settle();
     assert.equal(await js(`document.querySelectorAll('.journal-chapter-page').length`), 1);
     assert.equal(await js(`document.querySelector('.level-card').dataset.level`), String(target * 15 + 1));
+    assert.equal(await js(`document.querySelector('.menu-vista').dataset.shot`), 'chapter-' + target);
+    assert.equal(await js(`window.chapterCanvasBeforeTurn instanceof HTMLCanvasElement && window.chapterCanvasBeforeTurn === document.querySelector('.menu-vista canvas')`), true);
     assert.equal(await js(`getComputedStyle(document.querySelector('.journal-chapter-page')).transform`), 'none');
     assert.equal(await js(`!!document.querySelector('.journal-chapter-background-incoming')`), false);
   }
@@ -210,6 +243,8 @@ app.whenReady().then(async () => {
     console.log('Cloudsea UI passed: pagination, 15 numbered levels, unlocks, two layers, projections, cross-layer rules, undo, saves, Chinese/English and desktop/mobile layouts.');
   }
   try {
+    // Attach device emulation after the offscreen renderer has committed a document.
+    await win.loadURL('about:blank');
     contents.debugger.attach('1.3');
     if(process.argv.includes('--sky')) {await checkCloudsea();clearTimeout(timeout);app.exit(0);return;}
 

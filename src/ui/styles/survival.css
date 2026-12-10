@@ -13,14 +13,14 @@
 .survival-xp-track { height: 14px; background: #d8dfc7; border-radius: 10px; overflow: hidden; margin-top: 12px; }
 .survival-xp-track i { display: block; height: 100%; border-radius: inherit; background: #73966b var(--art-xp-base) 0 0 / 100% 100%; transition: width .4s; }
 .survival-difficulties { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
-.survival-difficulty { min-height: 110px; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--difficulty-border); border-radius: 20px; background: var(--difficulty-bg); box-shadow: 0 5px 0 #7d8c5720; transition: transform .15s; color: #3c5945; }
+.survival-difficulty { min-height: 110px; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--difficulty-border); border-radius: 20px; background: var(--difficulty-bg); box-shadow: 0 5px 0 #8e673f20; transition: transform .15s; color: #593f2b; }
 .survival-difficulty:hover:enabled { transform: translateY(-3px); }
 .survival-difficulty:disabled { opacity: .55; }
 .survival-difficulty strong { font-size: 26px; }
 .survival-difficulty span { font-size: 16px; }
-.difficulty-band-0 { --difficulty-bg: #edf2dd; --difficulty-border: #a6bd8e; }
-.difficulty-band-1 { --difficulty-bg: #e2edd7; --difficulty-border: #8dae87; }
-.difficulty-band-2 { --difficulty-bg: #e0eeea; --difficulty-border: #82aca1; }
+.difficulty-band-0 { --difficulty-bg: #fff3d7; --difficulty-border: #d7b87e; }
+.difficulty-band-1 { --difficulty-bg: #f3dec9; --difficulty-border: #c59a75; }
+.difficulty-band-2 { --difficulty-bg: #e0e8f1; --difficulty-border: #8babc3; }
 .difficulty-band-3 { --difficulty-bg: #f3e5c1; --difficulty-border: #c1a06b; }
 .difficulty-band-4 { --difficulty-bg: #eae3ef; --difficulty-border: #a195b3; }
 .survival-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 16px; margin-top: 26px; }

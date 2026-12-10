@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { deleteLocalMap, readLocalMaps, renameLocalMap, saveLocalMap } from '../../src/save-system/localMapStorage';
 import { createSandbox, encodeMap, withEditorPlacements } from '../../src/engine';
 import type { Placement } from '../../src/engine';
+import legacy from '../fixtures/survival-before-limit-change.json';
+import { fixtureCode } from '../support/rock-rename';
 
 function draft() {
   const initial = createSandbox(6), map = { ...initial, level: { ...initial.level } };
@@ -36,6 +38,23 @@ test('local maps get numbered names, persist blueprint and partial progress, and
   assert.throws(() => saveLocalMap(map, [], 10), /存档不存在/);
   progress[0].r = 5;
   assert.equal(readLocalMaps()[1].progress[0].r, 2);
+});
+
+test('a pre-rename map remains playable and keeps its progress and metadata when another map is saved', () => {
+  const values = storage(), key = 'wildgrid-local-maps-v1';
+  const progress = [{ id: 'wild-0', r: 4, c: 3, rotation: 1 }];
+  const entry = { id: 7, code: legacy.code, progress, customName: '旧营地', icon: 'mountain' };
+  const original = JSON.stringify({ version: 1, maps: [entry] });
+  values.set(key, original);
+  const currentCode = fixtureCode(legacy.code, 'mountain', 'rock');
+  const [map] = readLocalMaps();
+  assert.equal(map?.name, entry.customName);
+  assert.deepEqual(map.progress, progress);
+  assert.equal(encodeMap(map.draft), currentCode);
+  assert.equal(values.get(key), original);
+  assert.equal(saveLocalMap(draft()).id, 8);
+  assert.deepEqual(JSON.parse(values.get(key)!).maps[0], { ...entry, code: currentCode, icon: 'rock' });
+  assert.deepEqual(readLocalMaps()[0], map);
 });
 
 test('corrupt entries are ignored when reading but block writes that would discard original data', () => {

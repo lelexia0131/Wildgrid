@@ -135,7 +135,7 @@ export function encodeMap(draft: SandboxDraft): string {
   return `WG1:${base64url(new TextEncoder().encode(JSON.stringify(payload)))}`;
 }
 
-export function decodeMap(input: string): SandboxDraft {
+export function decodeMap(input: string, source: 'import' | 'save' = 'import'): SandboxDraft {
   const invalid = () => new Error('地图代码无效或已损坏');
   if (typeof input !== 'string' || input.length > MAX_CODE_LENGTH) throw invalid();
   const code = input.trim();
@@ -161,8 +161,10 @@ export function decodeMap(input: string): SandboxDraft {
   if (payload.sky) draft.level.sky = payload.sky as MutableData<SkyBoard>;
   const library = draft.level.sky ? adventureFacilityLibrary : facilityLibrary;
   for (const t of payload.t) {
-    if (!Array.isArray(t) || t.length !== 3 || !TERRAIN_KINDS.includes(t[0]) || !integer(t[1], 0, payload.s - 1) || !integer(t[2], 0, payload.s - 1)) throw invalid();
-    draft.level.terrain.push({ kind: t[0], r: t[1], c: t[2] });
+    if (!Array.isArray(t) || t.length !== 3 || !integer(t[1], 0, payload.s - 1) || !integer(t[2], 0, payload.s - 1)) throw invalid();
+    const kind = source === 'save' && t[0] === 'mountain' ? 'rock' : t[0];
+    if (!TERRAIN_KINDS.includes(kind)) throw invalid();
+    draft.level.terrain.push({ kind, r: t[1], c: t[2] });
   }
   for (const f of payload.f) {
     if (!Array.isArray(f) || f.length !== 5 || !instanceId(f[1]) || !integer(f[2], 0, payload.s - 1) || !integer(f[3], 0, payload.s - 1) || !integer(f[4], 0, 3)) throw invalid();
