@@ -18,7 +18,7 @@ function window(g,x,y,z,width,height) {
   }
   block(g,[x,y-height/2-.027,z+.012],[width+.075,.034,.078],honey,.009);
 }
-function tiledRoof(g,halfWidth,halfLength,eave,peak,rows,columns,palette=tiles) {
+export function tiledRoof(g,halfWidth,halfLength,eave,peak,rows,columns,palette=tiles) {
   profile(g,[[-halfWidth,eave-.035],[-halfWidth,eave],[0,peak],[halfWidth,eave],[halfWidth,eave-.035],[0,peak-.04]],-halfLength,halfLength*2,timber);
   for(const side of [-1,1])for(let row=0;row<rows;row++){
     const high=row/rows,low=Math.min(1.01,(row+1.12)/rows);

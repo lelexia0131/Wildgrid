@@ -19,6 +19,7 @@ Replace an existing image **at the same path**, keeping its viewBox, transparent
 | `achievements` | Completion scenery, check medallion, difficulty and clear-count marks |
 | `progress` | XP frame/fills, cursor leaf, generation stripe |
 | `panels` | Reusable panel skins, notebook cover/edge and ruled paper |
+| `ui-library` | Camp UI kit, editable-source index, state artwork and category atlases. Browse with the [development gallery](../../docs/ui-library/README.md). |
 | `decorations` | Clouds, bird, sprigs, binding rings, ribbon, grass and completion animation layers |
 
 Most panels use 96×96 SVGs with a **16-unit nine-slice margin**. Keep important corner/edge features within that margin; the plain center can stretch. `xp-frame.svg` uses 96×32 with a 12-unit slice. Ruled paper tiles at its natural 64×64 size. Icons, lettering and illustrations use `object-fit: contain`; backgrounds intentionally use `cover`.

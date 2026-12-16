@@ -1,0 +1,63 @@
+{
+  "fps": 60,
+  "size": [3840, 2160],
+  "bpm": 100,
+  "shots": [
+    {
+      "name": "opening", "file": "world/opening.mp4", "seconds": 4.8,
+      "titles": []
+    },
+    {
+      "name": "adventure", "file": "gameplay/adventure.mp4", "seconds": 12,
+      "titles": [
+        {"kind": "note", "start": 0.1, "end": 2.5, "text": "这一行\n还差三格"},
+        {"kind": "note", "start": 2.6, "end": 4.8, "text": "紧挨水源\n刚好放下"},
+        {"kind": "caption", "start": 5.7, "end": 9.5, "text": "在帐篷旁，点起篝火"}
+      ]
+    },
+    {
+      "name": "fireside", "file": "world/fireside.mp4", "seconds": 2.4,
+      "titles": []
+    },
+    {
+      "name": "sky", "file": "gameplay/sky.mp4", "seconds": 9.6,
+      "titles": [
+        {"kind": "caption", "start": 0.05, "end": 2.9, "text": "抬头，还有一层棋盘"},
+        {"kind": "caption", "start": 3.1, "end": 6.45, "text": "旋转飞艇，对准地面的营地"}
+      ]
+    },
+    {
+      "name": "survival", "file": "gameplay/survival.mp4", "seconds": 7.2,
+      "titles": [
+        {"kind": "caption", "start": 0.1, "end": 3.65, "text": "十档难度，随机生成地图"},
+        {"kind": "caption", "start": 4.55, "end": 6.95, "text": "喜欢这张地图？收藏起来"}
+      ]
+    },
+    {
+      "name": "library", "file": "gameplay/library.mp4", "seconds": 7.2,
+      "titles": [
+        {"kind": "caption", "start": 0.15, "end": 3.65, "text": "翻开本地地图，挑一处营地"},
+        {"kind": "caption", "start": 3.95, "end": 6.85, "text": "回到编辑器，重新布局"}
+      ]
+    },
+    {
+      "name": "sandbox", "file": "gameplay/sandbox.mp4", "seconds": 7.2,
+      "titles": [
+        {"kind": "caption", "start": 0.15, "end": 3.25, "text": "在沙盒里，画一片湖"},
+        {"kind": "caption", "start": 3.45, "end": 6.95, "text": "这次，换你出题"}
+      ]
+    },
+    {
+      "name": "summit", "file": "world/summit.mp4", "seconds": 12,
+      "titles": [
+        {"kind": "caption", "start": 7.85, "end": 11.8, "text": "六十道谜题，从溪岸到云海"}
+      ]
+    },
+    {
+      "name": "closing", "file": "world/closing.mp4", "seconds": 4.8,
+      "titles": [
+        {"kind": "ending", "start": 0.25, "end": 4.8}
+      ]
+    }
+  ]
+}

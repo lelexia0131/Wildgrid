@@ -1,5 +1,5 @@
 import { Group } from 'three';
-import { ball, bark, beam, block, brass, cord, dark, faces, honey, lantern, ring, rope, tau, wood } from './geometry.mjs';
+import { ball, bark, beam, block, brass, cord, faces, honey, lantern, ring, rope, tau, wood } from './geometry.mjs';
 
 const coral='#e46043', cream='#ffe4ac', teal='#288b89', navy='#355c70';
 

@@ -8,6 +8,11 @@
   "main": "electron/main.cjs",
   "scripts": {
     "art:3d": "node scripts/art-3d/build-art.mjs",
+    "art:inventory": "node --import tsx scripts/art-3d/check-assets.mjs --write",
+    "test:3d-assets": "node --import tsx scripts/art-3d/check-assets.mjs",
+    "art:ui": "node scripts/art-3d/ui-provisions/build.mjs && node scripts/art-3d/ui-fieldwork/build.mjs && node scripts/ui-art/components/build.mjs && node scripts/ui-art/legacy.mjs && node scripts/ui-art/publish.mjs",
+    "art:gallery": "vite --host 127.0.0.1 --port 5175 --strictPort",
+    "test:ui-art": "node scripts/ui-art/check.mjs",
     "test:3d": "node --import tsx tests/ui/board-3d.mjs && node --import tsx tests/ui/camp-world.mjs",
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
@@ -39,6 +44,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^8.5.2",
+    "@electron/asar": "3.4.1",
     "@gltf-transform/core": "4.5.1",
     "@types/node": "^22.10.0",
     "@types/react": "^19.1.0",
@@ -49,12 +55,14 @@
     "electron-builder": "^26.15.3",
     "meshoptimizer": "1.1.1",
     "playwright-core": "1.65.1",
+    "postcss": "8.5.29",
     "proper-lockfile": "4.1.2",
     "semver": "6.3.1",
     "sharp": "^0.35.5",
     "three-mesh-bvh": "0.10.0",
     "tsx": "^4.20.5",
     "typescript": "~5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "yauzl": "2.10.0"
   }
 }

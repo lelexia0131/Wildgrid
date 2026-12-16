@@ -241,6 +241,22 @@ test('disposing rejects stale audio loads and cancels a scheduled replay', async
   }, { ...settings, music: 0 });
 });
 
+test('a new audio context can start while a disposed context still awaits resume', async () => {
+  await withAudio(async (_voices, _advance, _visibility, audio, probe) => {
+    const release = probe.defer('resume');
+    const previous = audio.start();
+    audio.dispose();
+    let started = false;
+    const current = audio.start().then(() => { started = true; });
+    await settle();
+    const startedIndependently = started;
+    release();
+    await Promise.all([previous, current]);
+    assert.equal(startedIndependently, true);
+    assert.equal(probe.contexts(), 2);
+  });
+});
+
 test('rapid effects remain distinct with restrained gain; mute and hidden pages stay silent', async () => {
   await withAudio(async (voices, _advance, visibility, audio) => {
     audio.play('place'); audio.play('place'); audio.play('rotate');

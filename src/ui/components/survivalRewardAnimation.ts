@@ -1,6 +1,6 @@
 import { rankFor, SURVIVAL_RANKS } from '../../game-modes/survival/survivalDifficulty';
 
-export type RewardSegment = { from: number; to: number; rank: number };
+type RewardSegment = { from: number; to: number; rank: number };
 
 // XP is lifetime XP. Only the bar is relative to the current rank's thresholds.
 export function rewardSegments(xp: number, earned: number): RewardSegment[] {

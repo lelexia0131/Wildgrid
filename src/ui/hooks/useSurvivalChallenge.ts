@@ -1,13 +1,11 @@
-import { readDisabledFacilities } from '../../save-system/survivalFacilityStorage';
-import { facilityRestrictionError } from '../../game-modes/survival/survivalFacilities';
 import { useEffect, useLayoutEffect, useState } from 'react';
 import type { audio } from '../../platform/audio/WildernessAudio';
 import { readLocalMaps, saveLocalMap, unlockSurvivalMaps } from '../../save-system/localMapStorage';
-import { completeSurvival, readSurvival, readSurvivalForWrite, writeSurvival } from '../../save-system/survivalStorage';
+import { completeSurvival, readDisabledFacilities, readSurvival, readSurvivalForWrite, writeSurvival } from '../../save-system/survivalStorage';
 import { abandonSurvivalChallenge, replaceSurvivalChallenge, restartSurvivalChallenge, survivalContinuation, updateSurvivalProgress } from '../../game-modes/survival/survivalChallenge';
 import { survivalCollectionTarget } from '../../game-modes/sandbox/localMapCollection';
 import { createSurvivalGenerationTask } from '../../workers/workerTasks';
-import type { GameSession, Piece, Shape } from '../../engine';
+import { facilityRestrictionError, type GameSession, type Piece, type Shape } from '../../engine';
 import type { SurvivalChallenge, SurvivalProgress, SurvivalReward, SurvivalSave } from '../../game-modes/survival/survivalChallenge';
 
 type Options = {

@@ -4,13 +4,13 @@ import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
 import { BoxGeometry, InstancedMesh, Mesh, MeshToonMaterial } from 'three';
-import type { JournalLevelSceneArt as SceneComponent } from '../../src/ui/components/JournalLevelSceneArt';
+import type { JournalLevelSceneArt as SceneComponent } from '../../src/ui/components/ChapterArtwork';
 import { levels, evaluate, placementHints } from '../../src/engine';
 import { JOURNAL_LEVEL_COVERS, JOURNAL_PALETTES } from '../../src/ui/components/journalArt';
 
 const server = await createServer({ server: { middlewareMode: true, hmr: false }, appType: 'custom' });
 after(() => server.close());
-const { JournalLevelSceneArt } = await server.ssrLoadModule('/src/ui/components/JournalLevelSceneArt.tsx') as { JournalLevelSceneArt: typeof SceneComponent };
+const { JournalLevelSceneArt } = await server.ssrLoadModule('/src/ui/components/ChapterArtwork.tsx') as { JournalLevelSceneArt: typeof SceneComponent };
 const { GameBoard } = await server.ssrLoadModule('/src/ui/components/GameBoard.tsx');
 const { SkyArt } = await server.ssrLoadModule('/src/ui/components/Art.tsx');
 

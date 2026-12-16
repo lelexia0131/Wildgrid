@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 128 128">
+<title>提灯光罩</title>
+<defs><linearGradient id="cream" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fffce8"/><stop offset="0.16" stop-color="#ffeecc"/><stop offset="0.5" stop-color="#efd6a4"/><stop offset="0.82" stop-color="#d8b581"/><stop offset="1" stop-color="#a9835e"/></linearGradient></defs>
+<g id="artwork">
+<defs><radialGradient id="sun-glow"><stop stop-color="#fff2b6" stop-opacity=".91"/><stop offset=".38" stop-color="#ffd87a" stop-opacity=".46"/><stop offset="1" stop-color="#fac066" stop-opacity="0"/></radialGradient></defs><ellipse cx="64" cy="64" rx="61" ry="61" fill="url(#sun-glow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="64" cy="64" rx="34" ry="34" fill="url(#sun-glow)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><g transform="translate(65 64) rotate(0) scale(0.9166666666666666)"><path d="M0-12Q1-2 10 0Q1 2 0 13Q-1 2-10 0Q-1-2 0-12Z" fill="url(#cream)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
+</g>
+</svg>

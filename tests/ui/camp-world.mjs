@@ -14,6 +14,11 @@ let coverChecked=false;
 async function frame(p){
   await p.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
 }
+async function checkWinCenter(p){
+  const {width,height}=p.viewportSize(),box=await p.locator('.win-modal[open]').boundingBox();
+  assert.ok(Math.abs(box.x+box.width/2-width/2)<1 && Math.abs(box.y+box.height/2-height/2)<1,
+    `completion dialog off center at ${width}x${height}: ${JSON.stringify(box)}`);
+}
 async function photo(p,name){
   await p.evaluate(()=>document.fonts.ready);await frame(p);
   await writeFile(new URL(name+'.webp',out),await sharp(await p.screenshot({animations:'disabled'})).webp({quality:93}).toBuffer());
@@ -157,9 +162,18 @@ try{
   await p.locator('[data-facility="fire"]').click();
   const oldCanvas=await p.locator('.camp-canvas').elementHandle();
   await cell(p,2,4).click();await p.locator('.win-modal[open]').waitFor();await frame(p);
+  await checkWinCenter(p);
+  const result=p.locator('.win-modal');
+  assert.ok((await result.boundingBox()).width>=420,'desktop result card');
+  assert.ok((await result.locator('.completion-stamp').boundingBox()).width>=72,'completion seal');
+  assert.ok((await result.locator('.completion-stamp svg').boundingBox()).width>=48,'completion check');
+  assert.ok((await result.locator('.adventure-badge-icon').boundingBox()).width>=90,'award badge');
+  assert.ok(await result.evaluate(d=>d.scrollHeight<=d.clientHeight+1),'desktop result fits without scrolling');
   assert.ok(await oldCanvas.evaluate(el=>el===document.querySelector('.camp-canvas')&&el.dataset.ready==='true'));
   assert.equal(await p.locator('.win-modal .journal-scene-art, .win-modal .completion-landscape').count(),0);
   assert.equal(await p.locator('.tile[data-piece-id]').count(),4);await photo(p,'day39-completed');
+  // The centered result covers the fire. Reveal it before sampling the animation.
+  await p.locator('.modal-close').click();await frame(p);
   const fireBox=await cell(p,2,4).boundingBox();
   const clipFire={x:Math.floor(fireBox.x),y:Math.floor(fireBox.y-fireBox.height*.53),width:Math.floor(fireBox.width),height:Math.floor(fireBox.height*1.5)};
   await p.emulateMedia({reducedMotion:'no-preference'});
@@ -171,7 +185,7 @@ try{
   assert.ok(!film[0].equals(film[8]));
   await writeFile(new URL('day39-fire.webp',out),await sharp(Buffer.concat(film),{raw:{width:240,height:240*film.length,pageHeight:240,channels:3}})
     .webp({loop:0,delay:Array(film.length).fill(120),quality:90}).toBuffer());
-  await p.locator('.modal-close').click();await p.locator('.tool-blueprint').click();
+  await p.locator('.tool-blueprint').click();
   assert.equal(await p.locator('.blueprint-board .model-icon').count(),0);
   assert.ok(await p.locator('.blueprint-board svg.footprint-art').count()>0);await photo(p,'day39-blueprint');await p.close();
 
@@ -213,9 +227,11 @@ try{
 
   const flat=await enter(39,{mode:'2d',progress:answer.filter(at=>at.id!=='fire-3'),viewport:{width:844,height:390}});
   await flat.locator('[data-facility="fire"]').click();await cell(flat,2,4).click();await flat.locator('.win-modal[open]').waitFor();
+  await checkWinCenter(flat);
   const actions=await flat.locator('.win-content button').evaluateAll(buttons=>buttons.map(b=>{const r=b.getBoundingClientRect();return r.width>0&&r.left>=0&&r.right<=innerWidth&&r.bottom<=innerHeight;}));
   assert.ok(actions.every(Boolean),'the completed plan keeps its actions inside a short window');
   await flat.setViewportSize({width:320,height:568});await frame(flat);
+  await checkWinCenter(flat);
   assert.ok(await flat.locator('.win-modal').evaluate(d=>d.scrollHeight<=d.clientHeight+1),'portrait result buttons fit without scrolling');
   assert.equal(await flat.locator('.board .tile[data-piece-id]').count(),4);await flat.close();
 

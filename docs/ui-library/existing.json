@@ -1,0 +1,4147 @@
+[
+  {
+    "path": "src/assets/3d/cedar.webp",
+    "name": "cedar.webp",
+    "category": "3d",
+    "width": 480,
+    "height": 160,
+    "use": "营地地表或建筑材质，适合作为色彩、纹理参考。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/3d/cedar.webp",
+    "references": [
+      "src/ui/styles/board3d.css"
+    ],
+    "bytes": 10382,
+    "sha256": "1a845f984b2dfb03eed2403ed79602d97e69c069d2db163c4cd46ef794656b48"
+  },
+  {
+    "path": "src/assets/3d/granite.webp",
+    "name": "granite.webp",
+    "category": "3d",
+    "width": 512,
+    "height": 512,
+    "use": "营地地表或建筑材质，适合作为色彩、纹理参考。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/3d/granite.webp",
+    "references": [
+      "src/ui/board3d/models.ts"
+    ],
+    "bytes": 57134,
+    "sha256": "6d9d104ea4c9aebc78fe41d6c75cf15217b12b707d36f5d3963aceb99297238c"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-0-plan.webp",
+    "name": "airship_domino-0-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4718,
+    "sha256": "24e73e95a2f8fb2276fa6d02bb8aeee9adc79142817be19c52799b5ffbc7b42d"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-0.webp",
+    "name": "airship_domino-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7886,
+    "sha256": "750c1253a6b915bc66a57f4cb20faebb4453dce5bd093779330a405685eb0b84"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-1-plan.webp",
+    "name": "airship_domino-1-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4860,
+    "sha256": "7cb01560462d25b9f225f78f9a06d2e79ced20b74f69bcbbd3ea104b68a7a13d"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-1.webp",
+    "name": "airship_domino-1.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6732,
+    "sha256": "4c1c849f667aaf64d22a084d1237764335436a77bbd91e6742031ffe17c2583a"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-2-plan.webp",
+    "name": "airship_domino-2-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4784,
+    "sha256": "a86751ac8e5378411cb1f4ad2d7338f44fd221492f0a0f5da2f460e20988de32"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-2.webp",
+    "name": "airship_domino-2.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7790,
+    "sha256": "1a3ea2fc100e3e50071e28a7a2e028510722fabf0aeda67504e7458d1e38a07f"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-3-plan.webp",
+    "name": "airship_domino-3-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4782,
+    "sha256": "54a650adedeb3acc9766c0bb2be0f95980a798a8c0600af0095918fcff7eeeb7"
+  },
+  {
+    "path": "src/assets/3d/icons/airship_domino-3.webp",
+    "name": "airship_domino-3.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6562,
+    "sha256": "8662964b8c09952253b4575fc10888540ed0be0c33a7b67bca6f4d53028cb1c1"
+  },
+  {
+    "path": "src/assets/3d/icons/anchor-0.webp",
+    "name": "anchor-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4572,
+    "sha256": "1e8d42267056a08d1f0ccb1f9979d9fdbb41d537e880388957092484f5c9146b"
+  },
+  {
+    "path": "src/assets/3d/icons/balloon_single-0.webp",
+    "name": "balloon_single-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5250,
+    "sha256": "56f12e3721065af0b753935082cfcacda04291790f04e64c251fa9357177b26f"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-0-plan.webp",
+    "name": "cabin_el-0-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7142,
+    "sha256": "20eea18c726b336cbeafe080bae4b8371ca108638873a321a156fe8d5d39c067"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-0.webp",
+    "name": "cabin_el-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10660,
+    "sha256": "cc49caa318469eb7cd530e882a303f7ae888ecdbd3521395ad087bb18aeaa4b7"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-1-plan.webp",
+    "name": "cabin_el-1-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6936,
+    "sha256": "c1610b103b3506276bf3b153aa0059ee6e382dbb801b06e46e98528d4aae2edd"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-1.webp",
+    "name": "cabin_el-1.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10860,
+    "sha256": "d5e5c1b1b65b9d199943b0090fe3a66878e1892e0c3534bde28ceb23c0a68a12"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-2-plan.webp",
+    "name": "cabin_el-2-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6754,
+    "sha256": "88819abe11f5edf1ded97ef01e6cb516c7d97781661247c4b74d4723f8a69e25"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-2.webp",
+    "name": "cabin_el-2.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9854,
+    "sha256": "f45c8ea798bd58355b0b00287d4a01c08c04d637223e08202b051c76ae81d8e5"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-3-plan.webp",
+    "name": "cabin_el-3-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6950,
+    "sha256": "0c083e483a588fd5f0dbb50291f60d138e5f6b178b51df6f121b7e01dd6bf6c5"
+  },
+  {
+    "path": "src/assets/3d/icons/cabin_el-3.webp",
+    "name": "cabin_el-3.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10528,
+    "sha256": "d4f930bd2cc43313dba41d5f55992e6b1998913c827a4c2ad3fc49163c21fa1d"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-0-plan.webp",
+    "name": "camp_domino-0-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3724,
+    "sha256": "205f2607f50c21d31b9cdf780683263af1ef30cae59ed96214fde8fd0798faa6"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-0.webp",
+    "name": "camp_domino-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7318,
+    "sha256": "26354aa44300806bfc179eeec1dde40de23fba64f69c9411af4263f9a87c1e00"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-1-plan.webp",
+    "name": "camp_domino-1-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3706,
+    "sha256": "96ead168ca8f38ad952a30186cfd7801bc2516628389ea5ce78e8b13f680b429"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-1.webp",
+    "name": "camp_domino-1.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8298,
+    "sha256": "48e1a96b6d189f646db6e60d89cb658b46a213cb679a010688e120f976a54719"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-2-plan.webp",
+    "name": "camp_domino-2-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3714,
+    "sha256": "6c40838ef8924edcc5149c1b84a4e021f32290f1a02f6a8d220d20940f14bffd"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-2.webp",
+    "name": "camp_domino-2.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7380,
+    "sha256": "626a0a137ed5de71d103a2f1760152c349b1aca7f43e8eba4e3a62f83946e2fc"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-3-plan.webp",
+    "name": "camp_domino-3-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3628,
+    "sha256": "256786ed6d867c27527f05d9ed0893796d97a80ccfb7dfa984ad97ab2c7a5389"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_domino-3.webp",
+    "name": "camp_domino-3.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8206,
+    "sha256": "a9c3ca98c2c2ddfc3952c76b862916aab429f5e1584235613bfc3581c33bdf5c"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-0-plan.webp",
+    "name": "camp_el-0-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5040,
+    "sha256": "325981cebc9fdc6f09e63d1d991dfed5de98c47c418815825e83400aa2cc21b1"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-0.webp",
+    "name": "camp_el-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7966,
+    "sha256": "7fe5e7c0e6b8e44df46ac080398f2ab0450796464303c03cfbdfae46dd022b4a"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-1-plan.webp",
+    "name": "camp_el-1-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4900,
+    "sha256": "b4d741ffbf7ac04bce0e6b3de798f77ce7ed13521aeb0c518aab6ce5c0bc30ad"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-1.webp",
+    "name": "camp_el-1.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7962,
+    "sha256": "652c83324611b79d7b4f5e22d647a890b3847edea63acc5a0e3b9a931dbcad1b"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-2-plan.webp",
+    "name": "camp_el-2-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4902,
+    "sha256": "0bb54556e65ca4531ac46375d7f65a6a466ee0986a37b3e61ab922071d5c566a"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-2.webp",
+    "name": "camp_el-2.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7756,
+    "sha256": "b16ba967c30fe7bda4f7ab016c58096bd8d11e01bb2553821ed5e487d480a730"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-3-plan.webp",
+    "name": "camp_el-3-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5146,
+    "sha256": "0dc63bb85c68883692a174c4be03d0162cd2a366589c38601374a95e1316de71"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_el-3.webp",
+    "name": "camp_el-3.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8116,
+    "sha256": "7ce0a54d9eb8cc7df7a375c14341fc6f852425fc8e03ea737ddb56f59b074bef"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-0-plan.webp",
+    "name": "camp_long-0-plan.webp",
+    "category": "3d/icons",
+    "width": 384,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5332,
+    "sha256": "bab38f2b39807c26a7c653faeaaacace91d3445346b4b89cebc82b159c72f1b6"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-0.webp",
+    "name": "camp_long-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6760,
+    "sha256": "cd279e07a65045f72568493efc70b52402b5c7f0aa25763d181f399b4807c7a4"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-1-plan.webp",
+    "name": "camp_long-1-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 384,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5294,
+    "sha256": "1ca5601cc54352393b34a88adcdf1435f0efa5511a30ac6ad483294b60c6d275"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-1.webp",
+    "name": "camp_long-1.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7222,
+    "sha256": "46ad87ee23a407cab07fda324b299711134007afe4d4de4fa565a521cd22dbc3"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-2-plan.webp",
+    "name": "camp_long-2-plan.webp",
+    "category": "3d/icons",
+    "width": 384,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5264,
+    "sha256": "01cd3043748459af466b10db73093c9970a982dc12cb53d7f0b03200928d12ca"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-2.webp",
+    "name": "camp_long-2.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6798,
+    "sha256": "5598dd6862a6ec6bedae1517aefccb9f6db50517455c4f98406b9681fd1abcf0"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-3-plan.webp",
+    "name": "camp_long-3-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 384,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5136,
+    "sha256": "488566322d01f578458eeebbc5f05e0a872abeb6c43feb6e1611ce8f85429ade"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_long-3.webp",
+    "name": "camp_long-3.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7114,
+    "sha256": "df85dac3105f497caa117d06f6b93315751697c7c69e138b413b4282f400b1b1"
+  },
+  {
+    "path": "src/assets/3d/icons/camp_single-0.webp",
+    "name": "camp_single-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5810,
+    "sha256": "32cbc1c0bd7f29aea148ef11133681b0193bb6ac322e32cf9e9ca74bca96c600"
+  },
+  {
+    "path": "src/assets/3d/icons/cloud_0-0.webp",
+    "name": "cloud_0-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2142,
+    "sha256": "ce11593025e0da3ca249ecdef3e49ab8ab209849b399197b255a3bdb14ec382d"
+  },
+  {
+    "path": "src/assets/3d/icons/fire_single-0.webp",
+    "name": "fire_single-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7184,
+    "sha256": "282f2d779e4830af2510e2e8ad28ae60957a90e6706ddb3dbbe45c6fd6cba709"
+  },
+  {
+    "path": "src/assets/3d/icons/foodTruck_single-0.webp",
+    "name": "foodTruck_single-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10064,
+    "sha256": "554834c8a4144f3402de040947520791a526e83f8243e349fd2281f4019ba0be"
+  },
+  {
+    "path": "src/assets/3d/icons/forest_0-0.webp",
+    "name": "forest_0-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6006,
+    "sha256": "69d2142600c0ac63aa581f2084ad40d2042e0c83fe3bfd661efe5e57be057210"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-0-plan.webp",
+    "name": "kite_long-0-plan.webp",
+    "category": "3d/icons",
+    "width": 384,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5222,
+    "sha256": "87a8c23124f8dba983a83411037f98024acb35bcb234633de269fbf3b8b59577"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-0.webp",
+    "name": "kite_long-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4686,
+    "sha256": "f9e426034ddf09f333e8227048833997386fc93f68ad66d27542d09b43e42f9b"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-1-plan.webp",
+    "name": "kite_long-1-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 384,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5538,
+    "sha256": "dd0e75e5a82cef5c73ea0be8c4c0a7d623e768382b7f185e1ef7e74b73da9752"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-1.webp",
+    "name": "kite_long-1.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5974,
+    "sha256": "5e69b80c4612ac3e952bbea0e76939813a93e2bc1b0ac55ad846bf3b44dc0e8c"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-2-plan.webp",
+    "name": "kite_long-2-plan.webp",
+    "category": "3d/icons",
+    "width": 384,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5260,
+    "sha256": "c99571442f2dea0461767911a02627677acb95fb0e56a000f9c82ea9ba66f9c6"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-2.webp",
+    "name": "kite_long-2.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4408,
+    "sha256": "8920f313455ff91e105943d70beb87956a6a12af1df5b7a53f02aa20c725787b"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-3-plan.webp",
+    "name": "kite_long-3-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 384,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 5448,
+    "sha256": "4c6ff19d3ede8c73e93db0868e45784132a77dbfb84dac2ca2df0a2e221f3638"
+  },
+  {
+    "path": "src/assets/3d/icons/kite_long-3.webp",
+    "name": "kite_long-3.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6294,
+    "sha256": "8d0970bf099378e9a5abc7a26357a99dcb78e1ad46731046a81d3294af2a744b"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-0-plan.webp",
+    "name": "picnic_domino-0-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3786,
+    "sha256": "72c3e7c486e1722b8348585c8cd1e06c9b6c064180fc777a16575e4d83b10f10"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-0.webp",
+    "name": "picnic_domino-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9626,
+    "sha256": "0917b82c6851b05a59743836248321bc2e1b6a030353b35d3fa865164a1f01cb"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-1-plan.webp",
+    "name": "picnic_domino-1-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3732,
+    "sha256": "8021a120eaf58a7fb52fc9e0446112c756cbbdc2bafc8d1b9d9cc0b01588ae86"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-1.webp",
+    "name": "picnic_domino-1.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7748,
+    "sha256": "5189c077a55f4ffcadc17be87e956183a45285db88be4d89ef015dca6b2a477b"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-2-plan.webp",
+    "name": "picnic_domino-2-plan.webp",
+    "category": "3d/icons",
+    "width": 256,
+    "height": 128,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3674,
+    "sha256": "6f4b3ee3fab62c864f8d807f92e23050bc6efbaa3b531cc85286806faecd2109"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-2.webp",
+    "name": "picnic_domino-2.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8648,
+    "sha256": "1270d0bb1bf3a87356300621c4158ae8ba4498c2679cbe60a7b840a427c18970"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-3-plan.webp",
+    "name": "picnic_domino-3-plan.webp",
+    "category": "3d/icons",
+    "width": 128,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 3848,
+    "sha256": "b7557db8638e471e84e7e5aa4ea09263db8a25227f4e0b6446e9d76db0d6d532"
+  },
+  {
+    "path": "src/assets/3d/icons/picnic_domino-3.webp",
+    "name": "picnic_domino-3.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6508,
+    "sha256": "405cccd681030f987f033c3405eb033b67e733b41f82b7daddee9bd0a46e59d4"
+  },
+  {
+    "path": "src/assets/3d/icons/pool_single-0.webp",
+    "name": "pool_single-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8168,
+    "sha256": "329cdf5c99dd172433f95c13c33f4ff83af9a90f64058993bc1107eb19ade861"
+  },
+  {
+    "path": "src/assets/3d/icons/powerTower_single-0.webp",
+    "name": "powerTower_single-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8506,
+    "sha256": "7d7db817ec9278560430d9deeb08de48cd1af1615b9cd065087d0efcf4672f44"
+  },
+  {
+    "path": "src/assets/3d/icons/rock_0-0.webp",
+    "name": "rock_0-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4408,
+    "sha256": "38591210283ba4c083c06f269483f51b2b429b1744c9890df15f58ffb3cb0e26"
+  },
+  {
+    "path": "src/assets/3d/icons/tower_single-0.webp",
+    "name": "tower_single-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7042,
+    "sha256": "4fae501b8a5e2efbdc411eb60eea5c55877cb7b1c8b168415284c5d28f20ac5d"
+  },
+  {
+    "path": "src/assets/3d/icons/water-0.webp",
+    "name": "water-0.webp",
+    "category": "3d/icons",
+    "width": 288,
+    "height": 256,
+    "use": "棋盘设施、地形的模型出图，供设施栏、说明书和旋转预览使用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 4820,
+    "sha256": "24ffa199d3e34218981b85b794899da49a90ec81bfc68c27d492e73eb4077266"
+  },
+  {
+    "path": "src/assets/3d/meadow.webp",
+    "name": "meadow.webp",
+    "category": "3d",
+    "width": 512,
+    "height": 512,
+    "use": "营地地表或建筑材质，适合作为色彩、纹理参考。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/3d/meadow.webp",
+    "references": [
+      "src/ui/board3d/models.ts"
+    ],
+    "bytes": 28414,
+    "sha256": "8411640d6275f592af3155981996af76495ea9e74f8dc010442915f360d0f296"
+  },
+  {
+    "path": "src/assets/3d/scenes/chapter-1.webp",
+    "name": "chapter-1.webp",
+    "category": "3d/scenes",
+    "width": 640,
+    "height": 440,
+    "use": "营地镜头烘焙图或动效，供首页与风景展示复用。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [],
+    "bytes": 42366,
+    "sha256": "48fe30eca59718cf2289897d488b824afba5004a01f218563a9253e0a0317c86"
+  },
+  {
+    "path": "src/assets/3d/scenes/home-motion-portrait.webp",
+    "name": "home-motion-portrait.webp",
+    "category": "3d/scenes",
+    "width": 720,
+    "height": 1280,
+    "use": "营地镜头烘焙图或动效，供首页与风景展示复用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 1847720,
+    "sha256": "1e7c1c57dfff12343b1378fa569310540014dfcad16e8197bb45600e9cc51e73"
+  },
+  {
+    "path": "src/assets/3d/scenes/home-motion.webp",
+    "name": "home-motion.webp",
+    "category": "3d/scenes",
+    "width": 1440,
+    "height": 810,
+    "use": "营地镜头烘焙图或动效，供首页与风景展示复用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2681652,
+    "sha256": "6e7f0a31b951eb8bee7f700ac31ae54a2dae8113ffc8def9cc5b8647e9e11681"
+  },
+  {
+    "path": "src/assets/3d/scenes/home-portrait.webp",
+    "name": "home-portrait.webp",
+    "category": "3d/scenes",
+    "width": 900,
+    "height": 1600,
+    "use": "营地镜头烘焙图或动效，供首页与风景展示复用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 163706,
+    "sha256": "728aca1901c47cc092654979d9d743729c2f575940af74bec753650d19e404d1"
+  },
+  {
+    "path": "src/assets/3d/scenes/home.webp",
+    "name": "home.webp",
+    "category": "3d/scenes",
+    "width": 1920,
+    "height": 1080,
+    "use": "营地镜头烘焙图或动效，供首页与风景展示复用。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-art.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 237998,
+    "sha256": "2c8c5e0d372f19ddf7bd66307d23eb2941b679fe9846e0ff396bf335895ee096"
+  },
+  {
+    "path": "src/assets/3d/trail-icons/camp_pack.webp",
+    "name": "camp_pack.webp",
+    "category": "3d/trail-icons",
+    "width": 176,
+    "height": 176,
+    "use": "模型导出的营地器具，用于导航和模式选择。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-trail-kit.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8376,
+    "sha256": "932ede3235a06f57215345bf78b0bb2997a022817f059b69343aa175f32c05ca"
+  },
+  {
+    "path": "src/assets/3d/trail-icons/field_dividers.webp",
+    "name": "field_dividers.webp",
+    "category": "3d/trail-icons",
+    "width": 176,
+    "height": 176,
+    "use": "模型导出的营地器具，用于导航和模式选择。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-trail-kit.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7230,
+    "sha256": "ce52e94121200c9d52c9b371e7bc1b890ecab6a65dc6b90978faf366d404cdc2"
+  },
+  {
+    "path": "src/assets/3d/trail-icons/folded_map.webp",
+    "name": "folded_map.webp",
+    "category": "3d/trail-icons",
+    "width": 176,
+    "height": 176,
+    "use": "模型导出的营地器具，用于导航和模式选择。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-trail-kit.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7296,
+    "sha256": "928c1acc6b467e586301f82b37cddb8c3c14ff5bf04cbf21657265cd6d4451d3"
+  },
+  {
+    "path": "src/assets/3d/trail-icons/map_case.webp",
+    "name": "map_case.webp",
+    "category": "3d/trail-icons",
+    "width": 176,
+    "height": 176,
+    "use": "模型导出的营地器具，用于导航和模式选择。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-trail-kit.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 6924,
+    "sha256": "3ecc8ff2b3e072ae6a34f04525eede067a28f484485662b69f394484862964bb"
+  },
+  {
+    "path": "src/assets/3d/trail-icons/survey_table.webp",
+    "name": "survey_table.webp",
+    "category": "3d/trail-icons",
+    "width": 176,
+    "height": 176,
+    "use": "模型导出的营地器具，用于导航和模式选择。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-trail-kit.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10212,
+    "sha256": "437379948b80c84a503ac00b32a9e17e0fb09d9668f15e18c6070e00c916e7b4"
+  },
+  {
+    "path": "src/assets/3d/trail-icons/trail_compass.webp",
+    "name": "trail_compass.webp",
+    "category": "3d/trail-icons",
+    "width": 176,
+    "height": 176,
+    "use": "模型导出的营地器具，用于导航和模式选择。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-trail-kit.mjs",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11246,
+    "sha256": "7dd1e7b00518117b27a418c1312009fa9d4130fe5fe89e6d60df021b3a08cb9d"
+  },
+  {
+    "path": "src/assets/3d/vistas/adventure-portrait.webp",
+    "name": "adventure-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 32950,
+    "sha256": "4417c55ee8174c3c7eaeb15bb6b0486aae9a841c795ea15f484d25009c507ca5"
+  },
+  {
+    "path": "src/assets/3d/vistas/adventure.webp",
+    "name": "adventure.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 62086,
+    "sha256": "e67a06ce1edc0436faf3eadbb27db4d2adb429bc306ba94b0abf3fbf8bfe2930"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-0-portrait.webp",
+    "name": "chapter-0-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 41544,
+    "sha256": "0a175d212fec708845ed4d8f1bef0f997aa86ed549897dee92146ef98d7b19cb"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-0.webp",
+    "name": "chapter-0.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 66744,
+    "sha256": "010a54d835e6666f22647adf90d05b19ed603f548d6027251d3702869957ad90"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-1-portrait.webp",
+    "name": "chapter-1-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 43480,
+    "sha256": "88a27ae232839d29a7d1f2aabe1dd40e08dd46ff27c22630271f9a731341f5ba"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-1.webp",
+    "name": "chapter-1.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 72232,
+    "sha256": "9b1b382d215a7de5ec83b866a2ab293f6903a768121f5764acd0d27a78522316"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-2-portrait.webp",
+    "name": "chapter-2-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 42284,
+    "sha256": "4b254b0b7a3675112d021a2b9fa10a93eb6e61e7166b1aa2ffa563c2150aa5fa"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-2.webp",
+    "name": "chapter-2.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 65824,
+    "sha256": "325e9fcd1d84ec0c79fd8fabe58decf824e6ac9b35f5120eea4ccef8bd9758e6"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-3-portrait.webp",
+    "name": "chapter-3-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 17636,
+    "sha256": "7054064db792ce05c336c55a20f590330ce4b6ac696fcd34629bd1d6fb7345fa"
+  },
+  {
+    "path": "src/assets/3d/vistas/chapter-3.webp",
+    "name": "chapter-3.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 28238,
+    "sha256": "b06130adc68eb22b280d8ea15eb22c2c3148a62c063a59efd656c70cf35f2571"
+  },
+  {
+    "path": "src/assets/3d/vistas/diary-portrait.webp",
+    "name": "diary-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 43210,
+    "sha256": "9c110658d2752ea9650c323d8eeeec340aa6b13ee1df6a3aa4aa27a43eb2f9e1"
+  },
+  {
+    "path": "src/assets/3d/vistas/diary.webp",
+    "name": "diary.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 72168,
+    "sha256": "3312c604cc4998a6f1b4b5965ce063398f7093ab94a4aefaca4f61f8dd4d1770"
+  },
+  {
+    "path": "src/assets/3d/vistas/local-maps-portrait.webp",
+    "name": "local-maps-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 39326,
+    "sha256": "ad60a1a770e007fb9294f8e2c586cab187a89f1afa0560cf246549d60fa6ef11"
+  },
+  {
+    "path": "src/assets/3d/vistas/local-maps.webp",
+    "name": "local-maps.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 64896,
+    "sha256": "ee6b715a38fcc8509e25eeb561bad6712d40f68642e9310e39a4cd1f5d2e5923"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox-import-portrait.webp",
+    "name": "sandbox-import-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 45956,
+    "sha256": "72b1c0163dee754bee9eda397d3ead6e32f722e6578d4a1e7963a5f2164de732"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox-import.webp",
+    "name": "sandbox-import.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 65270,
+    "sha256": "a2564cae7031c5d791f2fda5b84ea9143f0de87a3d94d61fc6a47afe9a3a3a1a"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox-portrait.webp",
+    "name": "sandbox-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 40926,
+    "sha256": "f2892babfe7c7cbbfcce781a1e063cff2297d1214c22ca9342edc8c1a59f28f3"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox-size-portrait.webp",
+    "name": "sandbox-size-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 45162,
+    "sha256": "ebcc4e10900203d24402f4176f6f4e15da7eebaab5ac382c84945cc59986e0fe"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox-size.webp",
+    "name": "sandbox-size.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 72222,
+    "sha256": "8368494145ab6e707b8a8d95feb54916a50e4f9f58892217a6c085ad500db8e1"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox-theme-portrait.webp",
+    "name": "sandbox-theme-portrait.webp",
+    "category": "3d/vistas",
+    "width": 540,
+    "height": 1040,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 19690,
+    "sha256": "f082ee3bca3a87d9bb16958d0bd92f2020eb858853eda98452c2e52e83de2281"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox-theme.webp",
+    "name": "sandbox-theme.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 29440,
+    "sha256": "e7798c6385fb8fe06f514a4e01e5ff2f8c537cb342deb43d2b794fd6415d3541"
+  },
+  {
+    "path": "src/assets/3d/vistas/sandbox.webp",
+    "name": "sandbox.webp",
+    "category": "3d/vistas",
+    "width": 1120,
+    "height": 630,
+    "use": "菜单镜头的横竖屏后备风景，可用于大幅背景。",
+    "usage": "资源表收录",
+    "source": "scripts/art-3d/build-menu-posters.mjs",
+    "references": [
+      "src/ui/components/MenuVista.tsx"
+    ],
+    "bytes": 75126,
+    "sha256": "cfb1cec12ff2f56b093d040d09c1c2c18be89a9386d366cb8065374094301028"
+  },
+  {
+    "path": "src/assets/achievements/challenge-count.svg",
+    "name": "challenge-count.svg",
+    "category": "achievements",
+    "width": 80,
+    "height": 70,
+    "use": "挑战、结算和完成反馈的插画与标记。",
+    "usage": "资源表收录",
+    "source": "src/assets/achievements/challenge-count.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 756,
+    "sha256": "22ff5ccb6b0903f1252b3db912bd63671b35595f090f158a69411a7d999a2d07"
+  },
+  {
+    "path": "src/assets/achievements/challenge-difficulty.svg",
+    "name": "challenge-difficulty.svg",
+    "category": "achievements",
+    "width": 80,
+    "height": 70,
+    "use": "挑战、结算和完成反馈的插画与标记。",
+    "usage": "资源表收录",
+    "source": "src/assets/achievements/challenge-difficulty.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 724,
+    "sha256": "65cadc20f14a107f69beca940649d8f477052f617d632aaa16ce3c6a1e8be487"
+  },
+  {
+    "path": "src/assets/achievements/check-medallion.svg",
+    "name": "check-medallion.svg",
+    "category": "achievements",
+    "width": 52,
+    "height": 52,
+    "use": "挑战、结算和完成反馈的插画与标记。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/achievements/check-medallion.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 335,
+    "sha256": "ebd0582c937ffc33220889b1568566450bc2a0a064047a94b9b23d3eaded86ac"
+  },
+  {
+    "path": "src/assets/achievements/completion-landscape.svg",
+    "name": "completion-landscape.svg",
+    "category": "achievements",
+    "width": 280,
+    "height": 210,
+    "use": "挑战、结算和完成反馈的插画与标记。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/achievements/completion-landscape.svg",
+    "references": [],
+    "bytes": 1358,
+    "sha256": "408839f7ba1b6b04f84ee3a7b47216974b353fdfb6a70e99def707d3c47e71a3"
+  },
+  {
+    "path": "src/assets/backgrounds/app-wash.svg",
+    "name": "app-wash.svg",
+    "category": "backgrounds",
+    "width": 800,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/backgrounds/app-wash.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 485,
+    "sha256": "cfd6468211d845513f4ab78086cf1c0fa16695b0e84edb96c5f64956fd707df7"
+  },
+  {
+    "path": "src/assets/backgrounds/camp-diary.webp",
+    "name": "camp-diary.webp",
+    "category": "backgrounds",
+    "width": 1676,
+    "height": 939,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "资源表收录",
+    "source": "src/assets/backgrounds/camp-diary.webp",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 273090,
+    "sha256": "dc231e8bf35a05deb1264b99f577642793b9b55ad13a435eacbd7a5118b3b4d4"
+  },
+  {
+    "path": "src/assets/backgrounds/chapter-0.svg",
+    "name": "chapter-0.svg",
+    "category": "backgrounds",
+    "width": 1200,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "资源表收录",
+    "source": "src/assets/backgrounds/chapter-0.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 24666,
+    "sha256": "b8c40aa726e1573ab9edeb1fd59a3ae72c735056da49b61a5c8585d8b4c63f4b"
+  },
+  {
+    "path": "src/assets/backgrounds/chapter-1.svg",
+    "name": "chapter-1.svg",
+    "category": "backgrounds",
+    "width": 1200,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "资源表收录",
+    "source": "src/assets/backgrounds/chapter-1.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 27867,
+    "sha256": "7a0eda10809a9defa4c8ed1c9fab909278bce32388c007befe27394fdaaa46a4"
+  },
+  {
+    "path": "src/assets/backgrounds/chapter-2.svg",
+    "name": "chapter-2.svg",
+    "category": "backgrounds",
+    "width": 1200,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "资源表收录",
+    "source": "src/assets/backgrounds/chapter-2.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 23922,
+    "sha256": "d9d1dd13a3f4d67210670a2d53b596c1cf819bbc9f61f43bf377be4cce84e18a"
+  },
+  {
+    "path": "src/assets/backgrounds/creek-wash.svg",
+    "name": "creek-wash.svg",
+    "category": "backgrounds",
+    "width": 800,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/backgrounds/creek-wash.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 485,
+    "sha256": "f2c473d329d5af22ed14c1caaa5d4a48f75ff1691d28774a24b146125bf170d6"
+  },
+  {
+    "path": "src/assets/backgrounds/generation-vignette.svg",
+    "name": "generation-vignette.svg",
+    "category": "backgrounds",
+    "width": 800,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/backgrounds/generation-vignette.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 421,
+    "sha256": "3d0203cc4e3dc5ff4c4c8a387d20395cf54a3c029f8022ff44d62823c1168cdf"
+  },
+  {
+    "path": "src/assets/backgrounds/highland-wash.svg",
+    "name": "highland-wash.svg",
+    "category": "backgrounds",
+    "width": 800,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/backgrounds/highland-wash.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 485,
+    "sha256": "9b351e412b5dbea931051a1a7148c34e90c192b9fd017df40467fb840b5551bd"
+  },
+  {
+    "path": "src/assets/backgrounds/wilderness-survival.webp",
+    "name": "wilderness-survival.webp",
+    "category": "backgrounds",
+    "width": 1676,
+    "height": 939,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "资源表收录",
+    "source": "src/assets/backgrounds/wilderness-survival.webp",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 264164,
+    "sha256": "1fff0a9705be71a991e6cc91f71a35ccc831a6925b1fc6f6fdc8ce509d10ff29"
+  },
+  {
+    "path": "src/assets/backgrounds/woodland-wash.svg",
+    "name": "woodland-wash.svg",
+    "category": "backgrounds",
+    "width": 800,
+    "height": 800,
+    "use": "场景背景或界面罩色，按原始裁切与平铺方式使用。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/backgrounds/woodland-wash.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 485,
+    "sha256": "fab064321af7de7f8b5fa45a423d26127660cb51a4b851329955354b4973d877"
+  },
+  {
+    "path": "src/assets/branding/flame-displacement.svg",
+    "name": "flame-displacement.svg",
+    "category": "branding",
+    "width": 100,
+    "height": 100,
+    "use": "双语标题图与火焰位移层，沿用标题光效的对齐方式。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/branding/flame-displacement.svg",
+    "references": [
+      "src/ui/components/TitleArtwork.tsx"
+    ],
+    "bytes": 944,
+    "sha256": "84a479128247ebd8168e2ef317d757f499c26e45c84b3f4eb1d5b9cd8f0639ca"
+  },
+  {
+    "path": "src/assets/branding/logo-en.png",
+    "name": "logo-en.png",
+    "category": "branding",
+    "width": 1774,
+    "height": 887,
+    "use": "双语标题图与火焰位移层，沿用标题光效的对齐方式。",
+    "usage": "资源表收录",
+    "source": "src/assets/branding/logo-en.png",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 1571650,
+    "sha256": "875a69a958689ebb55ce1228d7e4cc95f239419ccf8bbed630c76896cf5e9da4"
+  },
+  {
+    "path": "src/assets/branding/logo-zh.png",
+    "name": "logo-zh.png",
+    "category": "branding",
+    "width": 2079,
+    "height": 756,
+    "use": "双语标题图与火焰位移层，沿用标题光效的对齐方式。",
+    "usage": "资源表收录",
+    "source": "src/assets/branding/logo-zh.png",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 1738594,
+    "sha256": "fc6cb61a52195f13edeab7c330a8e7ac5918ff28ce60ccb87454315bf49c791d"
+  },
+  {
+    "path": "src/assets/decorations/ambient-rings-one.svg",
+    "name": "ambient-rings-one.svg",
+    "category": "decorations",
+    "width": 830,
+    "height": 830,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/decorations/ambient-rings-one.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 320,
+    "sha256": "02a9eb6132f203eb5ddecc238f23cf880cc73d23b07a11459f2b16bc019e7cbb"
+  },
+  {
+    "path": "src/assets/decorations/ambient-rings-two.svg",
+    "name": "ambient-rings-two.svg",
+    "category": "decorations",
+    "width": 720,
+    "height": 720,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/decorations/ambient-rings-two.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 250,
+    "sha256": "effa62c4a73f0362ee0ad98fee671f9070f4b64871a8a946524dba5ae722214e"
+  },
+  {
+    "path": "src/assets/decorations/bird.svg",
+    "name": "bird.svg",
+    "category": "decorations",
+    "width": 24,
+    "height": 16,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/bird.svg",
+    "references": [],
+    "bytes": 219,
+    "sha256": "27a007b1eea487f49803361b9f85bd3af9724dfa2624d56b84043e28e48fa54f"
+  },
+  {
+    "path": "src/assets/decorations/caption-rule.svg",
+    "name": "caption-rule.svg",
+    "category": "decorations",
+    "width": 200,
+    "height": 2,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/decorations/caption-rule.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 159,
+    "sha256": "87f9aefde26bf5459d4763afcc06af75b280600adef3ed70ee236aa2ea4baf59"
+  },
+  {
+    "path": "src/assets/decorations/cloud-far.svg",
+    "name": "cloud-far.svg",
+    "category": "decorations",
+    "width": 84,
+    "height": 16,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/cloud-far.svg",
+    "references": [],
+    "bytes": 179,
+    "sha256": "4cffb1947d2998fe2836e2190cf04ccb7416dd41581aadaa34a149ba020a9103"
+  },
+  {
+    "path": "src/assets/decorations/cloud.svg",
+    "name": "cloud.svg",
+    "category": "decorations",
+    "width": 135,
+    "height": 28,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/cloud.svg",
+    "references": [],
+    "bytes": 190,
+    "sha256": "e3a440df729dda5a5c3735e8621765b7e1e7eda6e04f196a652fb200bcda3a5e"
+  },
+  {
+    "path": "src/assets/decorations/completion-0.svg",
+    "name": "completion-0.svg",
+    "category": "decorations",
+    "width": 280,
+    "height": 210,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/completion-0.svg",
+    "references": [],
+    "bytes": 280,
+    "sha256": "70073c3e0af6660dc64599f56c72cfbd0107656e3b278f604f8f5faa58dbf6c2"
+  },
+  {
+    "path": "src/assets/decorations/completion-1.svg",
+    "name": "completion-1.svg",
+    "category": "decorations",
+    "width": 280,
+    "height": 210,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/completion-1.svg",
+    "references": [],
+    "bytes": 177,
+    "sha256": "3be793de9efb233b67fa489c62a18c0970a7d857e9c6ede335348780ac223f3a"
+  },
+  {
+    "path": "src/assets/decorations/completion-2.svg",
+    "name": "completion-2.svg",
+    "category": "decorations",
+    "width": 280,
+    "height": 210,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/completion-2.svg",
+    "references": [],
+    "bytes": 180,
+    "sha256": "f8435f22933f88f40e1b09744de34fe07089477378f5bcdadf0f1bada99ec3f9"
+  },
+  {
+    "path": "src/assets/decorations/fire-bloom.svg",
+    "name": "fire-bloom.svg",
+    "category": "decorations",
+    "width": 800,
+    "height": 620,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/fire-bloom.svg",
+    "references": [],
+    "bytes": 379,
+    "sha256": "9962778fda58b62653a3a1e40ad6c7cd783b6a3a68f4036bc45d9166709bcf22"
+  },
+  {
+    "path": "src/assets/decorations/grass.svg",
+    "name": "grass.svg",
+    "category": "decorations",
+    "width": 16,
+    "height": 12,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/decorations/grass.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 188,
+    "sha256": "dd073f2b1ad3e9a9c6de2f36c47b7f0985264740e52588f72f3be70147d2f9a4"
+  },
+  {
+    "path": "src/assets/decorations/hero-glow.svg",
+    "name": "hero-glow.svg",
+    "category": "decorations",
+    "width": 800,
+    "height": 620,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/decorations/hero-glow.svg",
+    "references": [],
+    "bytes": 830,
+    "sha256": "52f88e48e4254e7f9d125de54722b311135f0b88046130afcdd3bde207e8ffa7"
+  },
+  {
+    "path": "src/assets/decorations/notebook-ring.svg",
+    "name": "notebook-ring.svg",
+    "category": "decorations",
+    "width": 40,
+    "height": 21,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/decorations/notebook-ring.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 359,
+    "sha256": "4bb478cb4477d69cb54730c038dc2495bce8f16bc2f4c8c487175ebd1aa9565e"
+  },
+  {
+    "path": "src/assets/decorations/ribbon.svg",
+    "name": "ribbon.svg",
+    "category": "decorations",
+    "width": 18,
+    "height": 45,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/decorations/ribbon.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 232,
+    "sha256": "7511a98610e05ce901835812a64b07f4f560f28620b97e8971fdf1aa2047256c"
+  },
+  {
+    "path": "src/assets/decorations/sprig.svg",
+    "name": "sprig.svg",
+    "category": "decorations",
+    "width": 44,
+    "height": 72,
+    "use": "装订、花叶、云雾和庆祝装饰，保持原始分层对位。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/decorations/sprig.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 302,
+    "sha256": "2af91a6d43637d1d63432afa1626a46260b9e6441d0071490e02a1a3bdc3c31a"
+  },
+  {
+    "path": "src/assets/icons/menu-acorn.svg",
+    "name": "menu-acorn.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-acorn.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 688,
+    "sha256": "491291d64d78425ef7d52f88b7e7fb40598e3928a83c6cb0a0fb36710b200c29"
+  },
+  {
+    "path": "src/assets/icons/menu-adventure.svg",
+    "name": "menu-adventure.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-adventure.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 836,
+    "sha256": "537ddf36fa23a46e7c872dfd241d7516a10a6fd7c7f75ac384c4ad0dded6a22e"
+  },
+  {
+    "path": "src/assets/icons/menu-archive.svg",
+    "name": "menu-archive.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-archive.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 708,
+    "sha256": "9e4455392a1641d148c279d57b8671260f5879a97e8620f4525c8f5a6ebe0506"
+  },
+  {
+    "path": "src/assets/icons/menu-badge.svg",
+    "name": "menu-badge.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-badge.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 627,
+    "sha256": "3aae89312abf4d97020cc893142fa3e409dc5e08d32108d5658c9e6742aa5aaa"
+  },
+  {
+    "path": "src/assets/icons/menu-binoculars.svg",
+    "name": "menu-binoculars.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-binoculars.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 868,
+    "sha256": "d9f85a0e573c3989a9e52d24ed59dfb99a10d1f36b423e1caebdcb0bcebe6366"
+  },
+  {
+    "path": "src/assets/icons/menu-boots.svg",
+    "name": "menu-boots.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-boots.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 667,
+    "sha256": "e990728fb67213b27e430beb9f9bc146687eaa8d223cbbd77d4022f10fd02840"
+  },
+  {
+    "path": "src/assets/icons/menu-camera.svg",
+    "name": "menu-camera.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-camera.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 732,
+    "sha256": "a919f822ac87741f25c03b2326de30b297c66d24408eabdabcf2eb584927794b"
+  },
+  {
+    "path": "src/assets/icons/menu-check.svg",
+    "name": "menu-check.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-check.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 694,
+    "sha256": "193373556ce6141270aa1ea7dc05d6d87d2a8af6712f6f3c6c2dc924899fe01f"
+  },
+  {
+    "path": "src/assets/icons/menu-clues.svg",
+    "name": "menu-clues.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-clues.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 511,
+    "sha256": "6eb9c28276f904dd8b9562728dd1fa270fe9f46adccabdb79de72241ee45f76d"
+  },
+  {
+    "path": "src/assets/icons/menu-difficulty.svg",
+    "name": "menu-difficulty.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-difficulty.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 509,
+    "sha256": "f498b885df5eff2d839edeb0e297bf25cd86f0f9e522cd4aaa2ec9f067329b31"
+  },
+  {
+    "path": "src/assets/icons/menu-edit.svg",
+    "name": "menu-edit.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-edit.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 979,
+    "sha256": "8519fa6a2115df9d46e04f6008cc56c1936cbaea4ffaba7d9e0e4ae89bc47240"
+  },
+  {
+    "path": "src/assets/icons/menu-flower.svg",
+    "name": "menu-flower.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-flower.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 724,
+    "sha256": "9505b30c01661e949944878cbf07750048783fd4e06481b7ec36bf4f0610e2b3"
+  },
+  {
+    "path": "src/assets/icons/menu-lantern.svg",
+    "name": "menu-lantern.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-lantern.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 678,
+    "sha256": "6d70f6b0885010562539f0f60f4ed76c9fd209482f785304ea626ad7187a0cde"
+  },
+  {
+    "path": "src/assets/icons/menu-maps.svg",
+    "name": "menu-maps.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-maps.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 738,
+    "sha256": "da41876cf7296572d473c6e2c8793cd053531f40add746a5d2692c74f8b54ac3"
+  },
+  {
+    "path": "src/assets/icons/menu-moon.svg",
+    "name": "menu-moon.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-moon.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 565,
+    "sha256": "fbda4c4baf12a37182184e8a572c6266768cb0bc161445e0f8d5759575a9790a"
+  },
+  {
+    "path": "src/assets/icons/menu-mug.svg",
+    "name": "menu-mug.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-mug.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 724,
+    "sha256": "baad0b06136740cfbbdfa16e85dc22e8419fae5b4aa8ceb732b917a9a79d9e4e"
+  },
+  {
+    "path": "src/assets/icons/menu-overview.svg",
+    "name": "menu-overview.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-overview.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 514,
+    "sha256": "4233636587db04e5a14dbe20341244e28eb37d4ee85add05242a4de817cabda6"
+  },
+  {
+    "path": "src/assets/icons/menu-resume.svg",
+    "name": "menu-resume.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-resume.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 546,
+    "sha256": "1d3c0a1e6150cbb084952f63834ca24509cb0767a4cc5077bb85ddcd2bc8947a"
+  },
+  {
+    "path": "src/assets/icons/menu-rotate.svg",
+    "name": "menu-rotate.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-rotate.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 487,
+    "sha256": "b8dc75654a721322aad754d149571f62423c2c42142f8e885ce202c1329b18db"
+  },
+  {
+    "path": "src/assets/icons/menu-sandbox.svg",
+    "name": "menu-sandbox.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-sandbox.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 999,
+    "sha256": "5d391682332e317a197d46675780c4b9a380b9a3357995e06bfa116e126cf56f"
+  },
+  {
+    "path": "src/assets/icons/menu-settings.svg",
+    "name": "menu-settings.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-settings.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 631,
+    "sha256": "93e9d0083e7902dbb7c0dfcd458bb6fe879e1ec98b64b9903b3dc98fd97b55ad"
+  },
+  {
+    "path": "src/assets/icons/menu-share.svg",
+    "name": "menu-share.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-share.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 544,
+    "sha256": "75007aa9a0f378ed869a549ebab3b5a6b6cf15ca3fa1c7e4faab77c67a57f219"
+  },
+  {
+    "path": "src/assets/icons/menu-survival.svg",
+    "name": "menu-survival.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-survival.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 773,
+    "sha256": "f491a35d60ae579694ee6cbbe8f25ff466a6fb61bcf91942e161c97ae1c880d0"
+  },
+  {
+    "path": "src/assets/icons/menu-tools.svg",
+    "name": "menu-tools.svg",
+    "category": "icons",
+    "width": 100,
+    "height": 100,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/menu-tools.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 547,
+    "sha256": "5d5755c78b4c0df41f5e08ddf447d017f97373b30fd89b7266052b120862d0b3"
+  },
+  {
+    "path": "src/assets/icons/tool-abandon.svg",
+    "name": "tool-abandon.svg",
+    "category": "icons",
+    "width": 64,
+    "height": 64,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/tool-abandon.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 532,
+    "sha256": "afc62a0cb3c9fac3f2385cab8093564efb11337ee726df6a13350fa3105f20c0"
+  },
+  {
+    "path": "src/assets/icons/tool-blueprint.svg",
+    "name": "tool-blueprint.svg",
+    "category": "icons",
+    "width": 64,
+    "height": 64,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/tool-blueprint.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 644,
+    "sha256": "77959a2bad42e1c682d3e1747ddb3d83e0ba8c7a31ee076c208e974b3fc5d8f7"
+  },
+  {
+    "path": "src/assets/icons/tool-chapter-next.svg",
+    "name": "tool-chapter-next.svg",
+    "category": "icons",
+    "width": 80,
+    "height": 80,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/icons/tool-chapter-next.svg",
+    "references": [
+      "src/assets/art.ts",
+      "src/ui/screens/CampDiary.tsx"
+    ],
+    "bytes": 1190,
+    "sha256": "e4962717559a74b2a675f5289f5168aa0ea227429ca32045c89c26b536a231fe"
+  },
+  {
+    "path": "src/assets/icons/tool-export.svg",
+    "name": "tool-export.svg",
+    "category": "icons",
+    "width": 64,
+    "height": 64,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/tool-export.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 496,
+    "sha256": "1951c5c6f0bc4b48c3af319e1abe9c03a685288c503a09709eb84bd147bf2c48"
+  },
+  {
+    "path": "src/assets/icons/tool-hint.svg",
+    "name": "tool-hint.svg",
+    "category": "icons",
+    "width": 64,
+    "height": 64,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/tool-hint.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 1073,
+    "sha256": "306fe3e583b391381e8dc4d7f70d815d197ef70804db5a632a3de312fca64599"
+  },
+  {
+    "path": "src/assets/icons/tool-restart.svg",
+    "name": "tool-restart.svg",
+    "category": "icons",
+    "width": 64,
+    "height": 64,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/tool-restart.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 587,
+    "sha256": "2ffb72103bf472b98453d9a77cc0387cf09c0f65c5a137b4bb30f6ca3bc8e4b6"
+  },
+  {
+    "path": "src/assets/icons/tool-save.svg",
+    "name": "tool-save.svg",
+    "category": "icons",
+    "width": 64,
+    "height": 64,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/tool-save.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 626,
+    "sha256": "ce71bfba1c415ba9c2e4d17dbf753bbbb2c40d1d1df42c0172b88e40236b522a"
+  },
+  {
+    "path": "src/assets/icons/tool-undo.svg",
+    "name": "tool-undo.svg",
+    "category": "icons",
+    "width": 64,
+    "height": 64,
+    "use": "菜单与操作用插画，用于导航或按键图形。",
+    "usage": "资源表收录",
+    "source": "src/assets/icons/tool-undo.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 497,
+    "sha256": "0c17259bb946f13bd313002f2416c02767d1dc608843e24d8a4642d13a2864fd"
+  },
+  {
+    "path": "src/assets/illustrations/adventure.svg",
+    "name": "adventure.svg",
+    "category": "illustrations",
+    "width": 560,
+    "height": 460,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/illustrations/adventure.svg",
+    "references": [],
+    "bytes": 3218,
+    "sha256": "d4e7ff1fc7428e348ddde5c28dc8e2a311737063739a4f7f05ca76d64be9cca3"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-0-cloud.svg",
+    "name": "chapter-0-cloud.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-0-cloud.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 765,
+    "sha256": "b9106bcfa722f7e46cc6a37435daa78207925145273d168cb9d52ccae9473577"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-0-ripples.svg",
+    "name": "chapter-0-ripples.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-0-ripples.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 778,
+    "sha256": "bfb40fd180ce4457da3a71c68a9c25ae50e02d8fa60e3f2d4a079434a79c72bc"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-0.svg",
+    "name": "chapter-0.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-0.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10210,
+    "sha256": "2c41996cb31b72039960fcff27c2ea9113c4b4fbe9ae7224112a010ec7914e19"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-1-cloud.svg",
+    "name": "chapter-1-cloud.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-1-cloud.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 768,
+    "sha256": "7388646217ef8b74ba0d3ffbf0270d794f9b3ad099ea925a3d644b09472a64ea"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-1-ripples.svg",
+    "name": "chapter-1-ripples.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-1-ripples.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 721,
+    "sha256": "63fc2770ec6fcda66f7b6c37653f2fed46e2bdaa2473b09515b9c5a30272da84"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-1.svg",
+    "name": "chapter-1.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-1.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 13225,
+    "sha256": "2d05112432a8dd271b27191fdd30426d2f610057664dad297409e4953583f370"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-2-cloud.svg",
+    "name": "chapter-2-cloud.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-2-cloud.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 768,
+    "sha256": "5986257a00a9d3cad7a298cc5958698c14055c94085077651fc33379546a4842"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-2-ripples.svg",
+    "name": "chapter-2-ripples.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-2-ripples.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 597,
+    "sha256": "e5393291f520fdfbe29f8e4a5555a7638cc073ef6cfc912795e7d54296d89b24"
+  },
+  {
+    "path": "src/assets/illustrations/chapter-2.svg",
+    "name": "chapter-2.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 275,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/chapter-2.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 12024,
+    "sha256": "dce6f9ba4885df55430e65594aa20eafaa8320c0cf409a2cc3d9825214505a9a"
+  },
+  {
+    "path": "src/assets/illustrations/hero-island.svg",
+    "name": "hero-island.svg",
+    "category": "illustrations",
+    "width": 800,
+    "height": 620,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/illustrations/hero-island.svg",
+    "references": [],
+    "bytes": 5482,
+    "sha256": "6f1dce8566370047f2f36483feca2b19d44df4c986da3394c4b4cb5e22149bff"
+  },
+  {
+    "path": "src/assets/illustrations/journal-01.svg",
+    "name": "journal-01.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-01.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8426,
+    "sha256": "d11da150a15eefd1247797071598f22c5091659c944e4ee37b810215b70fd0bd"
+  },
+  {
+    "path": "src/assets/illustrations/journal-02.svg",
+    "name": "journal-02.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-02.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9080,
+    "sha256": "09db220de9012288f16a9fa4556b3bb0ee760c89b1441bd9af1582820a2961e0"
+  },
+  {
+    "path": "src/assets/illustrations/journal-03.svg",
+    "name": "journal-03.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-03.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9534,
+    "sha256": "921e9125d94160b52265fa642ebec6a5ebc6429903e6556780f981725bdbb9c4"
+  },
+  {
+    "path": "src/assets/illustrations/journal-04.svg",
+    "name": "journal-04.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-04.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9955,
+    "sha256": "8791e1450575bb9ce9f06871ccd150d174e113db9268bf20fd2b5cf69b111ddf"
+  },
+  {
+    "path": "src/assets/illustrations/journal-05.svg",
+    "name": "journal-05.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-05.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9474,
+    "sha256": "63e8fde9a246f143418c387aaecddfb545b61899df6f77c8f09028b79d794729"
+  },
+  {
+    "path": "src/assets/illustrations/journal-06.svg",
+    "name": "journal-06.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-06.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9108,
+    "sha256": "5242dc23c0dcb4255f45a0dc6ea2d737003feaa082a135f0b1ce7abd7b71372f"
+  },
+  {
+    "path": "src/assets/illustrations/journal-07.svg",
+    "name": "journal-07.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-07.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7644,
+    "sha256": "f1276f77d3da3ca36d2eb37cab504337730208382f678f72c3b7388c76ecc6d1"
+  },
+  {
+    "path": "src/assets/illustrations/journal-08.svg",
+    "name": "journal-08.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-08.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9702,
+    "sha256": "a54a5eb2cbc881175bf500a4ea8d9fa3c30fefe953f8219e5af4414a8cdc7959"
+  },
+  {
+    "path": "src/assets/illustrations/journal-09.svg",
+    "name": "journal-09.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-09.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10091,
+    "sha256": "e9a3b377fa4dbf06fba757849fb2d90c1a94a8b07a011babd4852c3c0c8d58a7"
+  },
+  {
+    "path": "src/assets/illustrations/journal-10.svg",
+    "name": "journal-10.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-10.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 7690,
+    "sha256": "c173e280d3f73c40947294091a5953cba7d1c734537208a60cee45531594e964"
+  },
+  {
+    "path": "src/assets/illustrations/journal-11.svg",
+    "name": "journal-11.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-11.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10652,
+    "sha256": "8c06d7fdcdb26941055f1512bdf04826047b9625a4fa9376a989920be13d26ee"
+  },
+  {
+    "path": "src/assets/illustrations/journal-12.svg",
+    "name": "journal-12.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-12.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8733,
+    "sha256": "a6651f73c03f720865646d13f7b2747ce2060ff2ba7103ad30bd8fd9d9a7e361"
+  },
+  {
+    "path": "src/assets/illustrations/journal-13.svg",
+    "name": "journal-13.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-13.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8992,
+    "sha256": "8e952442e30af2f9c1b1b93832a7b2f4793f31f98c7abf4070b95f0cdf4d9deb"
+  },
+  {
+    "path": "src/assets/illustrations/journal-14.svg",
+    "name": "journal-14.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-14.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9827,
+    "sha256": "12a8f708c2765ec61623f270ecdfb759882e203bce94674cc3ed1aa3fa2dfeff"
+  },
+  {
+    "path": "src/assets/illustrations/journal-15.svg",
+    "name": "journal-15.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-15.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 12919,
+    "sha256": "2e12e216ac3752b9ea93f2dbafa40ead1572634d213b89cc3eb2b7a6738d40fd"
+  },
+  {
+    "path": "src/assets/illustrations/journal-16.svg",
+    "name": "journal-16.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-16.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10140,
+    "sha256": "d905025b24ee18b3b45682a71da8939e45d5d46501d47415d4ca9d23777c7286"
+  },
+  {
+    "path": "src/assets/illustrations/journal-17.svg",
+    "name": "journal-17.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-17.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10452,
+    "sha256": "2bc256742eee2cb76970f798e4ca5acc67741b6511c8591b36d8bc0d75b79049"
+  },
+  {
+    "path": "src/assets/illustrations/journal-18.svg",
+    "name": "journal-18.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-18.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11327,
+    "sha256": "8b8220fbf8e5ac7069203fe006994a588ca54a249d45209128787999126be96e"
+  },
+  {
+    "path": "src/assets/illustrations/journal-19.svg",
+    "name": "journal-19.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-19.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 9721,
+    "sha256": "e752c855d8837d60e6d21c67af32eb25eff48340bc0189e330e9f71767782433"
+  },
+  {
+    "path": "src/assets/illustrations/journal-20.svg",
+    "name": "journal-20.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-20.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11353,
+    "sha256": "4a0a4abfeff44ce65bb75b841f194753933b131603de004143b24fadccfaed35"
+  },
+  {
+    "path": "src/assets/illustrations/journal-21.svg",
+    "name": "journal-21.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-21.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11042,
+    "sha256": "973d82dd500b478a4d5ad77ad7e94bf4150a980353dfce4ab6abb0b7890c1eae"
+  },
+  {
+    "path": "src/assets/illustrations/journal-22.svg",
+    "name": "journal-22.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-22.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8851,
+    "sha256": "5771e195bfea6b3b8d118d614bc2a8f8bdfb9e72f97dd834a5e78988a8046e88"
+  },
+  {
+    "path": "src/assets/illustrations/journal-23.svg",
+    "name": "journal-23.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-23.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11535,
+    "sha256": "ae9be6416341201f3675270a8d654846dc3ce3c1ca643155390532835021061b"
+  },
+  {
+    "path": "src/assets/illustrations/journal-24.svg",
+    "name": "journal-24.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-24.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10075,
+    "sha256": "e684c13c102782ccd121bd02300352bf875eba5f48e22f56a1b335971962b53b"
+  },
+  {
+    "path": "src/assets/illustrations/journal-25.svg",
+    "name": "journal-25.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-25.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11059,
+    "sha256": "d8508fd49e94944b67bbcd0c5fc14ef614ff87035c5eb68c48bde6f219535ee0"
+  },
+  {
+    "path": "src/assets/illustrations/journal-26.svg",
+    "name": "journal-26.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-26.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10196,
+    "sha256": "10655228bd6cf6ad20d37faa4d2175aca3e62ddb96ed23c2b7904ca43c808223"
+  },
+  {
+    "path": "src/assets/illustrations/journal-27.svg",
+    "name": "journal-27.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-27.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11385,
+    "sha256": "a50fad5dd1b576e08e27c75b595e203f55099a026460d90ec9438845ee9b9fa3"
+  },
+  {
+    "path": "src/assets/illustrations/journal-28.svg",
+    "name": "journal-28.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-28.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10875,
+    "sha256": "140e59a10fe34b5873d422fc1654169d28c672a556ead8a2e87b78dc8b0ea69f"
+  },
+  {
+    "path": "src/assets/illustrations/journal-29.svg",
+    "name": "journal-29.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-29.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11311,
+    "sha256": "c76be95ff597b7c6367ed872b993aa5c36d1cb74cd3556d623164934e2708a48"
+  },
+  {
+    "path": "src/assets/illustrations/journal-30.svg",
+    "name": "journal-30.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-30.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11902,
+    "sha256": "e2b888fc9c447dc052c40e369653213f29b4663dad7b3d5f878ba7e613e6e68e"
+  },
+  {
+    "path": "src/assets/illustrations/journal-31.svg",
+    "name": "journal-31.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-31.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8660,
+    "sha256": "ebcf8c77ffb1ffc5cef3bbed12d3d9a1160c080f80bf47dd7e7492f7a36d32b4"
+  },
+  {
+    "path": "src/assets/illustrations/journal-32.svg",
+    "name": "journal-32.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-32.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10766,
+    "sha256": "2b0bf99de7cb56c0312a345b2272ab21ddb624410aff1c7d1818bf8d2dfb0c33"
+  },
+  {
+    "path": "src/assets/illustrations/journal-33.svg",
+    "name": "journal-33.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-33.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 12915,
+    "sha256": "3de77e0ee49b6ffa45b505b1c76cf7ed5a455a54ba5fdacdc3d81faa3151c115"
+  },
+  {
+    "path": "src/assets/illustrations/journal-34.svg",
+    "name": "journal-34.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-34.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10161,
+    "sha256": "e21e78ed8173f6f94a2088715b6cf9cb6cd93183dfadaa44183d42381b1083c1"
+  },
+  {
+    "path": "src/assets/illustrations/journal-35.svg",
+    "name": "journal-35.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-35.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10861,
+    "sha256": "1ff1c9425e85564ce1df1a8817c740e31fc877dc4f555e2d594f7d1df43cdffc"
+  },
+  {
+    "path": "src/assets/illustrations/journal-36.svg",
+    "name": "journal-36.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-36.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 12646,
+    "sha256": "82692fbc5eb7f6990d20a0643bfbbdbe324bb2381a0180fcfff454c64da753fe"
+  },
+  {
+    "path": "src/assets/illustrations/journal-37.svg",
+    "name": "journal-37.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-37.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11610,
+    "sha256": "f63eb0a7e00e2242867f969442112283686feaa288433736dca0c6b9f6621254"
+  },
+  {
+    "path": "src/assets/illustrations/journal-38.svg",
+    "name": "journal-38.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-38.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8636,
+    "sha256": "ef8bfdda1c3cf4d8493f6b0ca47bb4b491b7356b47df60f625884c41661ad013"
+  },
+  {
+    "path": "src/assets/illustrations/journal-39.svg",
+    "name": "journal-39.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-39.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 8799,
+    "sha256": "c6a72865082c855a41a1a85b2abba0fb9796e42bf79b0c61ac82ec19abf42a19"
+  },
+  {
+    "path": "src/assets/illustrations/journal-40.svg",
+    "name": "journal-40.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-40.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 12301,
+    "sha256": "86282316f2f8841c7385013ae2457428073e036eb37777209d1ce2a7b770e475"
+  },
+  {
+    "path": "src/assets/illustrations/journal-41.svg",
+    "name": "journal-41.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-41.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 11186,
+    "sha256": "935df06407a871ee60bd3d5c4aaff1a5e56814e04d9770aabf4876870bb3fc57"
+  },
+  {
+    "path": "src/assets/illustrations/journal-42.svg",
+    "name": "journal-42.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-42.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 13524,
+    "sha256": "b1dae74598b0fe10784f7c6d493b2a1ace47189471acd19b92e09ff4e160bc23"
+  },
+  {
+    "path": "src/assets/illustrations/journal-43.svg",
+    "name": "journal-43.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-43.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10158,
+    "sha256": "d9ab97d7c4ea8371b0002d1bd88c8876e3c4ea0d8b052a755327d7a6c8af940b"
+  },
+  {
+    "path": "src/assets/illustrations/journal-44.svg",
+    "name": "journal-44.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-44.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 10543,
+    "sha256": "bb45bfa53b6440a38305a365e7cce2c65b25bee94880c57cba652edd7561a00b"
+  },
+  {
+    "path": "src/assets/illustrations/journal-45.svg",
+    "name": "journal-45.svg",
+    "category": "illustrations",
+    "width": 320,
+    "height": 220,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "资源表收录",
+    "source": "src/assets/illustrations/journal-45.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 13224,
+    "sha256": "414cd90cd28e87ba7eab838197e9043182bb6ef86f8e1cde5f861648026cdeae"
+  },
+  {
+    "path": "src/assets/illustrations/sandbox.svg",
+    "name": "sandbox.svg",
+    "category": "illustrations",
+    "width": 560,
+    "height": 460,
+    "use": "日记封面、章节景色及其独立动画图层。",
+    "usage": "保留素材，未检出静态引用",
+    "source": "src/assets/illustrations/sandbox.svg",
+    "references": [],
+    "bytes": 4028,
+    "sha256": "2676a3063830f508dc98f7e11eed6c0ffd442b076941062f327ea7ec3e9a2776"
+  },
+  {
+    "path": "src/assets/objects/cabin.svg",
+    "name": "cabin.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/cabin.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 830,
+    "sha256": "d114801ac998a9d6abefd431e723def2bcb24c1c7a0e5947eedcf2f0baac4855"
+  },
+  {
+    "path": "src/assets/objects/camp.svg",
+    "name": "camp.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/camp.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 754,
+    "sha256": "7148219b45e61f85d73a10d90f61d3bfc0d403e9e99b68a6eb085b9b0c8b6809"
+  },
+  {
+    "path": "src/assets/objects/fire-flame-0.svg",
+    "name": "fire-flame-0.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/fire-flame-0.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 215,
+    "sha256": "16662850ce7b8bc730fda91862b2d98e2ee0fbcee6db7bbfc4d5f6fc855e152d"
+  },
+  {
+    "path": "src/assets/objects/fire-flame-1.svg",
+    "name": "fire-flame-1.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/fire-flame-1.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 197,
+    "sha256": "626f88b14258fd8606964d4ecceb03867bc95876b0b6f93a43c0fb942ba9d3b1"
+  },
+  {
+    "path": "src/assets/objects/fire-flame-2.svg",
+    "name": "fire-flame-2.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/fire-flame-2.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 161,
+    "sha256": "9b56c3064162a8dddf7c78f776c57567cc10e052c40616fdb18ef4543efcaac4"
+  },
+  {
+    "path": "src/assets/objects/fire-flame-3.svg",
+    "name": "fire-flame-3.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/fire-flame-3.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 177,
+    "sha256": "ea1890a5cee1c229df7b37995594226bc343a74db4ab037e3370e8507e89b686"
+  },
+  {
+    "path": "src/assets/objects/fire-ground.svg",
+    "name": "fire-ground.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/fire-ground.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 246,
+    "sha256": "4f146de6f45914291349397cb9f829c0a42ffd0f40faed2905086b9ea93a40e1"
+  },
+  {
+    "path": "src/assets/objects/fire.svg",
+    "name": "fire.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/fire.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 704,
+    "sha256": "fd5bef2cb953943382e546fd4895e155f18b183e767853f368eb41f93171810c"
+  },
+  {
+    "path": "src/assets/objects/foodTruck.svg",
+    "name": "foodTruck.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/foodTruck.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 1255,
+    "sha256": "8e5cf525becfb94bba79493556de798e31d8976ef6ce384e0c1ad4d34ebe7da8"
+  },
+  {
+    "path": "src/assets/objects/forest-crowns.svg",
+    "name": "forest-crowns.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/forest-crowns.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 456,
+    "sha256": "b2e624aad32b41019921e5c81c84019f7a3034668b6acd675d9440dbd856bbcd"
+  },
+  {
+    "path": "src/assets/objects/forest-ground.svg",
+    "name": "forest-ground.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/forest-ground.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 250,
+    "sha256": "8374acc29f5e360226abfcd475c6d91d06e7afaafa45b8bd6eed8577a27f613f"
+  },
+  {
+    "path": "src/assets/objects/forest.svg",
+    "name": "forest.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/forest.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 657,
+    "sha256": "a57ccb497e1cdb4d3e96c8a3e411f21d02a73b35640be057e92abe0ac07ba862"
+  },
+  {
+    "path": "src/assets/objects/picnic.svg",
+    "name": "picnic.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/picnic.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 647,
+    "sha256": "392c46c5250c66ce49dced8f38d95a58851461a730a4e2d3d6050e2de432aceb"
+  },
+  {
+    "path": "src/assets/objects/pool.svg",
+    "name": "pool.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/pool.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 868,
+    "sha256": "e23b8d96498cece7231b21a8398efbeca81ebf1784c2541044faaf86349cec80"
+  },
+  {
+    "path": "src/assets/objects/powerTower.svg",
+    "name": "powerTower.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/powerTower.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 884,
+    "sha256": "0e800d28e39661eae6a941ad149b8399b6245210e98ccdfa0288e48e0b35672d"
+  },
+  {
+    "path": "src/assets/objects/rock.svg",
+    "name": "rock.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/rock.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 639,
+    "sha256": "eee9f796791dcf018f49d8dc6193b1a0875520328b55618a531097bc0952885a"
+  },
+  {
+    "path": "src/assets/objects/tower.svg",
+    "name": "tower.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/tower.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 832,
+    "sha256": "30d502f9d7a61a4ec18e9cf7ce1cae46700ca7245ba1025181fb054774b14466"
+  },
+  {
+    "path": "src/assets/objects/water.svg",
+    "name": "water.svg",
+    "category": "objects",
+    "width": 100,
+    "height": 100,
+    "use": "棋盘、图纸的设施与地形图，沿用原有绘制锚点。",
+    "usage": "资源表收录",
+    "source": "src/assets/objects/water.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 654,
+    "sha256": "60e2b88e1a7d5f963b939ad126c6f34ad142be7c7431030abe715e2fe4a225be"
+  },
+  {
+    "path": "src/assets/panels/chapter-0.svg",
+    "name": "chapter-0.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/chapter-0.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 470,
+    "sha256": "550db25a684a72cb66af3891976cef419de774b9ac2797f0c1fb48c00910f1c4"
+  },
+  {
+    "path": "src/assets/panels/chapter-1.svg",
+    "name": "chapter-1.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/chapter-1.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 470,
+    "sha256": "eb0205705fdbb6cce067ffc159135ded49f6cd9798c86c532552d04290f25dd8"
+  },
+  {
+    "path": "src/assets/panels/chapter-2.svg",
+    "name": "chapter-2.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/chapter-2.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 470,
+    "sha256": "290b725e947437127c2cbe3f6b55cf84ebba27e4ef65950b822472fdc6bd6f7f"
+  },
+  {
+    "path": "src/assets/panels/completion.svg",
+    "name": "completion.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/completion.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 470,
+    "sha256": "414d1dc1c0a8f33dcd1cdeeaa09c90405c84b826685a08f5a682795890679a52"
+  },
+  {
+    "path": "src/assets/panels/identity.svg",
+    "name": "identity.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/identity.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 470,
+    "sha256": "56a178b4be385306b3f5b52d033fde282c3a27f886b2670455d692d26776a393"
+  },
+  {
+    "path": "src/assets/panels/notebook-cover.svg",
+    "name": "notebook-cover.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/notebook-cover.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 396,
+    "sha256": "bd44149d59ca3b92e28899ab096bf314bd863da473fe1844c6f75ba707d80a3d"
+  },
+  {
+    "path": "src/assets/panels/paper-edge.svg",
+    "name": "paper-edge.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/paper-edge.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 288,
+    "sha256": "0c1dbfbdc559a8780d0dd901d68ed661d321f6721121b128e220a91c8e8e2bcc"
+  },
+  {
+    "path": "src/assets/panels/reward.svg",
+    "name": "reward.svg",
+    "category": "panels",
+    "width": 96,
+    "height": 96,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/reward.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 470,
+    "sha256": "dd4b36670a69988e83d8b2f406524b835d2fdd36ab247d99d3b3e024c32d08e1"
+  },
+  {
+    "path": "src/assets/panels/ruled-paper.svg",
+    "name": "ruled-paper.svg",
+    "category": "panels",
+    "width": 64,
+    "height": 64,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/panels/ruled-paper.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 293,
+    "sha256": "f8b6c3f44d8ae2a7db85779b34d5eb6ebceac7f6e314fe2ae223f688aeb47f04"
+  },
+  {
+    "path": "src/assets/panels/survival-facilities.webp",
+    "name": "survival-facilities.webp",
+    "category": "panels",
+    "width": 1448,
+    "height": 1086,
+    "use": "卡片、笔记本和弹窗蒙皮，保留原切片和纹理。",
+    "usage": "资源表收录",
+    "source": "src/assets/panels/survival-facilities.webp",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 174236,
+    "sha256": "5b83fad3700e42082c76d10c3708a299422e1be4b8d1aa044f890df81361d88c"
+  },
+  {
+    "path": "src/assets/progress/generation-stripe.svg",
+    "name": "generation-stripe.svg",
+    "category": "progress",
+    "width": 15,
+    "height": 16,
+    "use": "经验轨道、填充、游标和进度动画纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/progress/generation-stripe.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 183,
+    "sha256": "4be990348fff3ba63061bd58cdc0796763e94f150ff8bed58737cdf378d0ca6d"
+  },
+  {
+    "path": "src/assets/progress/xp-base.svg",
+    "name": "xp-base.svg",
+    "category": "progress",
+    "width": 16,
+    "height": 16,
+    "use": "经验轨道、填充、游标和进度动画纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/progress/xp-base.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 248,
+    "sha256": "a2ae400fc440a771b969cf66c4d28d340d5d436b0c11d7a42b68bbf6b8bf8857"
+  },
+  {
+    "path": "src/assets/progress/xp-frame.svg",
+    "name": "xp-frame.svg",
+    "category": "progress",
+    "width": 96,
+    "height": 32,
+    "use": "经验轨道、填充、游标和进度动画纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/progress/xp-frame.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 354,
+    "sha256": "1baa94c2c251b09f11b8f829897d1aebf6848da31ecfa1ceb8ced9284417d79a"
+  },
+  {
+    "path": "src/assets/progress/xp-gain.svg",
+    "name": "xp-gain.svg",
+    "category": "progress",
+    "width": 16,
+    "height": 16,
+    "use": "经验轨道、填充、游标和进度动画纹理。",
+    "usage": "代码或样式引用",
+    "source": "src/assets/progress/xp-gain.svg",
+    "references": [
+      "src/assets/art.css"
+    ],
+    "bytes": 248,
+    "sha256": "79b95292d9fbf2c1f2235bf66d3a8b3deee3df3714e0365f14cada7687db98ca"
+  },
+  {
+    "path": "src/assets/progress/xp-leaf.svg",
+    "name": "xp-leaf.svg",
+    "category": "progress",
+    "width": 28,
+    "height": 28,
+    "use": "经验轨道、填充、游标和进度动画纹理。",
+    "usage": "资源表收录",
+    "source": "src/assets/progress/xp-leaf.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 286,
+    "sha256": "1aa8afb46d02cd307385edb2380699628d48cbfe4358d5ec182b80a9228f3729"
+  },
+  {
+    "path": "src/assets/survival-badges/apprentice.svg",
+    "name": "apprentice.svg",
+    "category": "survival-badges",
+    "width": 220,
+    "height": 220,
+    "use": "求生阶位母版，供金属装饰的派生渲染使用。",
+    "usage": "派生源稿",
+    "source": "src/assets/survival-badges/apprentice.svg",
+    "references": [
+      "scripts/build-survival-badges.mjs"
+    ],
+    "bytes": 1801,
+    "sha256": "488224b2ca871121c7845ab560f8172b7e68a96c88e15ead1bccf169da4293de"
+  },
+  {
+    "path": "src/assets/survival-badges/explorer.svg",
+    "name": "explorer.svg",
+    "category": "survival-badges",
+    "width": 220,
+    "height": 220,
+    "use": "求生阶位母版，供金属装饰的派生渲染使用。",
+    "usage": "派生源稿",
+    "source": "src/assets/survival-badges/explorer.svg",
+    "references": [
+      "scripts/build-survival-badges.mjs"
+    ],
+    "bytes": 1984,
+    "sha256": "02e22baeadd4cae6e86ba5d8c2c30716ecb4b126c0cf65ca703832178fd22bd0"
+  },
+  {
+    "path": "src/assets/survival-badges/legend.svg",
+    "name": "legend.svg",
+    "category": "survival-badges",
+    "width": 220,
+    "height": 220,
+    "use": "求生阶位母版，供金属装饰的派生渲染使用。",
+    "usage": "派生源稿",
+    "source": "src/assets/survival-badges/legend.svg",
+    "references": [
+      "scripts/build-survival-badges.mjs"
+    ],
+    "bytes": 2309,
+    "sha256": "9db382b0921dd18f4a0cc25716a883f63894c085cdf06a7f537e0e7ed1ee4e5f"
+  },
+  {
+    "path": "src/assets/survival-badges/newcomer.svg",
+    "name": "newcomer.svg",
+    "category": "survival-badges",
+    "width": 220,
+    "height": 220,
+    "use": "求生阶位母版，供金属装饰的派生渲染使用。",
+    "usage": "派生源稿",
+    "source": "src/assets/survival-badges/newcomer.svg",
+    "references": [
+      "scripts/build-survival-badges.mjs"
+    ],
+    "bytes": 2045,
+    "sha256": "287b9aad4b39afd967443539e0ec565f84282f3b7672baeee94a6977fd6462cc"
+  },
+  {
+    "path": "src/assets/survival-badges/veteran.svg",
+    "name": "veteran.svg",
+    "category": "survival-badges",
+    "width": 220,
+    "height": 220,
+    "use": "求生阶位母版，供金属装饰的派生渲染使用。",
+    "usage": "派生源稿",
+    "source": "src/assets/survival-badges/veteran.svg",
+    "references": [
+      "scripts/build-survival-badges.mjs"
+    ],
+    "bytes": 1859,
+    "sha256": "cbd2d2828a5f87c4d594e8923a7a7ca38e081e4bc90019d7e7c9e4f607b086de"
+  },
+  {
+    "path": "src/assets/survival-ranks/apprentice-bronze.svg",
+    "name": "apprentice-bronze.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/apprentice.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2163,
+    "sha256": "399e07b9de8f360cbcd6927243d8fd8cc0a3606fd8585ddc9c0f7162521f2337"
+  },
+  {
+    "path": "src/assets/survival-ranks/apprentice-gold.svg",
+    "name": "apprentice-gold.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/apprentice.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2161,
+    "sha256": "16413ce07ad6acdd7e80fc57951f8d7f51583fe1941385c87546474081d9e8a1"
+  },
+  {
+    "path": "src/assets/survival-ranks/apprentice-silver.svg",
+    "name": "apprentice-silver.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/apprentice.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2163,
+    "sha256": "a9386299aa84caa3c91e14ae1a0ecaabbfbccb42edd285bf7aea4d883b085c03"
+  },
+  {
+    "path": "src/assets/survival-ranks/explorer-bronze.svg",
+    "name": "explorer-bronze.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/explorer.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2324,
+    "sha256": "45461d56fc6450082cea0507a646a5eceb903b7ad7f3892758bdcbb5fbf2a8b6"
+  },
+  {
+    "path": "src/assets/survival-ranks/explorer-gold.svg",
+    "name": "explorer-gold.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/explorer.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2322,
+    "sha256": "a4176717bfce04fb79fd1b624988d9651e2a8a120f0bf2c55374244cbbb8a78b"
+  },
+  {
+    "path": "src/assets/survival-ranks/explorer-silver.svg",
+    "name": "explorer-silver.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/explorer.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2324,
+    "sha256": "e4b4f6cf2dd4f38e96930d490756ba41ee71171f6f8e5a5b90410afb73cadacd"
+  },
+  {
+    "path": "src/assets/survival-ranks/legend-bronze.svg",
+    "name": "legend-bronze.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/legend.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2652,
+    "sha256": "d4d16a7159c746b6b372a536a61ffd3e21e42507c9a3a63b4c18c9460c350d10"
+  },
+  {
+    "path": "src/assets/survival-ranks/legend-gold.svg",
+    "name": "legend-gold.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/legend.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2650,
+    "sha256": "5b80381f13ad2c4d00087610b28b1089e9dc5316387556092c0085d83724c90f"
+  },
+  {
+    "path": "src/assets/survival-ranks/legend-silver.svg",
+    "name": "legend-silver.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/legend.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2652,
+    "sha256": "c8fc24f13afd7e8417275a9f9343638451cbb0893870b73e91e5eac6f58fc4d1"
+  },
+  {
+    "path": "src/assets/survival-ranks/newcomer-bronze.svg",
+    "name": "newcomer-bronze.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/newcomer.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2373,
+    "sha256": "459fdfa4d9b3ae7d0db26c7d3430f4a5a720f1fd783f3e90a1c76d5c0007b36d"
+  },
+  {
+    "path": "src/assets/survival-ranks/newcomer-gold.svg",
+    "name": "newcomer-gold.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/newcomer.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2371,
+    "sha256": "bbe31f0618e1a9a64a8613ea8459c61c30450074e46d5ed76486a4ca4aecb1aa"
+  },
+  {
+    "path": "src/assets/survival-ranks/newcomer-silver.svg",
+    "name": "newcomer-silver.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/newcomer.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2373,
+    "sha256": "a7d5fa3775a4f58d49d23f785e42ebf81b22d96592bb36b60268bcfa521e60b1"
+  },
+  {
+    "path": "src/assets/survival-ranks/veteran-bronze.svg",
+    "name": "veteran-bronze.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/veteran.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2193,
+    "sha256": "b51a2cf1f0cdc1cb3facf16d3d8d70843de009614da3b46dce1de7ec4a9d76ab"
+  },
+  {
+    "path": "src/assets/survival-ranks/veteran-gold.svg",
+    "name": "veteran-gold.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/veteran.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2191,
+    "sha256": "192946092dd2ab08c2b84b88f0a917543ac173a94d633bdf0ca57bf5933883c2"
+  },
+  {
+    "path": "src/assets/survival-ranks/veteran-silver.svg",
+    "name": "veteran-silver.svg",
+    "category": "survival-ranks",
+    "width": 220,
+    "height": 220,
+    "use": "求生履历的铜、银、金阶位图。",
+    "usage": "资源表收录",
+    "source": "src/assets/survival-badges/veteran.svg",
+    "references": [
+      "src/assets/art.ts"
+    ],
+    "bytes": 2193,
+    "sha256": "37ac8f0a0542156784b35bbd329b102b6d5f0eb7bea59f491b42fd7cb6116d57"
+  }
+]

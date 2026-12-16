@@ -2,14 +2,17 @@ import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties, ReactNode } from 'react';
 import { art } from '../../assets/art';
 import { useDisplay } from '../board3d/display';
-import type { MenuVistaView } from '../board3d/menuShots';
+import posterNames from '../board3d/menuPosters.json';
 import type { createVista, VistaOptions } from '../board3d/menuVistaScene';
 
-export type { MenuVistaView };
-const posters=import.meta.glob<string>('../../assets/3d/vistas/*.webp',{eager:true,query:'?url',import:'default'});
+const overrides:Readonly<Record<string,string|undefined>>=posterNames;
+const posters=import.meta.glob<string>([
+  '../../assets/3d/vistas/*.webp',
+  '!../../assets/3d/vistas/{adventure,sandbox,sandbox-import,chapter-0}{,-portrait}.webp',
+],{eager:true,query:'?url',import:'default'});
 const fill:CSSProperties={position:'absolute',inset:0,width:'100%',height:'100%',pointerEvents:'none'};
 export function MenuVistaPoster({shot}:{shot:string}){
-  const base='../../assets/3d/vistas/'+shot;
+  const base='../../assets/3d/vistas/'+(overrides[shot]??shot);
   return <picture>
     <source media="(orientation: portrait)" srcSet={posters[base+'-portrait.webp']}/>
     <img className="menu-vista-poster" src={posters[base+'.webp']??art.modelScene('home')} alt="" draggable={false} style={{...fill,objectFit:'cover'}}/>

@@ -1,0 +1,1969 @@
+[
+  {
+    "id": "ranger-crown",
+    "name": "护林金币",
+    "use": "集市通用价格与补给结算",
+    "material": "黄铜",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/ranger-crown.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "silver-ferry-token",
+    "name": "渡口银币",
+    "use": "跨河运单与渡船费用",
+    "material": "银与珐琅",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/silver-ferry-token.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "diamond-cut",
+    "name": "冰湖钻石",
+    "use": "高级交易与珍品展示",
+    "material": "冰蓝宝石",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/diamond-cut.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "emerald-cabochon",
+    "name": "常青祖母绿",
+    "use": "镶嵌材料与珠宝工艺",
+    "material": "孔雀绿宝石",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/emerald-cabochon.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "quartz-spray",
+    "name": "石英晶簇",
+    "use": "矿井调查与研究投入",
+    "material": "紫水晶",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/quartz-spray.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "river-stone",
+    "name": "河床石",
+    "use": "建造地基与石砌设施",
+    "material": "风化石",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/river-stone.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "coal-shard",
+    "name": "煤块",
+    "use": "窑炉与锻造燃料",
+    "material": "煤",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/coal-shard.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "iron-vein",
+    "name": "磁铁矿",
+    "use": "提炼铁锭的矿料",
+    "material": "铁矿与围岩",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/iron-vein.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "malachite-ore",
+    "name": "铜矿石",
+    "use": "冶铜、五金与机械原料",
+    "material": "铜绿与原矿",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/malachite-ore.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "placer-nugget",
+    "name": "砂金块",
+    "use": "淘洗所得的贵金属粗料",
+    "material": "天然金",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/placer-nugget.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "cedar-log",
+    "name": "雪松原木",
+    "use": "木工加工与营地建造",
+    "material": "雪松木",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/cedar-log.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "milled-plank",
+    "name": "刨光木板",
+    "use": "栈道、货架与围栏材料",
+    "material": "木板",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/milled-plank.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "fired-brick",
+    "name": "窑烧砖",
+    "use": "壁炉、砖墙与铺地",
+    "material": "陶土",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/fired-brick.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "sand-scoop",
+    "name": "细砂样斗",
+    "use": "玻璃配料与砂浆配比",
+    "material": "细砂与木材",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/sand-scoop.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "potters-clay",
+    "name": "陶泥条",
+    "use": "陶器与烤炉的原料",
+    "material": "湿陶泥",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/potters-clay.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "glass-sheets",
+    "name": "湖光玻璃",
+    "use": "温室与窗扇嵌片",
+    "material": "青玻璃",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/glass-sheets.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "rolled-girder",
+    "name": "工字钢",
+    "use": "桥梁骨架与起重机支撑",
+    "material": "轧钢",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/rolled-girder.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "tanned-hide",
+    "name": "鞣皮",
+    "use": "皮具加工与背包扩容",
+    "material": "鞣革",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/tanned-hide.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "linen-bolt",
+    "name": "亚麻布卷",
+    "use": "织物与帐面裁剪原料",
+    "material": "亚麻与布边",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/linen-bolt.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "hemp-line",
+    "name": "麻绳盘",
+    "use": "捆扎货物与架设绳桥",
+    "material": "捻制麻绳",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/hemp-line.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "bronze-cog",
+    "name": "传动齿轮",
+    "use": "设备维修与齿轮传动",
+    "material": "铸造青铜",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/bronze-cog.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "coil-spring",
+    "name": "压缩弹簧",
+    "use": "机械装配与弹性连接",
+    "material": "弹簧钢",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/coil-spring.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "dynamo-charge",
+    "name": "动力电荷",
+    "use": "设备启动与生产能耗",
+    "material": "琥珀珐琅",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/dynamo-charge.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "trail-water",
+    "name": "远足水壶",
+    "use": "远征体力补充",
+    "material": "湖绿搪瓷",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/trail-water.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "survey-notes",
+    "name": "调查札记",
+    "use": "勘察经验与研究记录",
+    "material": "布面与纸",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/survey-notes.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "honour-knot",
+    "name": "守林绶结",
+    "use": "荣誉与营地服务奖励",
+    "material": "织带与黄铜",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/honour-knot.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "ranger-seal",
+    "name": "营地印章",
+    "use": "结算声望与签发许可",
+    "material": "木与铜",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/ranger-seal.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "exchange-slip",
+    "name": "补给兑换券",
+    "use": "兑换指定批次的补给",
+    "material": "染色票纸",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/exchange-slip.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "supply-key",
+    "name": "仓门钥匙",
+    "use": "解锁共用物资仓",
+    "material": "黄铜",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/supply-key.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "pine-resin",
+    "name": "松脂",
+    "use": "防水胶与照明耗材",
+    "material": "半透明松脂",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/pine-resin.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "bottle-cork",
+    "name": "软木塞",
+    "use": "药剂、果酿与密封工艺",
+    "material": "软木",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/bottle-cork.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "salt-flakes",
+    "name": "岩盐晶片",
+    "use": "食物腌制与补给贸易",
+    "material": "半透岩盐",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/salt-flakes.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "barter-shell",
+    "name": "湖贝筹",
+    "use": "渔市物物交换凭证",
+    "material": "珍珠贝",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/barter-shell.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "lamp-oil",
+    "name": "灯油",
+    "use": "营灯、炉具与生产燃料",
+    "material": "琥珀玻璃",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/lamp-oil.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "forged-nails",
+    "name": "营钉",
+    "use": "木工结构与维修耗材",
+    "material": "锻铁",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/forged-nails.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "ranger-crown-handful",
+    "name": "金币·小堆",
+    "use": "在交易与仓储界面表示金币小堆数量",
+    "material": "营地包装",
+    "variantOf": "ranger-crown",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/ranger-crown-handful.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "ranger-crown-stockpile",
+    "name": "金币·大堆",
+    "use": "在交易与仓储界面表示金币大堆数量",
+    "material": "营地包装",
+    "variantOf": "ranger-crown",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/ranger-crown-stockpile.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "ranger-crown-crate",
+    "name": "金币·装箱",
+    "use": "在交易与仓储界面表示金币装箱数量",
+    "material": "营地包装",
+    "variantOf": "ranger-crown",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/ranger-crown-crate.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "ranger-crown-sack",
+    "name": "金币·袋装",
+    "use": "在交易与仓储界面表示金币袋装数量",
+    "material": "营地包装",
+    "variantOf": "ranger-crown",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/ranger-crown-sack.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "ranger-crown-barrel",
+    "name": "金币·桶装",
+    "use": "在交易与仓储界面表示金币桶装数量",
+    "material": "营地包装",
+    "variantOf": "ranger-crown",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/ranger-crown-barrel.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "cedar-log-handful",
+    "name": "原木·小堆",
+    "use": "在交易与仓储界面表示原木小堆数量",
+    "material": "营地包装",
+    "variantOf": "cedar-log",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/cedar-log-handful.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "cedar-log-stockpile",
+    "name": "原木·大堆",
+    "use": "在交易与仓储界面表示原木大堆数量",
+    "material": "营地包装",
+    "variantOf": "cedar-log",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/cedar-log-stockpile.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "cedar-log-crate",
+    "name": "原木·装箱",
+    "use": "在交易与仓储界面表示原木装箱数量",
+    "material": "营地包装",
+    "variantOf": "cedar-log",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/cedar-log-crate.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "cedar-log-sack",
+    "name": "原木·袋装",
+    "use": "在交易与仓储界面表示原木袋装数量",
+    "material": "营地包装",
+    "variantOf": "cedar-log",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/cedar-log-sack.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "cedar-log-barrel",
+    "name": "原木·桶装",
+    "use": "在交易与仓储界面表示原木桶装数量",
+    "material": "营地包装",
+    "variantOf": "cedar-log",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/cedar-log-barrel.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "river-stone-handful",
+    "name": "河石·小堆",
+    "use": "在交易与仓储界面表示河石小堆数量",
+    "material": "营地包装",
+    "variantOf": "river-stone",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/river-stone-handful.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "river-stone-stockpile",
+    "name": "河石·大堆",
+    "use": "在交易与仓储界面表示河石大堆数量",
+    "material": "营地包装",
+    "variantOf": "river-stone",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/river-stone-stockpile.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "river-stone-crate",
+    "name": "河石·装箱",
+    "use": "在交易与仓储界面表示河石装箱数量",
+    "material": "营地包装",
+    "variantOf": "river-stone",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/river-stone-crate.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "river-stone-sack",
+    "name": "河石·袋装",
+    "use": "在交易与仓储界面表示河石袋装数量",
+    "material": "营地包装",
+    "variantOf": "river-stone",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/river-stone-sack.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "river-stone-barrel",
+    "name": "河石·桶装",
+    "use": "在交易与仓储界面表示河石桶装数量",
+    "material": "营地包装",
+    "variantOf": "river-stone",
+    "category": "economy",
+    "path": "src/assets/ui-library/economy/river-stone-barrel.png",
+    "source": "scripts/art-3d/ui-provisions/economy.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "营地物资"
+  },
+  {
+    "id": "wheat-sheaf",
+    "name": "金麦穗",
+    "use": "收割谷物与面粉配料",
+    "material": "麦秆",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/wheat-sheaf.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "sweet-corn",
+    "name": "甜玉米",
+    "use": "鲜食、饲料与干粮原料",
+    "material": "玉米与苞叶",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/sweet-corn.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "plump-carrot",
+    "name": "甜胡萝卜",
+    "use": "汤料、菜园收成与订单",
+    "material": "根菜与羽叶",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/plump-carrot.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "turnip-bulb",
+    "name": "紫肩芜菁",
+    "use": "冷地菜园与炖菜",
+    "material": "根茎与绿叶",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/turnip-bulb.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "beetroot",
+    "name": "甜菜根",
+    "use": "糖浆原料与冷季作物",
+    "material": "甜菜与叶脉",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/beetroot.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "new-potatoes",
+    "name": "山地土豆",
+    "use": "耐储藏的主食与种薯",
+    "material": "带土块茎",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/new-potatoes.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "vine-tomato",
+    "name": "藤上番茄",
+    "use": "酱汁加工与新鲜蔬菜",
+    "material": "果皮与宿萼",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/vine-tomato.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "garden-peas",
+    "name": "开荚青豌豆",
+    "use": "豆类加工与蔬菜拼盘",
+    "material": "豆荚与种仁",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/garden-peas.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "field-pumpkin",
+    "name": "橙皮南瓜",
+    "use": "秋收订单与庆典食材",
+    "material": "南瓜与木质蒂",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/field-pumpkin.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "red-cabbage",
+    "name": "紫甘蓝",
+    "use": "凉菜与耐寒菜圃",
+    "material": "卷叶",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/red-cabbage.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "onion-braid",
+    "name": "金皮洋葱",
+    "use": "炉灶配料与冬储",
+    "material": "洋葱皮与须根",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/onion-braid.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "garlic-head",
+    "name": "白皮蒜",
+    "use": "调味、腌制与餐食补给",
+    "material": "蒜瓣与干茎",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/garlic-head.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "eggplant",
+    "name": "紫皮茄子",
+    "use": "夏季蔬菜与煎烤配料",
+    "material": "亮面果皮",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/eggplant.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "forest-apple",
+    "name": "林场苹果",
+    "use": "果园收获与苹果派配料",
+    "material": "苹果与果叶",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/forest-apple.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "golden-pear",
+    "name": "蜜梨",
+    "use": "秋果订单与果干制作",
+    "material": "梨皮与叶",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/golden-pear.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "ridge-cherries",
+    "name": "双生樱桃",
+    "use": "甜点与果园小额订单",
+    "material": "樱桃果皮",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/ridge-cherries.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "wild-berries",
+    "name": "高山蓝莓",
+    "use": "采集果实与果酱配方",
+    "material": "蜡粉果皮",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/wild-berries.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "wine-grapes",
+    "name": "紫葡萄串",
+    "use": "鲜果交易与发酵加工",
+    "material": "葡萄与藤叶",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/wine-grapes.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "strawberry",
+    "name": "山野草莓",
+    "use": "采集、果酱与甜食",
+    "material": "草莓与花托",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/strawberry.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "grove-lemon",
+    "name": "溪谷柠檬",
+    "use": "饮料与酸味调料",
+    "material": "柠檬皮",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/grove-lemon.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "melon-wedge",
+    "name": "西瓜角",
+    "use": "夏季活动与恢复点心",
+    "material": "瓜瓤与瓜皮",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/melon-wedge.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "chanterelle",
+    "name": "金黄鸡油菌",
+    "use": "林下采集与野炊汤料",
+    "material": "菌褶与菌柄",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/chanterelle.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "fresh-egg",
+    "name": "林地鸡蛋",
+    "use": "烘焙与蛋类订单",
+    "material": "有斑点蛋壳",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/fresh-egg.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "fresh-milk",
+    "name": "奶场鲜奶",
+    "use": "乳制品生产原料",
+    "material": "白搪瓷与金属",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/fresh-milk.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "honeycomb",
+    "name": "野花蜂巢蜜",
+    "use": "蜂场收成与糖料",
+    "material": "蜂蜡与花蜜",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/honeycomb.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "aged-cheese",
+    "name": "熟成奶酪",
+    "use": "乳品加工与野餐配给",
+    "material": "成熟奶酪",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/aged-cheese.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "camp-loaf",
+    "name": "柴炉面包",
+    "use": "烘焙产出与长途干粮",
+    "material": "烤面包",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/camp-loaf.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "butter-pat",
+    "name": "黄油块",
+    "use": "烘焙配料与乳品库存",
+    "material": "黄油与油纸",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/butter-pat.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "berry-preserve",
+    "name": "蓝莓果酱",
+    "use": "采集加工与冬储罐藏",
+    "material": "玻璃罐与布罩",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/berry-preserve.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "preserved-fish",
+    "name": "熏湖鱼",
+    "use": "熏制加工与远征口粮",
+    "material": "烟熏鱼肉",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/preserved-fish.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "trail-pretzel",
+    "name": "炉烤绳结饼",
+    "use": "行囊点心与集市烘焙品",
+    "material": "烘焙面团",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/trail-pretzel.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "sage-bundle",
+    "name": "营地鼠尾草",
+    "use": "草本茶与野外采集",
+    "material": "草叶与麻线",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/sage-bundle.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "sunflower-head",
+    "name": "向日葵",
+    "use": "油料、种子与花圃收成",
+    "material": "花瓣与籽盘",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/sunflower-head.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "seed-envelope",
+    "name": "育苗种袋",
+    "use": "播种物品与种子库存",
+    "material": "牛皮纸与种子",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/seed-envelope.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "compost-mix",
+    "name": "腐殖肥",
+    "use": "菜园施肥与土壤改良",
+    "material": "麻袋与腐殖土",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/compost-mix.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "pressed-hay",
+    "name": "牧草捆",
+    "use": "动物饲料与草场库存",
+    "material": "晒干牧草",
+    "category": "agriculture",
+    "path": "src/assets/ui-library/agriculture/pressed-hay.png",
+    "source": "scripts/art-3d/ui-provisions/agriculture.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "林地农场"
+  },
+  {
+    "id": "field-watering-can",
+    "name": "工坊浇水壶",
+    "use": "菜圃浇灌与作物维护",
+    "material": "湖绿搪瓷与黄铜",
+    "category": "production",
+    "path": "src/assets/ui-library/production/field-watering-can.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "pruning-shears",
+    "name": "果枝剪",
+    "use": "果园修剪与采集工具",
+    "material": "锻钢与木柄",
+    "category": "production",
+    "path": "src/assets/ui-library/production/pruning-shears.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "planting-trowel",
+    "name": "移栽铲",
+    "use": "播种、育苗与花床整备",
+    "material": "不锈钢与木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/planting-trowel.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "sickle-hook",
+    "name": "林场镰刀",
+    "use": "收割谷物与清理杂草",
+    "material": "锻钢与木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/sickle-hook.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "garden-fork",
+    "name": "三齿耘叉",
+    "use": "松土与堆肥翻拌",
+    "material": "木柄与钢齿",
+    "category": "production",
+    "path": "src/assets/ui-library/production/garden-fork.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "stall-mallet",
+    "name": "木作槌",
+    "use": "组装榫卯与铺设营地",
+    "material": "硬木与皮革",
+    "category": "production",
+    "path": "src/assets/ui-library/production/stall-mallet.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "brace-drill",
+    "name": "手摇钻",
+    "use": "木工钻孔与设备维护",
+    "material": "木手柄与钢弓",
+    "category": "production",
+    "path": "src/assets/ui-library/production/brace-drill.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "wood-plane",
+    "name": "木工刨",
+    "use": "加工木板与维修家具",
+    "material": "木与工具钢",
+    "category": "production",
+    "path": "src/assets/ui-library/production/wood-plane.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "hand-saw",
+    "name": "手锯",
+    "use": "锯切原木与木料加工",
+    "material": "工具钢与硬木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/hand-saw.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "grain-mill",
+    "name": "石盘谷磨",
+    "use": "把谷物磨成粉",
+    "material": "花岗岩与木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/grain-mill.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "bread-oven",
+    "name": "穹顶面包炉",
+    "use": "烤制面包与饼干",
+    "material": "红陶与砖石",
+    "category": "production",
+    "path": "src/assets/ui-library/production/bread-oven.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "fruit-press",
+    "name": "果园压榨机",
+    "use": "压榨果汁与蜂蜡",
+    "material": "木、铸铁与黄铜",
+    "category": "production",
+    "path": "src/assets/ui-library/production/fruit-press.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "field-loom",
+    "name": "野营织机",
+    "use": "织造布料与修理织带",
+    "material": "木架与彩线",
+    "category": "production",
+    "path": "src/assets/ui-library/production/field-loom.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "pottery-wheel",
+    "name": "陶轮",
+    "use": "制坯与陶器生产",
+    "material": "陶土与硬木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/pottery-wheel.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "iron-anvil",
+    "name": "锻台铁砧",
+    "use": "锻件、设备维修与工具制作",
+    "material": "铸铁与木墩",
+    "category": "production",
+    "path": "src/assets/ui-library/production/iron-anvil.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "banded-barrel",
+    "name": "箍木储桶",
+    "use": "散货仓储与液体计量",
+    "material": "木与铁箍",
+    "category": "production",
+    "path": "src/assets/ui-library/production/banded-barrel.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "weighing-scale",
+    "name": "营地天平",
+    "use": "交易称量与份量检测",
+    "material": "黄铜与硬木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/weighing-scale.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "spinning-wheel",
+    "name": "手摇纺车",
+    "use": "把纤维纺成线",
+    "material": "硬木与黄铜",
+    "category": "production",
+    "path": "src/assets/ui-library/production/spinning-wheel.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "brew-kettle",
+    "name": "工坊铜釜",
+    "use": "熬煮糖浆与小批次生产",
+    "material": "铜与铸铁",
+    "category": "production",
+    "path": "src/assets/ui-library/production/brew-kettle.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "mechanical-pulley",
+    "name": "吊运滑轮",
+    "use": "货物装卸与提升机械",
+    "material": "钢与麻绳",
+    "category": "production",
+    "path": "src/assets/ui-library/production/mechanical-pulley.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "spare-bearing",
+    "name": "滚珠轴承",
+    "use": "旋转设备的替换部件",
+    "material": "精磨钢",
+    "category": "production",
+    "path": "src/assets/ui-library/production/spare-bearing.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "steam-gauge",
+    "name": "蒸汽压力表",
+    "use": "锅炉压力与设备状态",
+    "material": "黄铜与搪瓷",
+    "category": "production",
+    "path": "src/assets/ui-library/production/steam-gauge.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "work-bench",
+    "name": "修理工作台",
+    "use": "维修与手工制作入口",
+    "material": "木架与铸铁夹具",
+    "category": "production",
+    "path": "src/assets/ui-library/production/work-bench.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "freight-wagon",
+    "name": "木轮货车",
+    "use": "陆路运输、配送与运力",
+    "material": "木、钢与帆布",
+    "category": "production",
+    "path": "src/assets/ui-library/production/freight-wagon.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "hand-truck",
+    "name": "双轮搬运车",
+    "use": "仓库内转运与装卸",
+    "material": "湖绿色钢架",
+    "category": "production",
+    "path": "src/assets/ui-library/production/hand-truck.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "market-stall",
+    "name": "山径集市摊",
+    "use": "市场入口与摊位类别",
+    "material": "条纹帆布与木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/market-stall.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "granary-bin",
+    "name": "谷物筒仓",
+    "use": "存放谷物与粮仓容量",
+    "material": "镀锌钢与木",
+    "category": "production",
+    "path": "src/assets/ui-library/production/granary-bin.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "order-pegboard",
+    "name": "订单夹板",
+    "use": "查阅订单与派送需求",
+    "material": "木板与纸",
+    "category": "production",
+    "path": "src/assets/ui-library/production/order-pegboard.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "sorting-rack",
+    "name": "分拣货架",
+    "use": "按品类整理库存",
+    "material": "硬木与彩漆",
+    "category": "production",
+    "path": "src/assets/ui-library/production/sorting-rack.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "dispatch-parcel",
+    "name": "投递邮包",
+    "use": "已打包订单与快递件",
+    "material": "牛皮纸与棉绳",
+    "category": "production",
+    "path": "src/assets/ui-library/production/dispatch-parcel.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "freight-hook",
+    "name": "装卸吊钩",
+    "use": "起重转运与码头装卸",
+    "material": "铸铁与黄铜",
+    "category": "production",
+    "path": "src/assets/ui-library/production/freight-hook.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "kiln-hourglass",
+    "name": "烧制计时器",
+    "use": "等候生产倒计时",
+    "material": "黄铜与玻璃",
+    "category": "production",
+    "path": "src/assets/ui-library/production/kiln-hourglass.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "finished-batch",
+    "name": "完工货签",
+    "use": "标记已生产、待收取的货物",
+    "material": "木箱与绿漆",
+    "category": "production",
+    "path": "src/assets/ui-library/production/finished-batch.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "input-shortage",
+    "name": "缺料料斗",
+    "use": "标记缺少投入物的生产线",
+    "material": "铸铁与红漆",
+    "category": "production",
+    "path": "src/assets/ui-library/production/input-shortage.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "in-process-spindle",
+    "name": "在制线锭",
+    "use": "标记工序正在执行",
+    "material": "纱线、木材与黄铜",
+    "category": "production",
+    "path": "src/assets/ui-library/production/in-process-spindle.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  },
+  {
+    "id": "cold-store",
+    "name": "冰藏柜",
+    "use": "易腐食材的保鲜存储",
+    "material": "湖绿色漆木与金属",
+    "category": "production",
+    "path": "src/assets/ui-library/production/cold-store.png",
+    "source": "scripts/art-3d/ui-provisions/production.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "theme": "护林工坊"
+  }
+]

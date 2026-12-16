@@ -81,5 +81,6 @@ npm run steam:upload -- -UploadAuthorized
 - [架构说明](ARCHITECTURE.md)：模块边界、状态所有权与 Engine API。
 - [测试说明](tests/README.md)：按变更范围选择检查及保护历史基线。
 - [资源说明](src/assets/README.md)、[音频与许可](src/assets/audio/README.md)、[字体与许可](src/assets/fonts/README.md)。
+- [UI 美术资产库](docs/ui-library/README.md)：开发展示页、设计规范、分类图集和完整界面样例。
 - [ID 服务说明](server/README.md)：普通 Windows/Android 原有服务。
 - [历史报告索引](reports/README.md)：过去结果、失败、来源哈希及整理记录。

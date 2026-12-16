@@ -2,7 +2,7 @@ import { useI18n } from '../../localization/LanguageContext';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ClipboardPaste, Image, Pencil, PencilRuler, Trash2, X } from 'lucide-react';
 import { Art, FacilityArt } from '../components/Art';
-import { MenuIcon } from '../components/MenuIcon';
+import { MenuIcon } from '../components/Icons';
 import { art } from '../../assets/art';
 import { readClipboard } from '../../platform/clipboard';
 import { audio } from '../../platform/audio/WildernessAudio';

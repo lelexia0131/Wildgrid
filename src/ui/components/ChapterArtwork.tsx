@@ -1,10 +1,10 @@
 import { useId } from 'react';
 import { art } from '../../assets/art';
 import { SkyArt } from './Art';
-import { CLOUDSEA_SCENES, JOURNAL_PALETTES } from './journalArt';
+import { CLOUDSEA_SCENES, JOURNAL_LEVEL_COVERS, JOURNAL_PALETTES } from './journalArt';
 import type { FacilityKind } from '../../engine';
 
-export function CloudseaTree({ x, y, scale, paint }: { x: number; y: number; scale: number; paint: (name: string) => string }) {
+function CloudseaTree({ x, y, scale, paint }: { x: number; y: number; scale: number; paint: (name: string) => string }) {
   return <g transform={`translate(${x} ${y}) scale(${scale})`} strokeLinecap="round" strokeLinejoin="round">
     <ellipse cy="3" rx="21" ry="4" fill="#42665a" opacity=".16"/>
     <path d="M-3 0-2-42 3-44 4 1Z" fill={paint('wood')}/><path d="m0-18-12-12m13 3 9-12" stroke="#887252" strokeWidth="2"/>
@@ -49,7 +49,7 @@ function CloudseaProp({ kind, x, y, scale, angle = 0, paint }: { kind: FacilityK
   </g>;
 }
 
-export function Cloudscape({ variant = 0, className = '' }: { variant?: number; className?: string }) {
+function Cloudscape({ variant }: { variant: number }) {
   const id = `cloudsea-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`, portrait = variant === 15;
   const scene = CLOUDSEA_SCENES[Math.min(variant,14)], colors = JOURNAL_PALETTES[portrait ? 'mint' : scene.palette];
   const paint = (name: string) => `url(#${id}-${name})`, height = portrait ? 310 : 220;
@@ -59,7 +59,7 @@ export function Cloudscape({ variant = 0, className = '' }: { variant?: number; 
   ] as const : scene.props;
   const land = portrait ? 'M0 207Q46 175 105 201T205 222Q268 193 320 218V310H0Z' : scene.land;
   const water = portrait ? 'M0 255Q74 228 133 258T246 263L267 284Q174 288 116 271T0 276Z' : scene.water;
-  return <svg className={`cloudscape ${className}`} viewBox={`0 0 320 ${height}`} fill="none" aria-hidden="true" data-scene-composition={portrait ? '云海崖畔的立体营地与系留飞行器' : scene.composition}>
+  return <svg className="cloudscape" viewBox={`0 0 320 ${height}`} fill="none" aria-hidden="true" data-scene-composition={portrait ? '云海崖畔的立体营地与系留飞行器' : scene.composition}>
     <defs>
       <linearGradient id={`${id}-sky`} x2=".2" y2="1"><stop stopColor={portrait?'#dce9de':scene.palette==='gold'?'#e8dcbf':scene.palette==='mint'?'#d4e5df':'#cddfe5'}/><stop offset=".7" stopColor="#f4f0db"/><stop offset="1" stopColor={colors.paper}/></linearGradient>
       <linearGradient id={`${id}-land`} x1=".2" y1="0" x2=".8" y2="1"><stop stopColor="#d5dfb7"/><stop offset=".55" stopColor={colors.land}/><stop offset="1" stopColor={colors.shade}/></linearGradient>
@@ -116,4 +116,12 @@ export function ChapterArtwork({ chapter }: { chapter: number }) {
     <img className="chapter-cloud" src={layers.cloud} alt="" draggable={false}/>
     <img className="chapter-ripples" src={layers.ripples} alt="" draggable={false}/>
   </div>;
+}
+
+export function JournalLevelSceneArt({ id }: { id: number }) {
+  const cover = JOURNAL_LEVEL_COVERS[id - 1];
+  const artwork = { className: 'level-cover-art journal-scene-art', 'data-cover-level': id,
+    'data-cover-main': cover.main, 'data-cover-layout': cover.composition, 'aria-hidden': true };
+  if (id >= 46) return <div {...artwork}><Cloudscape variant={id - 46}/></div>;
+  return <img {...artwork} src={art.journal[id - 1]} alt="" draggable={false}/>;
 }

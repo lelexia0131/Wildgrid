@@ -10,10 +10,10 @@ export const ADVENTURE_BADGES = {
 export type AdventureBadgeTier = keyof typeof ADVENTURE_BADGES;
 export type AdventureHintAction = 1 | 2 | 3 | 'preview';
 export type AdventureAttempt = { revision: number; seen: Record<string, number> };
-export type AdventureHintUsage = { weight: number; maxLevel: number; preview: boolean };
+type AdventureHintUsage = { weight: number; maxLevel: number; preview: boolean };
 export const ADVENTURE_HINT_COSTS = { 1: 1, 2: 2, 3: 3, preview: 4 } as const;
 const actionBits = { 1: 1, 2: 2, 3: 4, preview: 8 } as const;
-export const isAdventureBadgeTier = (value: unknown): value is AdventureBadgeTier => typeof value === 'string' && Object.hasOwn(ADVENTURE_BADGES, value);
+const isAdventureBadgeTier = (value: unknown): value is AdventureBadgeTier => typeof value === 'string' && Object.hasOwn(ADVENTURE_BADGES, value);
 
 // Interchangeable IDs and equivalent rotations must not charge twice for the
 // same visible layout. Use the existing occupied-cell geometry to identify it.

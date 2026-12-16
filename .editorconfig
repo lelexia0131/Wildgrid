@@ -1,0 +1,17 @@
+root = true
+
+[*.{ts,tsx,js,mjs,cjs,css,html,json,yml,yaml}]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+
+[*.{py,java,gradle}]
+indent_style = space
+indent_size = 4
+
+[*.{cmd,bat}]
+end_of_line = crlf
+
+[{gradlew,*.sh}]
+end_of_line = lf

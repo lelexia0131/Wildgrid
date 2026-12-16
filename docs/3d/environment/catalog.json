@@ -1,0 +1,434 @@
+{
+  "pack": "src/assets/3d/field-environment.glb",
+  "runtime": {
+    "file": "src/assets/3d/field-environment-runtime.glb",
+    "bytes": 882364,
+    "ids": [
+      "env_alder",
+      "env_cargo_cart",
+      "env_daisies",
+      "env_fern",
+      "env_iris",
+      "env_lantern_post",
+      "env_moss_log",
+      "env_provision_stack",
+      "env_reeds",
+      "env_stepping_stones",
+      "env_supply_shed",
+      "env_toadstools",
+      "env_water_barrels"
+    ],
+    "materialSource": "camp_single",
+    "sceneSources": [
+      "src/ui/board3d/landscape.ts",
+      "src/ui/board3d/menuShots.ts"
+    ]
+  },
+  "models": [
+    {
+      "id": "env_supply_shed",
+      "name": "松溪补给屋",
+      "group": "structures",
+      "use": "林间驿站与营地市集的补给窗口",
+      "file": "src/assets/3d/environment/env_supply_shed.glb",
+      "source": "scripts/art-3d/environment-structures.mjs",
+      "size": [
+        1.943,
+        1.499,
+        1.419
+      ],
+      "triangles": 7332,
+      "bytes": 269620
+    },
+    {
+      "id": "env_footbridge",
+      "name": "溪谷木步桥",
+      "group": "structures",
+      "use": "沿 X 方向跨越溪床或浅沟，桥头安放在两岸",
+      "file": "src/assets/3d/environment/env_footbridge.glb",
+      "source": "scripts/art-3d/environment-structures.mjs",
+      "size": [
+        2.03,
+        0.711,
+        0.777
+      ],
+      "triangles": 1756,
+      "bytes": 82044
+    },
+    {
+      "id": "env_well",
+      "name": "石砌汲水井",
+      "group": "structures",
+      "use": "井台与绞盘组成的取水点",
+      "file": "src/assets/3d/environment/env_well.glb",
+      "source": "scripts/art-3d/environment-structures.mjs",
+      "size": [
+        1.03,
+        1.188,
+        0.786
+      ],
+      "triangles": 2732,
+      "bytes": 116568
+    },
+    {
+      "id": "env_work_awning",
+      "name": "帆布修理棚",
+      "group": "structures",
+      "use": "营具维护区与林道工坊",
+      "file": "src/assets/3d/environment/env_work_awning.glb",
+      "source": "scripts/art-3d/environment-structures.mjs",
+      "size": [
+        1.53,
+        1.144,
+        1.07
+      ],
+      "triangles": 1568,
+      "bytes": 74836
+    },
+    {
+      "id": "env_waterwheel",
+      "name": "溪岸水车",
+      "group": "structures",
+      "use": "将支架安放于浅溪边，轴线朝 Z",
+      "file": "src/assets/3d/environment/env_waterwheel.glb",
+      "source": "scripts/art-3d/environment-structures.mjs",
+      "size": [
+        1.075,
+        1.168,
+        0.72
+      ],
+      "triangles": 1824,
+      "bytes": 88596
+    },
+    {
+      "id": "env_nursery",
+      "name": "林圃育苗床",
+      "group": "structures",
+      "use": "苗圃或温室旁的开框苗床",
+      "file": "src/assets/3d/environment/env_nursery.glb",
+      "source": "scripts/art-3d/environment-structures.mjs",
+      "size": [
+        1.366,
+        0.706,
+        0.823
+      ],
+      "triangles": 1292,
+      "bytes": 66708
+    },
+    {
+      "id": "env_landing",
+      "name": "卸货栈台",
+      "group": "structures",
+      "use": "临水木桩码头与吊装点",
+      "file": "src/assets/3d/environment/env_landing.glb",
+      "source": "scripts/art-3d/environment-structures.mjs",
+      "size": [
+        1.55,
+        1.138,
+        0.92
+      ],
+      "triangles": 2268,
+      "bytes": 87900
+    },
+    {
+      "id": "env_cargo_cart",
+      "name": "林场双轮货车",
+      "group": "stores",
+      "use": "停靠在工棚或货栈旁的搬运车",
+      "file": "src/assets/3d/environment/env_cargo_cart.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.7,
+        0.647,
+        1.096
+      ],
+      "triangles": 2822,
+      "bytes": 126456
+    },
+    {
+      "id": "env_provision_stack",
+      "name": "补给箱与粮袋",
+      "group": "stores",
+      "use": "仓栈入口、装卸场的物资堆",
+      "file": "src/assets/3d/environment/env_provision_stack.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.844,
+        0.584,
+        0.54
+      ],
+      "triangles": 2487,
+      "bytes": 158028
+    },
+    {
+      "id": "env_lantern_post",
+      "name": "悬灯步道桩",
+      "group": "stores",
+      "use": "路口、坡道与营地入口的定点照明器具",
+      "file": "src/assets/3d/environment/env_lantern_post.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.537,
+        1.12,
+        0.225
+      ],
+      "triangles": 2008,
+      "bytes": 87048
+    },
+    {
+      "id": "env_timber_stack",
+      "name": "垫木原木垛",
+      "group": "stores",
+      "use": "伐木场、河岸或木作工棚的木料",
+      "file": "src/assets/3d/environment/env_timber_stack.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        1.009,
+        0.457,
+        0.54
+      ],
+      "triangles": 1744,
+      "bytes": 88376
+    },
+    {
+      "id": "env_water_barrels",
+      "name": "营地饮水桶组",
+      "group": "stores",
+      "use": "补给点或休息区的储水器具",
+      "file": "src/assets/3d/environment/env_water_barrels.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.733,
+        0.498,
+        0.576
+      ],
+      "triangles": 1768,
+      "bytes": 82760
+    },
+    {
+      "id": "env_canvas_rolls",
+      "name": "捆扎帐布卷",
+      "group": "stores",
+      "use": "帐篷仓库和远征整备区的物资",
+      "file": "src/assets/3d/environment/env_canvas_rolls.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.595,
+        0.338,
+        0.42
+      ],
+      "triangles": 2688,
+      "bytes": 122460
+    },
+    {
+      "id": "env_survey_trestle",
+      "name": "野外记录架",
+      "group": "stores",
+      "use": "勘测路线旁的折腿制图桌",
+      "file": "src/assets/3d/environment/env_survey_trestle.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.73,
+        0.587,
+        0.48
+      ],
+      "triangles": 1459,
+      "bytes": 69672
+    },
+    {
+      "id": "env_produce_crates",
+      "name": "林果周转筐",
+      "group": "stores",
+      "use": "营地集市和果园的采收物资",
+      "file": "src/assets/3d/environment/env_produce_crates.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.721,
+        0.282,
+        0.621
+      ],
+      "triangles": 3100,
+      "bytes": 128328
+    },
+    {
+      "id": "env_rope_reel",
+      "name": "手摇缆绳架",
+      "group": "stores",
+      "use": "码头、桥头与云海系留点的收绳器",
+      "file": "src/assets/3d/environment/env_rope_reel.glb",
+      "source": "scripts/art-3d/environment-stores.mjs",
+      "size": [
+        0.5,
+        0.383,
+        0.394
+      ],
+      "triangles": 1668,
+      "bytes": 76236
+    },
+    {
+      "id": "env_alder",
+      "name": "临水赤杨",
+      "group": "habitat",
+      "use": "溪畔侧景，向水面探出的树冠",
+      "file": "src/assets/3d/environment/env_alder.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        1.765,
+        2.174,
+        1.435
+      ],
+      "triangles": 1608,
+      "bytes": 80572
+    },
+    {
+      "id": "env_birch_snag",
+      "name": "剥皮白桦枯木",
+      "group": "habitat",
+      "use": "林间空隙的立木、菌架与破裂木芯",
+      "file": "src/assets/3d/environment/env_birch_snag.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        0.736,
+        1.612,
+        0.55
+      ],
+      "triangles": 1044,
+      "bytes": 88204
+    },
+    {
+      "id": "env_moss_log",
+      "name": "苔藓倒木",
+      "group": "habitat",
+      "use": "林下横木、断枝与层孔菌",
+      "file": "src/assets/3d/environment/env_moss_log.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        1.585,
+        0.511,
+        0.538
+      ],
+      "triangles": 1496,
+      "bytes": 84544
+    },
+    {
+      "id": "env_creek_ledge",
+      "name": "层理溪岩",
+      "group": "habitat",
+      "use": "水边露出的岩棚，适合岸线转折",
+      "file": "src/assets/3d/environment/env_creek_ledge.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        1.846,
+        0.443,
+        1.039
+      ],
+      "triangles": 840,
+      "bytes": 57024
+    },
+    {
+      "id": "env_stepping_stones",
+      "name": "浅溪汀步",
+      "group": "habitat",
+      "use": "交错踏石与低矮碎石，横跨浅流",
+      "file": "src/assets/3d/environment/env_stepping_stones.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        1.828,
+        0.198,
+        0.771
+      ],
+      "triangles": 520,
+      "bytes": 49732
+    },
+    {
+      "id": "env_fern",
+      "name": "林下蕨丛",
+      "group": "habitat",
+      "use": "阴湿坡脚的羽状复叶",
+      "file": "src/assets/3d/environment/env_fern.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        0.86,
+        0.318,
+        0.587
+      ],
+      "triangles": 1808,
+      "bytes": 84784
+    },
+    {
+      "id": "env_reeds",
+      "name": "香蒲水丛",
+      "group": "habitat",
+      "use": "浅水岸缘、结穗湿地植物",
+      "file": "src/assets/3d/environment/env_reeds.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        0.623,
+        0.867,
+        0.571
+      ],
+      "triangles": 700,
+      "bytes": 62452
+    },
+    {
+      "id": "env_iris",
+      "name": "溪岸鸢尾",
+      "group": "habitat",
+      "use": "野径或湿地边缘的紫花与剑形叶",
+      "file": "src/assets/3d/environment/env_iris.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        0.537,
+        0.62,
+        0.549
+      ],
+      "triangles": 556,
+      "bytes": 48496
+    },
+    {
+      "id": "env_root_bank",
+      "name": "裸露根岸",
+      "group": "habitat",
+      "use": "低坡剥蚀后裸露的木根、土层与幼苗",
+      "file": "src/assets/3d/environment/env_root_bank.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        1.409,
+        0.482,
+        1.383
+      ],
+      "triangles": 938,
+      "bytes": 59368
+    },
+    {
+      "id": "env_daisies",
+      "name": "金心雏菊",
+      "group": "habitat",
+      "use": "草坡和路边的白花与芒草",
+      "file": "src/assets/3d/environment/env_daisies.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        0.504,
+        0.391,
+        0.51
+      ],
+      "triangles": 694,
+      "bytes": 54928
+    },
+    {
+      "id": "env_toadstools",
+      "name": "斑点红菇",
+      "group": "habitat",
+      "use": "林下苔藓间错落的朱红色菌伞",
+      "file": "src/assets/3d/environment/env_toadstools.glb",
+      "source": "scripts/art-3d/environment-habitat.mjs",
+      "size": [
+        0.556,
+        0.339,
+        0.549
+      ],
+      "triangles": 978,
+      "bytes": 63672
+    }
+  ]
+}

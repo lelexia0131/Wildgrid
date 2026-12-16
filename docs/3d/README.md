@@ -1,6 +1,10 @@
 # 野格 · 护林营地
 
+[三维资产总清单](inventory.md)覆盖游戏模型、储备、材质、派生图和可编辑源。新增物件的尺度、命名及验证命令见[资产制作与接入](asset-workflow.md)。[精修前后同镜位实拍](previews/field-stations-comparison.webp) · [山地测候站四件套](highland-station/README.md)
+
 建筑、地貌、渲染和复拍标准见[护林营地美术规范](art-direction.md)。[关卡全景](previews/ranger-clearing.webp) · [木屋近景](previews/ranger-details.webp) · [转向观察](previews/ranger-reverse.webp)
+
+环境模型库提供 27 件可独立摆放的 GLB。进入「开始冒险」可看到带山林招牌的补给屋、货车与悬灯。地面关卡的草径旁有金心雏菊，林下可见斑点红菇，部分关卡外围设有补给点。[环境模型与使用说明](environment/README.md) · [模式选择实景](previews/environment-trailhead.webp) · [第 15 关棋盘外景](previews/environment-board.webp)
 
 每次进入关卡默认打开实景营地。点“平面规划”可切换到方便数格和摆放的棋盘，两种视图共享对局。第一关在玩家实际棋盘上先示范、再引导手动切换。图纸使用平面图案。
 

@@ -97,7 +97,7 @@ test('session history caps at 80, keeps restored snapshots and discards redo aft
   assert.equal(restored.future.length, 80);
   assert.equal(restored.present, session.present);
   // Compile-time contract checks; these mutations must never type-check.
-  if (false) {
+  void (() => {
     const state = getState(session);
     // @ts-expect-error Session history is owned by the Engine.
     session.past.push(present);
@@ -107,5 +107,5 @@ test('session history caps at 80, keeps restored snapshots and discards redo aft
     state.level.terrain[0].r = 1;
     // @ts-expect-error Placement records cannot be changed in place.
     state.placements[0].rotation = 1;
-  }
+  });
 });

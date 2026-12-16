@@ -21,6 +21,8 @@
 
 ## 日常开发
 
+源码与维护脚本的缩进见[编辑器配置](../.editorconfig)。`npm run build` 对游戏、测试和 TypeScript 维护脚本检查未使用声明、不可达代码、隐式返回和 switch 贯穿。三维资产的静态检查、生产包核对和实景复拍见[资产管线](3d/asset-workflow.md)。
+
 所有命令从根目录执行。Node.js 22+；使用 lockfile 安装依赖。
 
 ```powershell

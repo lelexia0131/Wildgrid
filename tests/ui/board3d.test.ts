@@ -52,6 +52,23 @@ test('connected water retains one wet surface and no internal horizontal or vert
   for(let i=0;i<=16;i++){const t=2.12+i*.11;for(const [x,z] of [[3,t],[t,3]])assert.ok(land.height(x,z)<land.waterLevel(x,z));}
   surface.dispose();texture.dispose();
 });
+test('clipping the lake samples water height once per terrain vertex',()=>{
+  const land = landscape(getLevelById(39)!, 'ground', 'high', 'board');
+  const texture = new Texture();
+  let samples = 0;
+  const surface = terrainMesh({...land, waterLevel(x, z) {
+    samples++;
+    return land.waterLevel(x, z);
+  }}, texture, texture, 'high', false);
+  try {
+    const ground = surface.group.children[0] as Mesh;
+    assert.ok(surface.group.children.some(node => node instanceof Mesh && node.geometry.hasAttribute('depth')));
+    assert.equal(samples, ground.geometry.getAttribute('position').count);
+  } finally {
+    surface.dispose();
+    texture.dispose();
+  }
+});
 test('the game grid projects to the same screen pixels as the world at overhead, orbit and true horizontal angles',()=>{
   const w=1450,h=880,cam=new PerspectiveCamera(39,w/h,.045,180);
   for(const pitch of [0,.72,Math.PI/2])for(const yaw of [.18,1.74,3.11,5.73]){
@@ -93,9 +110,15 @@ test('each adventure clearing has a distinct exterior and keeps decorative trees
   const arrangements=new Set<string>(),models=new Set<string>();
   for(const level of levels){
     for(const layer of level.sky?['ground','sky'] as const:['ground'] as const){
-      const world=landscape(level,layer,'medium',true),plan=landscape(level,layer,'medium');
+      const world=landscape(level,layer,'medium','board'),plan=landscape(level,layer,'medium');
       const interior=(scene:typeof world)=>scene.objects.filter(p=>!world.country.outside(p.x,p.z));
       assert.deepEqual(interior(world),interior(plan),`day ${level.id} ${layer}`);
+      for(const p of world.objects.filter(o=>o.model==='env_daisies'||o.model==='env_toadstools')){
+        assert.equal(layer,'ground');
+        assert.ok(world.country.outside(p.x,p.z)>.60 && world.shore(p.x,p.z)>.30);
+        assert.ok((world.path?.sample(p.x,p.z)?.distance??Infinity)>.68);
+        assert.equal(p.y,world.height(p.x,p.z)-.014);
+      }
       const scenery=world.objects.filter(p=>world.country.outside(p.x,p.z)>1);
       assert.ok(scenery.length>0);
       for(const p of scenery)models.add(p.model);
@@ -107,7 +130,48 @@ test('each adventure clearing has a distinct exterior and keeps decorative trees
   }
   assert.equal(arrangements.size,75);
   for(const id of ['apple_tree','pear_tree','willow','birch','mushrooms','stump','fallen_log','cairn','waymark',
-    'trail_bench','camp_pack','apple_crate','woodpile','bluebells','fern'])assert.ok(models.has(id),id);
+    'trail_bench','camp_pack','apple_crate','woodpile','bluebells','fern',
+    'env_reeds','env_iris','env_fern','env_moss_log','env_supply_shed','env_daisies','env_toadstools'])assert.ok(models.has(id),id);
+});
+
+test('the board supply stop stays on dry ground with room for its roof and boxes beside the clearing',()=>{
+  const level=getLevelById(15)!,world=landscape(level,'ground','medium','board');
+  const props=world.objects.filter(o=>o.model.startsWith('env_'));
+  const shed=props.find(o=>o.model==='env_supply_shed'),cargo=props.find(o=>o.model==='env_provision_stack');
+  const barrels=props.find(o=>o.model==='env_water_barrels');
+  assert.ok(shed&&cargo&&barrels);
+  assert.equal(new Set(props.map(o=>o.model)).size,props.length);
+  assert.ok(Math.hypot(shed.x-cargo.x,shed.z-cargo.z)<1.1);
+  assert.ok(Math.hypot(barrels.x-cargo.x,barrels.z-cargo.z)>.62);
+  assert.ok(Math.hypot(barrels.x-shed.x,barrels.z-shed.z)<1.1);
+  for(const [o,radius] of [[shed,.94],[cargo,.32],[barrels,.30]] as const){
+    assert.ok(world.country.outside(o.x,o.z)>radius+.19);
+    assert.ok((world.path?.sample(o.x,o.z)?.distance??Infinity)>radius+.37);
+    const floor=[];
+    for(let i=0;i<8;i++){
+      const x=o.x+Math.cos(i*Math.PI/4)*radius,z=o.z+Math.sin(i*Math.PI/4)*radius;
+      assert.ok(world.shore(x,z)>0);floor.push(world.height(x,z));
+    }
+    assert.ok(Math.max(...floor)-Math.min(...floor)<.076);
+  }
+  assert.ok(props.every(o=>world.country.outside(o.x,o.z)>.60));
+  for(const scene of [landscape(level,'ground','medium',true),landscape(level,'ground','low','board'),
+    landscape(getLevelById(60)!,'sky','high','board')])assert.ok(scene.objects.every(o=>!o.model.startsWith('env_')));
+  assert.deepEqual(world.objects,landscape(level,'ground','medium','board').objects);
+});
+
+test('wear around a supply stop changes only the ground colour outside the board',()=>{
+  const world=landscape(getLevelById(15)!,'ground','medium','board'),texture=new Texture();
+  const yard=terrainMesh(world,texture,texture,'medium'),plain=terrainMesh(world,texture,texture,'medium',true,[]);
+  const a=(yard.group.children[0] as Mesh).geometry,b=(plain.group.children[0] as Mesh).geometry;
+  const pos=a.getAttribute('position'),paint=a.getAttribute('color').array,base=b.getAttribute('color').array;
+  assert.deepEqual(pos.array,b.getAttribute('position').array);
+  assert.notDeepEqual(paint,base);
+  for(let i=0;i<pos.count;i++){
+    if(world.country.outside(pos.getX(i),pos.getZ(i))>0)continue;
+    for(let k=3*i;k<3*i+3;k++)assert.equal(paint[k],base[k]);
+  }
+  yard.dispose();plain.dispose();texture.dispose();
 });
 
 test('wild birds fly alone, in flocks and mixed parties at random 30–120 second start intervals',()=>{

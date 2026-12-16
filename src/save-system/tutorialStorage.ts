@@ -1,6 +1,6 @@
 import type { Language } from '../localization';
 import type { FacilityKind } from '../engine';
-import { getLevelById } from '../engine';
+import { facilities, getLevelById } from '../engine';
 
 export const TUTORIAL_STORAGE_KEY = 'wildgrid-tutorial-v1';
 export const BASIC_LESSONS = ['orientation', 'placing', 'adjusting', 'rotation', 'completion'] as const;
@@ -11,13 +11,13 @@ export type TutorialState = {
   basicSeen: BasicLesson[]; facilitiesSeen: FacilityKind[]; skipped: string[];
   daysSeen: number[]; activeStep?: { day: number; index: number; stepId?:string };
 };
-const FACILITY_KINDS: FacilityKind[] = ['camp', 'fire', 'tower', 'picnic', 'cabin', 'foodTruck', 'powerTower', 'pool', 'balloon', 'airship', 'kite'];
+const FACILITY_KINDS = facilities.map(facility => facility.kind);
 let readFailed = false;
 export function freshTutorial(experienced = false, language: Language = 'zh'): TutorialState {
   return { version: 1, enabled: true, language, basicComplete: experienced, basicSeen: experienced ? [...BASIC_LESSONS] : [], facilitiesSeen: [], skipped: [], daysSeen: [] };
 }
 // Infer experience from actual play records, never from merely having a v1 save.
-export function hasPlayedBefore(): boolean {
+function hasPlayedBefore(): boolean {
   try {
     const adventure = JSON.parse(localStorage.getItem('wildgrid-save-v1') || 'null');
     const survival = JSON.parse(localStorage.getItem('wildgrid-survival-v1') || 'null');

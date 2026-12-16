@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="630" height="324" viewBox="0 0 210 108">
+<title>野外提示气泡</title>
+<defs><linearGradient id="paper" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff5d7"/><stop offset="0.16" stop-color="#f8e7bf"/><stop offset="0.5" stop-color="#f0dab1"/><stop offset="0.82" stop-color="#e5cda0"/><stop offset="1" stop-color="#d5b78a"/></linearGradient></defs>
+<g id="artwork">
+<g transform="translate(0 3)"><path d="M21 9H187Q199 9 199 21V70Q199 81 188 81H78L54 98 55 81H22Q10 81 10 70V21Q10 10 21 9Z" fill="#79644a" stroke="#574b3d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></g><path d="M21 9H187Q199 9 199 21V70Q199 81 188 81H78L54 98 55 81H22Q10 81 10 70V21Q10 10 21 9Z" fill="url(#paper)" stroke="#574b3d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" /><path d="M17 61V23Q17 16 25 16H149" fill="none" stroke="#fff7dd" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" /><path d="M68 79 59 88 60 78" fill="none" stroke="#d4b98c" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

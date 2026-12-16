@@ -1,8 +1,8 @@
-const { app, BrowserWindow, net, protocol } = require('electron');
+const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const { mkdirSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
+const { registerGameScheme, serveGameFiles } = require('../support/game-protocol.cjs');
 const levels = require("../../src/game-data/levels.json");
 const solutions = require("../../src/game-data/solutions.json");
 
@@ -11,7 +11,7 @@ const root = path.resolve(__dirname, '../..'), output = path.join(root, '.deskto
 mkdirSync(output, { recursive: true });
 app.disableHardwareAcceleration();
 app.setPath('userData', path.join(output, `profile-${process.pid}`));
-protocol.registerSchemesAsPrivileged([{ scheme: 'wildgrid', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+registerGameScheme();
 const deadline = setTimeout(() => { console.error('Local map preview checks timed out'); app.exit(1); }, 60000);
 const pack = payload => `WG1:${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
 const sparse = pack({ v: 1, s: 8, t: [['water', 3, 1]], f: [['camp_domino', 'camp', 3, 2, 1]], r: [0, 0, 0, 1, 1, 0, 0, 0], c: [0, 0, 2, 0, 0, 0, 0, 0] });
@@ -28,11 +28,7 @@ const maps = [sparse, levelCode(15), levelCode(30), levelCode(30)].map((code, in
 maps.push(...Array.from({ length: 20 }, (_, index) => ({ id: index + 5, code: sparse, progress: [] })));
 
 app.whenReady().then(async () => {
-  protocol.handle('wildgrid', request => {
-    const url = new URL(request.url), dist = path.join(root, 'dist'), file = path.resolve(dist, `.${decodeURIComponent(url.pathname)}`), relative = path.relative(dist, file);
-    if (url.hostname !== 'game' || relative.startsWith('..') || path.isAbsolute(relative)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(file).toString());
-  });
+  serveGameFiles();
   const win = new BrowserWindow({ width: 1280, height: 900, show: false, webPreferences: { contextIsolation: true, backgroundThrottling: false, offscreen: true } });
   const contents = win.webContents, measurements = [], failures = [], errors = [];
   contents.on('console-message', event => { if (event.level === 'error') errors.push(event.message); });

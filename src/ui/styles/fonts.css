@@ -25,18 +25,12 @@ button, .terrain-label, .status-pill { font-family: var(--label-font); font-weig
 .tutorial-progress, .mute-setting, .settings-about, .tutorial-setting-action,
 .manual-content p, .manual-content li, .manual-content td, .tutorial-narration p,
 .tutorial-narration small, input, textarea, select { font-family: var(--body-font); letter-spacing: normal; }
-.quantity, .level-card-top > span, .level-card h2, .completion-count strong,
+.quantity, .level-card-top > span,
 .survival-difficulty strong, .sandbox-size-card strong, .volume-control output,
 .win-level { font-family: var(--number-font); font-weight: 400; font-variant-numeric: tabular-nums; }
 .sandbox-choice-copy, .local-map-items strong { min-width: 0; overflow-wrap: anywhere; }
 [lang='en'] .sandbox-menu-copy h1, [lang='en'] .page-heading h1,
 [lang='en'] .survival-heading h1 { letter-spacing: .3px; }
 [lang='en'] .operations button { font-size: 11px; }
-[lang='en'] .operations .wide-operation span, [lang='en'] .operations .history-buttons span { white-space: normal; line-height: 1.15; }
 [lang='en'] .facility-info strong { font-size: 11px; }
-.adventure-operations { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; overflow-x: hidden; }
-.adventure-operations .history-buttons { display: flex; grid-column: 1/-1; min-width: 0; gap: 8px; }
-.adventure-operations .history-buttons > button { flex: 1; min-width: 0; padding: 6px 4px; gap: 6px; }
-.adventure-operations > .wide-operation { min-width: 0; padding: 8px 4px; gap: 6px; }
-.adventure-operations > .wide-operation span { flex: 1; min-width: 0; white-space: normal; text-align: center; }
 @media (max-height:500px) { [lang='en'] .operations button, [lang='en'] .facility-info strong { font-size: 10px; } }

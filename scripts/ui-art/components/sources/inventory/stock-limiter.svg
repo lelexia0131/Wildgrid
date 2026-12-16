@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="624" height="240" viewBox="0 0 208 80">
+<title>限购计数封条</title>
+<defs><linearGradient id="steel" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#aec2b9"/><stop offset="0.27" stop-color="#839b98"/><stop offset="0.51" stop-color="#526969"/><stop offset="0.66" stop-color="#405658"/><stop offset="1" stop-color="#334648"/></linearGradient><linearGradient id="paper" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fff5d7"/><stop offset="0.16" stop-color="#f8e7bf"/><stop offset="0.5" stop-color="#f0dab1"/><stop offset="0.82" stop-color="#e5cda0"/><stop offset="1" stop-color="#d5b78a"/></linearGradient></defs>
+<g id="artwork">
+<g transform="translate(0 3)"><path d="M14 19H166L190 36 168 57H14L20 47 14 39 20 31Z" fill="#79644a" stroke="#574b3d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></g><path d="M14 19H166L190 36 168 57H14L20 47 14 39 20 31Z" fill="url(#paper)" stroke="#574b3d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" /><path d="M35 24v27" fill="none" stroke="#bb9572" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2.2 2.8"/><ellipse cx="175" cy="38" rx="14" ry="13" fill="url(#steel)" stroke="#574b3d" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round"/><path d="M170 34v8m5-8v8m5-8v8" fill="none" stroke="#e6ebd5" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

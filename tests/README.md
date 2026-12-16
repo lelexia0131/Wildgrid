@@ -12,7 +12,7 @@
 | `platform/` | 音频及 Worker 创建、取消、暂停、超时、过期回复 |
 | `ui/` | React SSR 单元测试及全部 Electron 交互、布局、视觉脚本 |
 | `fixtures/` | 历史基线、兼容存档及明确批准的关卡修正数据 |
-| `support/` | 共享视口测试页面及其启动脚本 |
+| `support/` | 共享视口测试页面、启动脚本和 Electron 本地资源协议 |
 
 完整单元测试与构建：
 
@@ -47,7 +47,10 @@ npm run test:desktop
 npm run test:ui
 npx electron tests/ui/adventure-hints-ui.cjs
 npx electron tests/ui/chapter-navigation-ui.cjs
+npx electron tests/ui/home-visual-smoke.cjs
 ```
+
+`home-visual-smoke.cjs` 禁用 WebGL，检查首页后备动画的 48 帧和循环衔接、减少动态效果设置、中英文与四种视口布局。
 
 TS 单元测试成功不代表全部 Electron 脚本、Android 真机和部署验证均已执行。每次报告应说明实际运行范围。
 

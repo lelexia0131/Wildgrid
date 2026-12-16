@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="672" height="336" viewBox="0 0 224 112">
+<title>层云卷</title>
+<defs><linearGradient id="silver" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#feffef"/><stop offset="0.27" stop-color="#bccbc6"/><stop offset="0.51" stop-color="#78959a"/><stop offset="0.66" stop-color="#c0d2d0"/><stop offset="1" stop-color="#687d81"/></linearGradient><linearGradient id="cream" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fffce8"/><stop offset="0.16" stop-color="#ffeecc"/><stop offset="0.5" stop-color="#efd6a4"/><stop offset="0.82" stop-color="#d8b581"/><stop offset="1" stop-color="#a9835e"/></linearGradient></defs>
+<g id="artwork">
+<path d="M19 75Q14 62 27 55Q37 50 46 53Q48 34 65 30Q83 25 93 37Q103 15 126 19Q144 19 152 39Q170 32 181 43Q186 48 187 54Q207 52 212 68Q217 82 198 88Q181 94 160 88Q142 100 113 91Q85 101 64 87Q37 95 19 81Z" fill="url(#silver)" stroke="#98afa7" stroke-width="1.2" stroke-linejoin="round" stroke-linecap="round" /><path d="M21 71Q17 54 45 55Q49 31 66 30Q83 28 92 42Q99 22 119 21Q141 19 150 46Q167 34 180 45Q185 49 186 59Q206 54 211 70Q187 84 163 76Q142 89 117 81Q89 89 67 78Q42 87 21 71Z" fill="url(#cream)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M55 48Q65 32 80 39m23-3q12-15 27-9" fill="none" stroke="#fff9dd" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

@@ -1,6 +1,6 @@
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import { mkdirSync, existsSync, readFileSync, writeFileSync, openSync, closeSync, copyFileSync, renameSync, lstatSync } from 'node:fs';
+import { mkdirSync, existsSync, readFileSync, openSync, closeSync, copyFileSync, renameSync, lstatSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import asar from '@electron/asar';
 import { root, steam, scripts, insideSteam } from './paths.mjs';

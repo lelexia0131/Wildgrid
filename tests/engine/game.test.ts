@@ -217,6 +217,12 @@ test('rotations preserve area, normalize footprints and return after four turns'
       assert.equal(Math.min(...points.map(p => p.c)), 0);
     }
     assert.deepEqual(offsets(shape, 0), offsets(shape, 4));
+    const first = offsets(shape, -1);
+    const expected = offsets(shape, 3);
+    assert.deepEqual(first, expected);
+    Object.assign(first[0], { r: 99 });
+    first.pop();
+    assert.deepEqual(offsets(shape, 3), expected);
   }
 });
 test('placed camps rotate clockwise around every occupied mouse cell', () => {

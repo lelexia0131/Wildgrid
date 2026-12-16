@@ -1,8 +1,9 @@
-const { app, BrowserWindow, net, protocol } = require('electron');
+const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
-const { mkdirSync, readFileSync, writeFileSync, readdirSync } = require('node:fs');
+const { mkdirSync, writeFileSync, readdirSync } = require('node:fs');
 const path = require('node:path');
 const { pathToFileURL } = require('node:url');
+const { registerGameScheme, serveGameFiles } = require('../support/game-protocol.cjs');
 require('tsx/cjs');
 const { createElement: h } = require('react');
 const { renderToStaticMarkup } = require('react-dom/server');
@@ -13,17 +14,13 @@ const root = path.resolve(__dirname, '../..'), output = path.join(root, '.deskto
 mkdirSync(output, { recursive: true });
 app.disableHardwareAcceleration();
 app.setPath('userData', path.join(output, `profile-${process.pid}`));
-protocol.registerSchemesAsPrivileged([{ scheme: 'wildgrid', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+registerGameScheme();
 const deadline = setTimeout(() => { console.error('Targeted UI checks timed out'); app.exit(1); }, 90000);
 const placements = getSolution(6), draft = withEditorPlacements({ level: { ...getLevelById(6), size: 8 }, placements }, placements);
 const old = { version: 1, completed: [], records: [], recent: [], challenge: { id: 'old', difficulty: 1, seed: 1, code: encodeMap(draft), fingerprint: 'old' }, progress: { id: 'old', status: 'active', placements: [], past: [], future: [], rotations: {}, selectedId: null } };
 
 app.whenReady().then(async () => {
-  protocol.handle('wildgrid', request => {
-    const url = new URL(request.url), dist = path.join(root, 'dist'), file = path.resolve(dist, `.${decodeURIComponent(url.pathname)}`), relative = path.relative(dist, file);
-    if (url.hostname !== 'game' || relative.startsWith('..') || path.isAbsolute(relative)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(file).toString());
-  });
+  serveGameFiles();
   const win = new BrowserWindow({ width: 1280, height: 900, show: false, webPreferences: { offscreen: true, backgroundThrottling: false } });
   const wc = win.webContents, errors = [];
   wc.on('console-message', event => { if (event.level === 'error' && !event.message.includes('ERR_')) errors.push(event.message); });

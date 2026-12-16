@@ -4,7 +4,7 @@ import { rankFor, SURVIVAL_DIFFICULTIES } from './survivalDifficulty';
 
 export type SurvivalChallenge = { id: string; difficulty: number; seed: number; startedAt?: number; draft: SandboxDraft; fingerprint: string };
 export type SurvivalProgress = { id: string; status: 'active'; placements: readonly Placement[]; past: readonly (readonly Placement[])[]; future: readonly (readonly Placement[])[]; rotations: Partial<Record<Shape, number>>; selectedId: string | null };
-export type SurvivalCompletion = { id: string; difficulty: number; seed: number; at: number };
+type SurvivalCompletion = { id: string; difficulty: number; seed: number; at: number };
 export type SurvivalRecord = { id: string; difficulty: number; seed: number; startedAt?: number; finishedAt?: number; code?: string; placements: readonly Placement[] };
 export type SurvivalSave = { version: 1; completed: SurvivalCompletion[]; records: SurvivalRecord[]; recent: string[]; recentMaps?: MapFeatures[]; challenge: SurvivalChallenge | null; progress: SurvivalProgress | null };
 export type SurvivalReward = { earned: number; xp: number; count: number; beforeRank: number; rank: number };

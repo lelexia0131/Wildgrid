@@ -1,23 +1,18 @@
-const { app, BrowserWindow, net, protocol } = require('electron');
+const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const { mkdirSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
+const { registerGameScheme, serveGameFiles } = require('../support/game-protocol.cjs');
 const levels = require('../../src/game-data/levels.json'), solutions = require('../../src/game-data/solutions.json');
 const root = path.resolve(__dirname, '../..'), output = path.join(root, '.desktop-smoke', 'adventure-hints');
 mkdirSync(output, { recursive: true });
 app.disableHardwareAcceleration();
 app.setPath('userData', path.join(output, `profile-${process.pid}`));
-protocol.registerSchemesAsPrivileged([{ scheme: 'wildgrid', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+registerGameScheme();
 const timeout = setTimeout(() => { console.error('Adventure hints UI timed out'); app.exit(1); }, 90000);
 
 app.whenReady().then(async () => {
-  protocol.handle('wildgrid', request => {
-    const file = path.resolve(root, 'dist', `.${decodeURIComponent(new URL(request.url).pathname)}`);
-    const relative = path.relative(path.join(root, 'dist'), file);
-    if (relative.startsWith('..') || path.isAbsolute(relative)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(file).toString());
-  });
+  serveGameFiles();
   const win = new BrowserWindow({ width: 1280, height: 900, useContentSize: true, show: false, webPreferences: { offscreen: true, backgroundThrottling: false } });
   const contents = win.webContents, errors = [];
   contents.on('console-message', event => { if (event.level === 'error') errors.push(event.message); });

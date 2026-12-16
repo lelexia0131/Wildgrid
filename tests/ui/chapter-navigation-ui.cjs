@@ -4,6 +4,7 @@ const { mkdirSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
 const levels = require('../../src/game-data/levels.json');
 const solutions = require('../../src/game-data/solutions.json');
+const chapterPoster = chapter => chapter === 0 ? 'chapter-0-survey' : 'chapter-' + chapter;
 const root = path.resolve(__dirname, '../..'), output = path.join(root, '.desktop-smoke', 'chapter-navigation');
 mkdirSync(output, { recursive: true });
 app.disableHardwareAcceleration();
@@ -98,7 +99,7 @@ app.whenReady().then(async () => {
       if (img) await img.decode();
       return { shot: vista.dataset.shot, poster: img?.currentSrc, live: vista.dataset.ready === 'true' && getComputedStyle(vista.querySelector('canvas')).visibility === 'visible' };
     })()`);
-    const shot = 'chapter-' + chapter + (viewport.width < viewport.height ? '-portrait' : '');
+    const shot = chapterPoster(chapter) + (viewport.width < viewport.height ? '-portrait' : '');
     assert.equal(backdrop.shot, 'chapter-' + chapter);
     if (backdrop.poster) assert.match(backdrop.poster, new RegExp('/' + shot + '(?:-[A-Za-z0-9_-]{8})?[.]webp$'));
     else assert.ok(backdrop.live, 'Each settled chapter must show its poster or rendered scene');
@@ -169,7 +170,7 @@ app.whenReady().then(async () => {
     assert.ok(Math.abs(state.separation - state.width - 24) < 1, JSON.stringify(state));
     assert.ok(state.arrowDelta < 1); assert.equal(state.clipped, 'hidden');
     assert.equal(state.currentShot, 'chapter-' + (next ? target - 1 : target + 1));
-    assert.match(state.incomingArtwork, new RegExp('/chapter-' + target + '(?:-[A-Za-z0-9_-]{8})?[.]webp$'));
+    assert.match(state.incomingArtwork, new RegExp('/' + chapterPoster(target) + '(?:-[A-Za-z0-9_-]{8})?[.]webp$'));
     assert.equal(state.legacyBackground, false);
     assert.equal(state.outgoingOpacity, 1);
     assert.ok(state.backgroundOpacity > 0 && state.backgroundOpacity < 1);

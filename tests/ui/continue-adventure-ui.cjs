@@ -1,8 +1,8 @@
-const { app, BrowserWindow, net, protocol } = require('electron');
+const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const { mkdirSync } = require('node:fs');
-const { pathToFileURL } = require('node:url');
+const { registerGameScheme, serveGameFiles } = require('../support/game-protocol.cjs');
 const levels = require('../../src/game-data/levels.json');
 const solutions = require('../../src/game-data/solutions.json');
 
@@ -10,7 +10,7 @@ const root = path.resolve(__dirname, '../..');
 mkdirSync(path.join(root, '.desktop-smoke', 'continue-adventure'), { recursive: true });
 app.disableHardwareAcceleration();
 app.setPath('userData', path.join(root, '.desktop-smoke', 'continue-adventure', `profile-${process.pid}`));
-protocol.registerSchemesAsPrivileged([{ scheme: 'wildgrid', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+registerGameScheme();
 const deadline = setTimeout(() => { console.error('Continue Adventure UI check timed out'); app.exit(1); }, 90000);
 
 // A valid legacy challenge, independent of random map generation.
@@ -27,12 +27,7 @@ const completed = { ...empty, completed: [{ id: challenge.id, difficulty: 1, see
 const diary = { version: 1, completed: [1, 2, 3, 4, 5], current: 2, progress: { 6: placements.slice(0, 1) }, settings: { muted: true } };
 
 app.whenReady().then(async () => {
-  protocol.handle('wildgrid', request => {
-    const url = new URL(request.url), file = path.resolve(root, 'dist', `.${decodeURIComponent(url.pathname)}`);
-    const relative = path.relative(path.join(root, 'dist'), file);
-    if (url.hostname !== 'game' || relative.startsWith('..') || path.isAbsolute(relative)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(file).toString());
-  });
+  serveGameFiles();
   const win = new BrowserWindow({ show: false, width: 1280, height: 900, webPreferences: { contextIsolation: true, backgroundThrottling: false, offscreen: true } });
   const js = code => win.webContents.executeJavaScript(code);
   const wait = () => new Promise(resolve => setTimeout(resolve, 70));

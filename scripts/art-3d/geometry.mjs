@@ -124,3 +124,11 @@ export function bake(name, author) {
   mesh.name=name;
   return mesh;
 }
+
+// Scenery stands on its local Y=0 plane. Keep author-defined horizontal attachment points.
+export function bakeGrounded(name, author) {
+  const mesh = bake(name, author);
+  mesh.geometry.computeBoundingBox();
+  mesh.geometry.translate(0, -mesh.geometry.boundingBox.min.y, 0);
+  return mesh;
+}

@@ -3,6 +3,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import libraryUrl from '../../assets/3d/campsite.glb?url';
 import rockUrl from '../../assets/3d/rocks.glb?url';
 import highlandUrl from '../../assets/3d/highlands.glb?url';
+import fieldEnvironmentUrl from '../../assets/3d/field-environment-runtime.glb?url';
 import meadowUrl from '../../assets/3d/meadow.webp';
 import graniteUrl from '../../assets/3d/granite.webp';
 import type { ModelInstance, Quality } from './landscape';
@@ -10,7 +11,7 @@ import type { ModelInstance, Quality } from './landscape';
 export interface ArtLibrary { models: Map<string,T.Mesh<T.BufferGeometry,T.MeshStandardMaterial>>; meadow: T.Texture; granite:T.Texture }
 let pending: Promise<ArtLibrary> | undefined;
 export function loadArtLibrary(): Promise<ArtLibrary> {
-  return pending ??= Promise.all([new GLTFLoader().loadAsync(libraryUrl),new GLTFLoader().loadAsync(rockUrl),new GLTFLoader().loadAsync(highlandUrl),new T.TextureLoader().loadAsync(meadowUrl),new T.TextureLoader().loadAsync(graniteUrl)]).then(([file,rocks,highlands,meadow,granite])=>{
+  return pending ??= Promise.all([new GLTFLoader().loadAsync(libraryUrl),new GLTFLoader().loadAsync(rockUrl),new GLTFLoader().loadAsync(highlandUrl),new GLTFLoader().loadAsync(fieldEnvironmentUrl),new T.TextureLoader().loadAsync(meadowUrl),new T.TextureLoader().loadAsync(graniteUrl)]).then(([file,rocks,highlands,environment,meadow,granite])=>{
     for(const texture of [meadow,granite]){
       texture.colorSpace=T.SRGBColorSpace; texture.wrapS=texture.wrapT=T.RepeatWrapping; texture.anisotropy=4;
     }
@@ -19,6 +20,11 @@ export function loadArtLibrary(): Promise<ArtLibrary> {
       models.set(node.name,node);
     }
     for(const id of ['camp_single','rock_0'])if(!models.get(id)?.material.map)throw new Error('Missing embedded material for '+id);
+    const campMaterial=models.get('camp_single')!.material;
+    for(const node of environment.scene.children)if(node instanceof T.Mesh){
+      node.material=campMaterial;
+      models.set(node.name,node);
+    }
     return {models,meadow,granite};
   }).catch(error=>{ pending=undefined; throw error; });
 }

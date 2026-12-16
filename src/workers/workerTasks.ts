@@ -3,7 +3,6 @@ import type { SandboxCheck, SandboxDraft } from '../engine';
 import type { SurvivalChallenge } from '../game-modes/survival/survivalChallenge';
 import type { SurvivalGenerationRequest, SurvivalGenerationResult } from './survivalProtocol';
 import type { AdventureHint, HintRequest } from '../engine';
-export type { SurvivalGenerationRequest, SurvivalGenerationResult } from './survivalProtocol';
 export const SURVIVAL_GENERATION_ACTIVE_TIMEOUT = 30000;
 export type SurvivalGenerationProgress = { round: number; elapsedMs: number; limitMs: number; paused: boolean };
 type SurvivalCallbacks = TaskCallbacks<SurvivalChallenge> & { onProgress?: (progress: SurvivalGenerationProgress) => void };

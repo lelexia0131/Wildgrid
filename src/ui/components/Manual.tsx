@@ -4,15 +4,12 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useI18n } from '../../localization/LanguageContext';
 import { useDisplay } from '../board3d/display';
 import { Art, CampArt, FacilityArt, FootprintSurface } from './Art';
-import { MenuIcon } from './MenuIcon';
-import { CampToolIcon } from './CampToolIcon';
+import { CampToolIcon, MenuIcon } from './Icons';
 import { AdventureBadgeIcon } from './AdventureBadge';
 import { ADVENTURE_BADGES } from '../../game-modes/adventure/adventureBadges';
 import type { AdventureBadgeTier } from '../../game-modes/adventure/adventureBadges';
-import { offsets } from '../../engine';
-import { facilities } from '../../engine';
+import { offsets, facilities, MIN_ALLOWED_FACILITIES, MAX_GENERATED_FACILITIES } from '../../engine';
 import { SURVIVAL_DIFFICULTIES, SURVIVAL_RANKS } from '../../game-modes/survival/survivalDifficulty';
-import { MIN_ALLOWED_FACILITIES, MAX_GENERATED_FACILITIES } from '../../game-modes/survival/survivalFacilities';
 import { audio } from '../../platform/audio/WildernessAudio';
 import type { FacilityKind, Shape, TerrainKind } from '../../engine';
 

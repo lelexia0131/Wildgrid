@@ -1,8 +1,8 @@
-const { app, BrowserWindow, net, protocol } = require('electron');
+const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const { appendFileSync, mkdirSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
+const { registerGameScheme, serveGameFiles } = require('../support/game-protocol.cjs');
 const levels = require("../../src/game-data/levels.json");
 const solutions = require("../../src/game-data/solutions.json");
 
@@ -16,7 +16,7 @@ const log = message => { appendFileSync(path.join(output, 'run.log'), `${message
 log('Starting local map UI checks.');
 app.disableHardwareAcceleration();
 app.setPath('userData', path.join(output, `profile-${process.pid}`));
-protocol.registerSchemesAsPrivileged([{ scheme: 'wildgrid', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+registerGameScheme();
 const deadline = setTimeout(() => { log('Local map UI checks timed out.'); app.exit(1); }, 60000);
 
 const pack = payload => `WG1:${Buffer.from(JSON.stringify(payload)).toString('base64url')}`;
@@ -31,15 +31,7 @@ const crowdedMaps = JSON.stringify({ version: 1, maps: Array.from({ length: 24 }
 
 app.whenReady().then(async () => {
   log('Electron ready.');
-  const dist = path.join(root, 'dist');
-  protocol.handle('wildgrid', request => {
-    const url = new URL(request.url);
-    if (url.hostname !== 'game') return new Response('Not found', { status: 404 });
-    const file = path.resolve(dist, `.${decodeURIComponent(url.pathname)}`);
-    const relative = path.relative(dist, file);
-    if (relative.startsWith('..') || path.isAbsolute(relative)) return new Response('Forbidden', { status: 403 });
-    return net.fetch(pathToFileURL(file).toString());
-  });
+  serveGameFiles();
   const win = new BrowserWindow({ width: 1280, height: 900, show: false, webPreferences: { contextIsolation: true, backgroundThrottling: false, offscreen: true } });
   const contents = win.webContents;
   const errors = [];

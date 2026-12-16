@@ -1,7 +1,7 @@
 import { mkdir, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { Scene } from 'three';
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { exportGlb } from './export-glb.mjs';
 import sharp from 'sharp';
 import { openBrowser } from './browser.mjs';
 import { bake } from './geometry.mjs';
@@ -10,17 +10,13 @@ import { fieldDividers, foldedMap, mapCase, surveyTable, trailCompass } from './
 
 const root=new URL('../../src/assets/3d/',import.meta.url);
 const kit={trail_compass:trailCompass,survey_table:surveyTable,folded_map:foldedMap,field_dividers:fieldDividers,map_case:mapCase};
-globalThis.FileReader=class {
-  async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend?.();}
-};
 const scene=new Scene();
 for(const [name,make] of Object.entries(kit))scene.add(bake(name,make));
-const exporter=new GLTFExporter();
-await writeFile(new URL('trail-kit.glb',root),new Uint8Array(await exporter.parseAsync(scene,{binary:true})));
+await writeFile(new URL('trail-kit.glb',root),await exportGlb(scene));
 
 // Bake the navigation illustrations from the props themselves, including the existing survival pack.
 scene.add(bake('camp_pack',campPack));
-const data=Buffer.from(await exporter.parseAsync(scene,{binary:true})).toString('base64');
+const data=Buffer.from(await exportGlb(scene)).toString('base64');
 const studio=await openBrowser();
 try {
   const page=await studio.browser.newPage();

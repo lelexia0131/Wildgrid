@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSandbox, createSandbox, createSession, decodeMap, dispatch, encodeMap, evaluate, getLevelById, getSolution, withEditorPlacements } from '../../src/engine';
+import { checkSandbox, createSandbox, createSession, decodeMap, dispatch, encodeMap, evaluate, getLevelById, getSolution, validatePlacements, withEditorPlacements } from '../../src/engine';
 import type { GameCommand, SandboxDraft } from '../../src/engine';
 import { parseLocalMapsSave, serializeLocalMaps } from '../../src/save-system/localMapSaveCodec';
 import { createSurvivalSave } from '../../src/game-modes/survival/survivalChallenge';
@@ -13,6 +13,18 @@ function balloonMap(): SandboxDraft {
     pieces: [{ id: 'camp', kind: 'camp', shape: 'single' }, { id: 'balloon', kind: 'balloon', shape: 'single' }],
   } }, [{ id: 'camp', r: 1, c: 1, rotation: 0 }, { id: 'balloon', r: 1, c: 1, rotation: 0 }]);
 }
+
+test('overlap diagnostics identify the blocking facility on the same layer', () => {
+  const { level, placements } = balloonMap();
+  const second = { ...level.pieces[1], id: 'second-balloon' };
+  const result = validatePlacements({ ...level, pieces: [...level.pieces, second] }, [
+    ...placements,
+    { ...placements[1], id: second.id },
+  ]);
+  assert.equal(result.error?.code, 'overlap');
+  assert.equal(result.error?.otherId, 'balloon');
+  assert.deepEqual(result.placements, placements);
+});
 
 test('sky sandbox is restricted to 8×8 and calculates independent layer clues', () => {
   for (const size of [6, 8] as const) assert.equal(createSandbox(size).level.sky, undefined);

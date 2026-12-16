@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#284f42">
+    <title>环境模型库 · 野格</title>
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./viewer.css">
+  </head>
+  <body>
+    <header><div class="wrap mast">
+      <a class="brand" href="/docs/ui-library/"><img src="/src/assets/3d/trail-icons/trail_compass.webp" alt="">野格<span>美术工作台</span></a>
+      <a class="back" href="/docs/ui-library/">返回资产目录</a>
+    </div></header>
+    <main class="wrap">
+      <div class="heading"><h1>环境模型库</h1><span id="count"></span></div>
+      <div class="workspace">
+        <section class="stage" aria-label="三维模型预览">
+          <div id="canvas-host"></div>
+          <div class="stage-tools"><span class="scale">地面每格 1 米</span><button id="reset" type="button" disabled>复位镜头</button></div>
+          <p id="status" role="status">正在读取模型目录…</p>
+          <p class="controls-help"><span class="mouse">拖动旋转 · 滚轮缩放 · 右键拖动平移</span><span class="touch">单指旋转 · 双指平移或缩放</span></p>
+        </section>
+        <aside>
+          <label for="model">选择场景模型</label>
+          <select id="model" disabled></select>
+          <article id="details" hidden>
+            <div class="type" id="group"></div><h2 id="name"></h2>
+            <p class="usage" id="use"></p>
+            <dl>
+              <div><dt>宽 × 高 × 深</dt><dd id="size"></dd></div>
+              <div><dt>三角面</dt><dd id="triangles"></dd></div>
+              <div><dt>文件大小</dt><dd id="bytes"></dd></div>
+            </dl>
+            <a id="download" class="download" download>下载独立 GLB</a>
+            <code id="filename"></code>
+          </article>
+        </aside>
+      </div>
+    </main>
+    <script type="module" src="./viewer.mjs"></script>
+  </body>
+</html>

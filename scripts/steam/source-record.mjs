@@ -36,6 +36,3 @@ export function stageSource() {
   }
   writeJSON(path.join(logs, 'source-record.json'), { ...record, toolchain: { node: process.version, ...versions } });
 }
-export function verifySourceUnchanged() {
-  assert.equal(sourceRecord().sourceSha256, json(path.join(logs, 'source-record.json')).sourceSha256, 'Root source changed during build; candidate cannot be promoted.');
-}

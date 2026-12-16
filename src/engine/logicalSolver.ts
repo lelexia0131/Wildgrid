@@ -39,7 +39,8 @@ export function reasonLevel(level: Level, budget: { deadline?: number; maxAssump
   // Unchanged groups recur across propagation rounds. Their combinations
   // depend only on this domain, owned/forbidden cells and pinned placements.
   // Cache only unpinned groups; clues and counts are fixed for this call.
-  const combinationCache=new WeakMap<Candidate[],Map<bigint,{value:{mask:bigint;indices:number[];lines:number[]}[]|undefined}>>();
+  type Combinations={masks:{mask:bigint}[];mandatory:bigint;support:Set<number>;min:number[];max:number[]};
+  const combinationCache=new WeakMap<Candidate[],Map<bigint,Combinations|undefined>>();
   const lineCaches=groups.map(()=>new WeakMap<Candidate[],{min:number[];max:number[];bounds:{low:number;high:number}[][]}>());
   let branchTrace: LogicStep[] | undefined;
   const fail = (contradiction: string) => {
@@ -54,7 +55,6 @@ export function reasonLevel(level: Level, budget: { deadline?: number; maxAssump
       if (state.domains.some((d, g) => state.pinned[g].length > counts[g] || state.pinned[g].some(p => !d.includes(p)))) return fail('假设位置已被排除');
       if (record) result.rounds++;
       if (state.domains.some((d, g) => d.length < counts[g])) return fail('合法候选少于同类设施数量');
-      const roundDomains = state.domains.map(d => d);
       const roundUnions = state.domains.map(d => d.reduce((m, p) => m | p.mask, 0n));
       // Domains stay unchanged until the elimination loop below. Reuse these
       // unions when mandatory cells and line deductions update required cells.
@@ -62,16 +62,29 @@ export function reasonLevel(level: Level, budget: { deadline?: number; maxAssump
       const owned = otherUnions.map(union => state.required & ~union & full);
       const combinations = state.domains.map((domain, g) => {
         if (counts[g] === 1 || domain.length > 24) return undefined;
-        const key=owned[g] | (state.forbidden<<BigInt(n*n));
+        const key=owned[g] | ((state.forbidden&roundUnions[g])<<BigInt(n*n));
         let cached=combinationCache.get(domain);
-        if(!state.pinned[g].length && cached?.has(key)) return cached.get(key)!.value;
-        const found: { mask: bigint; indices: number[]; lines:number[] }[] = [];
+        if(!state.pinned[g].length && cached?.has(key)) return cached.get(key);
+        const found:Combinations={masks:[],mandatory:full,support:new Set(),min:lines.map(()=>Infinity),max:lines.map(()=>0)};
         const totals=Array<number>(n*2).fill(0);
         let visits = 0, overflow = false;
         function enumerate(start: number, mask: bigint, selected: number[]) {
-          if (++visits > 1600 || found.length >= 100) { overflow = true; return; }
+          if (++visits > 1600 || found.masks.length >= 100) { overflow = true; return; }
           if (pop(owned[g] & ~mask) > (counts[g] - selected.length) * domain[0].cells.length) return;
-          if (selected.length === counts[g]) { if (owned[g] & ~mask || mask & state.forbidden) return; if (state.pinned[g].some(p => !selected.some(i => domain[i] === p))) return; found.push({ mask, indices: selected, lines:[...totals] }); return; }
+          if (selected.length === counts[g]) {
+            if (owned[g] & ~mask || mask & state.forbidden) return;
+            if (state.pinned[g].some(p => !selected.some(i => domain[i] === p))) return;
+            // Keep the union for compatibility checks and aggregate the line
+            // bounds once, including when this domain recurs in a later round.
+            found.masks.push({mask});
+            found.mandatory&=mask;
+            for(const i of selected) found.support.add(i);
+            for(let l=0;l<totals.length;l++) {
+              found.min[l]=Math.min(found.min[l],totals[l]);
+              found.max[l]=Math.max(found.max[l],totals[l]);
+            }
+            return;
+          }
           for (let i = start; i <= domain.length - counts[g] + selected.length; i++) {
             const p = domain[i];
             if (p.mask & state.forbidden || mask & p.mask || selected.some(j => !compatible(p, groups[g].piece.kind, domain[j]))) continue;
@@ -87,13 +100,13 @@ export function reasonLevel(level: Level, budget: { deadline?: number; maxAssump
         const value=overflow?undefined:found;
         if(!state.pinned[g].length) {
           if(!cached) {cached=new Map();combinationCache.set(domain,cached);}
-          cached.set(key,{value});
+          cached.set(key,value);
         }
         return value;
       });
-      if (combinations.some(c => c && !c.length)) return fail('同类设施的数量、形状和必占格无法同时满足');
+      if (combinations.some(c => c && !c.masks.length)) return fail('同类设施的数量、形状和必占格无法同时满足');
       const mandatory = state.domains.map((domain, g) => {
-        if (combinations[g]) return combinations[g]!.reduce((mask, c) => mask & c.mask, full);
+        if (combinations[g]) return combinations[g].mandatory;
         if (counts[g] === 1) return domain.reduce((mask, p) => mask & p.mask, full) | state.pinned[g].reduce((mask, p) => mask | p.mask, 0n);
         // A cell appearing in more than D-k placements must be occupied by
         // at least one of the k selected placements (pigeonhole principle).
@@ -121,7 +134,6 @@ export function reasonLevel(level: Level, budget: { deadline?: number; maxAssump
       if (required !== state.required || forbidden !== state.forbidden) changed = true;
       state.required = required; state.forbidden = forbidden;
       const exclusive = otherUnions.map(union => required & ~union & full);
-      const ownSupport = combinations.map(c => c ? new Set(c.flatMap(v => v.indices)) : undefined);
       // These bounds depend only on the immutable domain and fixed copy count,
       // not on this branch's owned/forbidden cells or pinned assumptions.
       const summaries=state.domains.map((domain,g)=>{
@@ -144,25 +156,26 @@ export function reasonLevel(level: Level, budget: { deadline?: number; maxAssump
         });
         const summary={min,max,bounds};lineCaches[g].set(domain,summary);return summary;
       });
-      const min=groups.map((_,g)=>lines.map((_,l)=>combinations[g]?Math.min(...combinations[g]!.map(c=>c.lines[l])):summaries[g].min[l]));
-      const max=groups.map((_,g)=>lines.map((_,l)=>combinations[g]?Math.max(...combinations[g]!.map(c=>c.lines[l])):summaries[g].max[l]));
+      const min=summaries.map((s,g)=>combinations[g]?.min??s.min);
+      const max=summaries.map((s,g)=>combinations[g]?.max??s.max);
       const bounds=summaries.map(s=>s.bounds);
       const totalMin = lines.map((_, l) => min.reduce((s, m) => s + m[l], 0)), totalMax = lines.map((_, l) => max.reduce((s, m) => s + m[l], 0));
       if (clues.some((v, l) => v < totalMin[l] || v > totalMax[l])) return fail('设施组合占格上下界与行列提示冲突');
       for (let g = 0; g < groups.length; g++) {
         const reasons = new Map<LogicStep['rule'], Candidate[]>();
-        const before = state.domains[g];
+        const before = state.domains[g], support = combinations[g]?.support;
         const next = before.filter((p, index) => {
           let reason: LogicStep['rule'] | undefined;
           if (p.mask & forbidden) reason = 'line';
           else if (state.pinned[g].length === counts[g] && !state.pinned[g].includes(p)) reason = 'shape';
           else if (state.pinned[g].some(q => q !== p && !compatible(p, groups[g].piece.kind, q))) reason = 'shape';
-          else if (ownSupport[g] && !ownSupport[g]!.has(index)) reason = 'shape';
+          else if (support && !support.has(index)) reason = 'shape';
           else if (counts[g] === 1 && (exclusive[g] & ~p.mask)) reason = 'capacity';
           for (let h = 0; !reason && h < groups.length; h++) {
             if (g === h) continue;
             if (p.mask & mandatory[h]) { reason = 'overlap'; break; }
-            if (combinations[h] && !combinations[h]!.some(c => c.indices.every(i => compatible(p, groups[h].piece.kind, roundDomains[h][i])))) { reason = 'shape'; break; }
+            const masks = combinations[h]?.masks;
+            if (masks && !masks.some(c => compatible(p, groups[h].piece.kind, c))) { reason = 'shape'; break; }
             let supported = 0;
             for (const q of state.domains[h]) if (compatible(p, groups[h].piece.kind, q) && ++supported >= counts[h]) break;
             if (supported < counts[h]) { reason = 'relationship'; break; }

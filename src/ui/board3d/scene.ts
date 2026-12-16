@@ -45,7 +45,7 @@ export function createBoardScene(stage:HTMLElement,canvas:HTMLCanvasElement,asse
   function solid(source:T.MeshStandardMaterial,id:string){
     if(id==='flame')return effects.flame;
     if(id==='pool_surface')return effects.pool;
-    if(quality!=='low' && /^(reeds|meadow_1|forest_|fern|bluebells)/.test(id)){
+    if(quality!=='low' && /^(reeds|meadow_1|forest_|fern|bluebells|env_(reeds|iris|fern|daisies))/.test(id)){
       let paint=windPaints.get(source);
       if(!paint){
         paint=source.clone();
@@ -90,7 +90,7 @@ export function createBoardScene(stage:HTMLElement,canvas:HTMLCanvasElement,asse
     const piecesChanged=!old||old.placements!==view.placements||old.level.pieces!==level.pieces||old.layer!==layer;
     if(landscapeChanged){
       ground?.dispose();disposeBatches(nature);
-      layout=landscape(level,layer,quality,true);
+      layout=landscape(level,layer,quality,'board');
       ground=terrainMesh(layout,assets.meadow,assets.granite,quality);water=layout.hasWater;
       weather?.dispose();weather=atmosphere(size,layout.seed,layout.sky,layout.country.palette.haze,assets.models.get('cloud_0')!);scene.add(weather.group);
       birds?.dispose();birds=passingBirds(layout,assets,flightSeed,obstacleTop);scene.add(birds.group);
@@ -99,7 +99,7 @@ export function createBoardScene(stage:HTMLElement,canvas:HTMLCanvasElement,asse
       crowns.length=0;
       for(const obj of staticObjects){
         const outside=layout.country.outside(obj.x,obj.z);
-        if(!outside || outside>17 || !/^(alpine_|grove_|round_grove|forest_|rock_|apple_tree|pear_tree|birch|willow)/.test(obj.model))continue;
+        if(!outside || outside>17 || !/^(alpine_|grove_|round_grove|forest_|rock_|apple_tree|pear_tree|birch|willow|env_supply_shed)/.test(obj.model))continue;
         const geometry=assets.models.get(obj.model)!.geometry;
         if(!geometry.boundingBox)geometry.computeBoundingBox();
         const {min,max}=geometry.boundingBox!,s=obj.scale??1;
@@ -122,7 +122,7 @@ export function createBoardScene(stage:HTMLElement,canvas:HTMLCanvasElement,asse
     if(landscapeChanged||piecesChanged){
       renderer.shadowMap.needsUpdate=true;
       contacts?.removeFromParent();contacts?.dispose();
-      const major=[...staticObjects,...placedObjects].filter(obj=>!/^(alpine_|meadow|reeds|pebble|flame|propeller|pennant|pool_surface|footbridge|mushrooms|stump|fallen_log|cairn|waymark|fern|bluebells|camp_pack|trail_bench|apple_crate|woodpile)/.test(obj.model)&&
+      const major=[...staticObjects,...placedObjects].filter(obj=>!/^(alpine_|meadow|reeds|pebble|flame|propeller|pennant|pool_surface|footbridge|mushrooms|stump|fallen_log|cairn|waymark|fern|bluebells|camp_pack|trail_bench|apple_crate|woodpile|env_)/.test(obj.model)&&
         !(obj.model.startsWith('cloud_')&&layout!.country.outside(obj.x,obj.z)));
       contacts=new T.InstancedMesh(contactGeometry,contactMaterial,major.length);
       major.forEach((obj,i)=>{

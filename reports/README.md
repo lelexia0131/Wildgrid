@@ -6,6 +6,7 @@
 
 | 记录 | 保留价值 |
 | --- | --- |
+| [工程与三维资产验收](code-and-assets-20261212.md) | 2026-12-12 的代码、视觉与性能对照，原件保护、生成样本及平台验证范围 |
 | [仓库审计](repository-audit.md) / [审计修复](audit-fixes.md) | 缺陷依据、修复和历史基线取舍 |
 | [生成器重构](generator-refactor.md) / [原根目录重构记录](generator-rework-history.md) | 不同轮次的失败、硬约束、样本与回归来源 |
 | [第三轮生成器修复](generator-round3.md) | 活动区域、预算与配对数据 |

@@ -1,0 +1,2187 @@
+[
+  {
+    "id": "spring-well",
+    "name": "泉眼井亭",
+    "category": "settlement",
+    "use": "供水建筑分类",
+    "path": "src/assets/ui-library/settlement/spring-well.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "石材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "trail-gate",
+    "name": "林道拱门",
+    "category": "settlement",
+    "use": "营地入口或区域通行",
+    "path": "src/assets/ui-library/settlement/trail-gate.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "stake-fence",
+    "name": "松木围栏",
+    "category": "settlement",
+    "use": "划分营地边界",
+    "path": "src/assets/ui-library/settlement/stake-fence.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "ridge-cairn",
+    "name": "峰顶石标",
+    "category": "settlement",
+    "use": "定位已勘测山顶",
+    "path": "src/assets/ui-library/settlement/ridge-cairn.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "石材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "camp-clinic",
+    "name": "救护小屋",
+    "category": "settlement",
+    "use": "营地医疗站建筑卡",
+    "path": "src/assets/ui-library/settlement/camp-clinic.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "林地建设"
+  },
+  {
+    "id": "glasshouse",
+    "name": "育苗温室",
+    "category": "settlement",
+    "use": "农业设施入口",
+    "path": "src/assets/ui-library/settlement/glasshouse.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "玻璃",
+    "theme": "林地建设"
+  },
+  {
+    "id": "waterwheel",
+    "name": "溪流水车",
+    "category": "settlement",
+    "use": "水力工坊分类",
+    "path": "src/assets/ui-library/settlement/waterwheel.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "windmill",
+    "name": "山口风磨",
+    "category": "settlement",
+    "use": "风力加工建筑",
+    "path": "src/assets/ui-library/settlement/windmill.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "canopy-stall",
+    "name": "条纹集市摊",
+    "category": "settlement",
+    "use": "商业建筑分类",
+    "path": "src/assets/ui-library/settlement/canopy-stall.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "林地建设"
+  },
+  {
+    "id": "brick-kiln",
+    "name": "陶砖窑",
+    "category": "settlement",
+    "use": "窑业建筑分类",
+    "path": "src/assets/ui-library/settlement/brick-kiln.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "陶土",
+    "theme": "林地建设"
+  },
+  {
+    "id": "cargo-platform",
+    "name": "山线货站",
+    "category": "settlement",
+    "use": "铁路建筑分类",
+    "path": "src/assets/ui-library/settlement/cargo-platform.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "ridge-gondola",
+    "name": "山脊缆车",
+    "category": "settlement",
+    "use": "山地运输节点",
+    "path": "src/assets/ui-library/settlement/ridge-gondola.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "林地建设"
+  },
+  {
+    "id": "cloud-beacon",
+    "name": "云层航标",
+    "category": "settlement",
+    "use": "标出天空航道位置",
+    "path": "src/assets/ui-library/settlement/cloud-beacon.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "林地建设"
+  },
+  {
+    "id": "survey-dock",
+    "name": "飞艇泊位",
+    "category": "settlement",
+    "use": "标出补给飞艇停靠点",
+    "path": "src/assets/ui-library/settlement/survey-dock.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "distance-stone",
+    "name": "里程碑石",
+    "category": "settlement",
+    "use": "显示探索路段里程",
+    "path": "src/assets/ui-library/settlement/distance-stone.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "石材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "rope-footbridge",
+    "name": "悬索栈桥",
+    "category": "settlement",
+    "use": "跨越溪谷的道路类型",
+    "path": "src/assets/ui-library/settlement/rope-footbridge.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "绳索",
+    "theme": "林地建设"
+  },
+  {
+    "id": "switchback-road",
+    "name": "盘山小径",
+    "category": "settlement",
+    "use": "地形道路分类",
+    "path": "src/assets/ui-library/settlement/switchback-road.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "草土",
+    "theme": "林地建设"
+  },
+  {
+    "id": "survey-bob",
+    "name": "测绘铅锤",
+    "category": "settlement",
+    "use": "地块坐标定位",
+    "path": "src/assets/ui-library/settlement/survey-bob.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "林地建设"
+  },
+  {
+    "id": "swivel-platform",
+    "name": "旋转台座",
+    "category": "settlement",
+    "use": "调整建筑朝向",
+    "path": "src/assets/ui-library/settlement/swivel-platform.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "林地建设"
+  },
+  {
+    "id": "site-barricade",
+    "name": "施工路障",
+    "category": "settlement",
+    "use": "提示地块施工或不可建造",
+    "path": "src/assets/ui-library/settlement/site-barricade.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "architect-roll",
+    "name": "施工蓝图卷",
+    "category": "settlement",
+    "use": "进入建筑规划图",
+    "path": "src/assets/ui-library/settlement/architect-roll.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "林地建设"
+  },
+  {
+    "id": "joinery-bench",
+    "name": "木作维修台",
+    "category": "settlement",
+    "use": "建筑修理入口",
+    "path": "src/assets/ui-library/settlement/joinery-bench.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "rock-tunnel",
+    "name": "山石隧道",
+    "category": "settlement",
+    "use": "山地通道标识",
+    "path": "src/assets/ui-library/settlement/rock-tunnel.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "石材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "wilderness-flag",
+    "name": "勘探队营旗",
+    "category": "settlement",
+    "use": "选定地区或据点",
+    "path": "src/assets/ui-library/settlement/wilderness-flag.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "林地建设"
+  },
+  {
+    "id": "block-quarry",
+    "name": "采石场",
+    "category": "settlement",
+    "use": "矿业建筑卡",
+    "path": "src/assets/ui-library/settlement/block-quarry.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "石材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "cistern-tower",
+    "name": "高架储水桶",
+    "category": "settlement",
+    "use": "储水容量建筑",
+    "path": "src/assets/ui-library/settlement/cistern-tower.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "林地建设"
+  },
+  {
+    "id": "terrace-plot",
+    "name": "梯田地块",
+    "category": "settlement",
+    "use": "可开垦区域分类",
+    "path": "src/assets/ui-library/settlement/terrace-plot.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "草土",
+    "theme": "林地建设"
+  },
+  {
+    "id": "windsock-mast",
+    "name": "风向袋桅杆",
+    "category": "settlement",
+    "use": "天空区域风向提示",
+    "path": "src/assets/ui-library/settlement/windsock-mast.png",
+    "source": "scripts/art-3d/ui-fieldwork/settlement.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "林地建设"
+  },
+  {
+    "id": "belay-clip",
+    "name": "攀登主锁",
+    "category": "expedition",
+    "use": "攀岩装备或连接点",
+    "path": "src/assets/ui-library/expedition/belay-clip.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "ice-pick",
+    "name": "冰镐",
+    "category": "expedition",
+    "use": "冰壁探索工具",
+    "path": "src/assets/ui-library/expedition/ice-pick.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "ranger-buckler",
+    "name": "护林圆盾",
+    "category": "expedition",
+    "use": "防御属性或护盾装备",
+    "path": "src/assets/ui-library/expedition/ranger-buckler.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "quilted-vest",
+    "name": "巡林护甲",
+    "category": "expedition",
+    "use": "轻型防护装备位",
+    "path": "src/assets/ui-library/expedition/quilted-vest.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "皮革",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "bush-hat",
+    "name": "巡林宽檐帽",
+    "category": "expedition",
+    "use": "头部装备位",
+    "path": "src/assets/ui-library/expedition/bush-hat.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "毛毡",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "trail-boot",
+    "name": "越野登山靴",
+    "category": "expedition",
+    "use": "速度或鞋具装备",
+    "path": "src/assets/ui-library/expedition/trail-boot.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "皮革",
+    "theme": "巡林远征",
+    "originalPath": "src/assets/icons/menu-boots.svg"
+  },
+  {
+    "id": "first-aid-roll",
+    "name": "应急绷带卷",
+    "category": "expedition",
+    "use": "治疗与恢复状态",
+    "path": "src/assets/ui-library/expedition/first-aid-roll.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "elixir-flask",
+    "name": "活力药瓶",
+    "category": "expedition",
+    "use": "体力恢复道具",
+    "path": "src/assets/ui-library/expedition/elixir-flask.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "玻璃",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "sun-dial",
+    "name": "便携日晷",
+    "category": "expedition",
+    "use": "显示野外时段",
+    "path": "src/assets/ui-library/expedition/sun-dial.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "spotting-scope",
+    "name": "观鸟单筒镜",
+    "category": "expedition",
+    "use": "远处目标侦察",
+    "path": "src/assets/ui-library/expedition/spotting-scope.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "field-glasses",
+    "name": "双筒望远镜",
+    "category": "expedition",
+    "use": "扩大视野或查看区域",
+    "path": "src/assets/ui-library/expedition/field-glasses.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林远征",
+    "originalPath": "src/assets/icons/menu-binoculars.svg"
+  },
+  {
+    "id": "storm-lantern",
+    "name": "防风提灯",
+    "category": "expedition",
+    "use": "夜间照明与探索状态",
+    "path": "src/assets/ui-library/expedition/storm-lantern.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林远征",
+    "originalPath": "src/assets/icons/menu-lantern.svg"
+  },
+  {
+    "id": "cave-headlamp",
+    "name": "矿洞头灯",
+    "category": "expedition",
+    "use": "洞穴视野装备",
+    "path": "src/assets/ui-library/expedition/cave-headlamp.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "皮革",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "water-canteen",
+    "name": "搪瓷水壶",
+    "category": "expedition",
+    "use": "补水或耐力补给",
+    "path": "src/assets/ui-library/expedition/water-canteen.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "搪瓷",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "camp-kettle",
+    "name": "营火茶壶",
+    "category": "expedition",
+    "use": "休整与热饮补给",
+    "path": "src/assets/ui-library/expedition/camp-kettle.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "搪瓷",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "ice-crampon",
+    "name": "冰爪",
+    "category": "expedition",
+    "use": "冰面通行能力",
+    "path": "src/assets/ui-library/expedition/ice-crampon.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "climbing-coil",
+    "name": "登山绳圈",
+    "category": "expedition",
+    "use": "攀岩消耗品与队伍连接",
+    "path": "src/assets/ui-library/expedition/climbing-coil.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "绳索",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "snowshoe",
+    "name": "雪地网鞋",
+    "category": "expedition",
+    "use": "积雪区域行进装备",
+    "path": "src/assets/ui-library/expedition/snowshoe.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "trekking-staves",
+    "name": "徒步双杖",
+    "category": "expedition",
+    "use": "远征行军速度",
+    "path": "src/assets/ui-library/expedition/trekking-staves.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "star-astrolabe",
+    "name": "航星仪",
+    "category": "expedition",
+    "use": "星象导航与研究",
+    "path": "src/assets/ui-library/expedition/star-astrolabe.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "rescue-whistle",
+    "name": "救援哨",
+    "category": "expedition",
+    "use": "队伍召集或紧急求助",
+    "path": "src/assets/ui-library/expedition/rescue-whistle.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "field-transceiver",
+    "name": "手持定位台",
+    "category": "expedition",
+    "use": "远征信号或联络",
+    "path": "src/assets/ui-library/expedition/field-transceiver.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "specimen-jar",
+    "name": "标本采集罐",
+    "category": "expedition",
+    "use": "采集自然图鉴样本",
+    "path": "src/assets/ui-library/expedition/specimen-jar.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "玻璃",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "rain-cape",
+    "name": "巡林雨披",
+    "category": "expedition",
+    "use": "抗风雨效果或外套装备",
+    "path": "src/assets/ui-library/expedition/rain-cape.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "pocket-compass",
+    "name": "折盖指北针",
+    "category": "expedition",
+    "use": "地图方向与定向挑战",
+    "path": "src/assets/ui-library/expedition/pocket-compass.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "lynx-track",
+    "name": "山猫踪迹",
+    "category": "expedition",
+    "use": "追踪野生动物线索",
+    "path": "src/assets/ui-library/expedition/lynx-track.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "草土",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "canvas-bedroll",
+    "name": "帆布睡袋",
+    "category": "expedition",
+    "use": "营地休息与恢复",
+    "path": "src/assets/ui-library/expedition/canvas-bedroll.png",
+    "source": "scripts/art-3d/ui-fieldwork/expedition.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "巡林远征"
+  },
+  {
+    "id": "cedar-cache",
+    "name": "雪松补给箱",
+    "category": "events",
+    "use": "常规任务宝箱",
+    "path": "src/assets/ui-library/events/cedar-cache.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "silver-cache",
+    "name": "白银补给箱",
+    "category": "events",
+    "use": "稀有补给奖励",
+    "path": "src/assets/ui-library/events/silver-cache.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "营地庆典",
+    "variantOf": "cedar-cache"
+  },
+  {
+    "id": "gilded-cache",
+    "name": "黄金补给箱",
+    "category": "events",
+    "use": "高阶补给奖励",
+    "path": "src/assets/ui-library/events/gilded-cache.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "营地庆典",
+    "variantOf": "cedar-cache"
+  },
+  {
+    "id": "crystal-cache",
+    "name": "水晶补给箱",
+    "category": "events",
+    "use": "史诗品质补给奖励",
+    "path": "src/assets/ui-library/events/crystal-cache.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "宝石",
+    "theme": "营地庆典",
+    "variantOf": "cedar-cache"
+  },
+  {
+    "id": "celestial-vault",
+    "name": "星图珍藏箱",
+    "category": "events",
+    "use": "星图活动特殊箱型",
+    "path": "src/assets/ui-library/events/celestial-vault.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "营地庆典",
+    "variantOf": "cedar-cache"
+  },
+  {
+    "id": "summit-cup",
+    "name": "峰顶奖杯",
+    "category": "events",
+    "use": "赛季成就或竞赛冠军",
+    "path": "src/assets/ui-library/events/summit-cup.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "ranger-commission",
+    "name": "护林委托书",
+    "category": "events",
+    "use": "主线任务与委托入口",
+    "path": "src/assets/ui-library/events/ranger-commission.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "trail-postcard",
+    "name": "支线风景明信片",
+    "category": "events",
+    "use": "支线见闻与旅行任务",
+    "path": "src/assets/ui-library/events/trail-postcard.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "daily-tearoff",
+    "name": "营地日签",
+    "category": "events",
+    "use": "每日签到与日常任务",
+    "path": "src/assets/ui-library/events/daily-tearoff.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "week-tally",
+    "name": "每周巡林记分牌",
+    "category": "events",
+    "use": "七日任务追踪",
+    "path": "src/assets/ui-library/events/week-tally.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "sand-timer",
+    "name": "限时沙漏",
+    "category": "events",
+    "use": "限时任务剩余时间",
+    "path": "src/assets/ui-library/events/sand-timer.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "玻璃",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "festival-lamp",
+    "name": "秋夜节花灯",
+    "category": "events",
+    "use": "季节活动入口",
+    "path": "src/assets/ui-library/events/festival-lamp.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "milestone-pennon",
+    "name": "里程奖励燕尾旗",
+    "category": "events",
+    "use": "达到路线里程碑",
+    "path": "src/assets/ui-library/events/milestone-pennon.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "expedition-pass",
+    "name": "探险通行册",
+    "category": "events",
+    "use": "活动通行证与奖励路线",
+    "path": "src/assets/ui-library/events/expedition-pass.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "皮革",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "parcel-gift",
+    "name": "包裹礼盒",
+    "category": "events",
+    "use": "可领取礼物",
+    "path": "src/assets/ui-library/events/parcel-gift.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "drawstring-purse",
+    "name": "束口奖励袋",
+    "category": "events",
+    "use": "汇总零散奖励",
+    "path": "src/assets/ui-library/events/drawstring-purse.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "reward-plinth",
+    "name": "奖励展示台",
+    "category": "events",
+    "use": "结算物品陈列底座",
+    "path": "src/assets/ui-library/events/reward-plinth.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "firework-fountain",
+    "name": "庆典礼花筒",
+    "category": "events",
+    "use": "活动庆祝或奖励演出",
+    "path": "src/assets/ui-library/events/firework-fountain.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "finish-rosette",
+    "name": "完赛花结",
+    "category": "events",
+    "use": "赛季完赛奖励",
+    "path": "src/assets/ui-library/events/finish-rosette.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "织带",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "laurel-wreath",
+    "name": "林叶桂冠",
+    "category": "events",
+    "use": "个人荣誉与冠军称号",
+    "path": "src/assets/ui-library/events/laurel-wreath.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "树叶",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "summit-key",
+    "name": "峰门纪念钥匙",
+    "category": "events",
+    "use": "未知区域解锁奖励",
+    "path": "src/assets/ui-library/events/summit-key.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "festival-cake",
+    "name": "营地周年蛋糕",
+    "category": "events",
+    "use": "周年签到奖励",
+    "path": "src/assets/ui-library/events/festival-cake.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "糖霜",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "camp-kite",
+    "name": "春风庆典风筝",
+    "category": "events",
+    "use": "春季飞行活动徽标",
+    "path": "src/assets/ui-library/events/camp-kite.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "race-chequer",
+    "name": "竞速终点旗",
+    "category": "events",
+    "use": "挑战结算与完成提示",
+    "path": "src/assets/ui-library/events/race-chequer.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "campfire-story",
+    "name": "营火故事卡",
+    "category": "events",
+    "use": "剧情回顾与故事活动",
+    "path": "src/assets/ui-library/events/campfire-story.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "mystery-egg",
+    "name": "春日彩蛋",
+    "category": "events",
+    "use": "季节收集物",
+    "path": "src/assets/ui-library/events/mystery-egg.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "陶土",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "pressed-flower",
+    "name": "野花采集册页",
+    "category": "events",
+    "use": "花卉收集活动",
+    "path": "src/assets/ui-library/events/pressed-flower.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "golden-acorn",
+    "name": "金橡果奖章",
+    "category": "events",
+    "use": "隐藏挑战收藏奖励",
+    "path": "src/assets/ui-library/events/golden-acorn.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "votive-candle",
+    "name": "守夜烛台",
+    "category": "events",
+    "use": "守夜活动计时标记",
+    "path": "src/assets/ui-library/events/votive-candle.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "蜂蜡",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "fishing-derby",
+    "name": "溪钓锦标挂饰",
+    "category": "events",
+    "use": "溪流钓鱼竞赛入口",
+    "path": "src/assets/ui-library/events/fishing-derby.png",
+    "source": "scripts/art-3d/ui-fieldwork/events.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "营地庆典"
+  },
+  {
+    "id": "trail-companions",
+    "name": "结伴巡林",
+    "category": "social",
+    "use": "好友或队伍列表",
+    "path": "src/assets/ui-library/social/trail-companions.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "护林通信"
+  },
+  {
+    "id": "camp-conversation",
+    "name": "营地对话牌",
+    "category": "social",
+    "use": "聊天与未读会话",
+    "path": "src/assets/ui-library/social/camp-conversation.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "搪瓷",
+    "theme": "护林通信"
+  },
+  {
+    "id": "dispatch-envelope",
+    "name": "火漆信封",
+    "category": "social",
+    "use": "邮件收件箱与私信",
+    "path": "src/assets/ui-library/social/dispatch-envelope.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "护林通信"
+  },
+  {
+    "id": "pigeon-post",
+    "name": "驿站信鸽",
+    "category": "social",
+    "use": "已发出消息或寄送状态",
+    "path": "src/assets/ui-library/social/pigeon-post.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "羽毛",
+    "theme": "护林通信"
+  },
+  {
+    "id": "guild-totem",
+    "name": "护林公会图腾",
+    "category": "social",
+    "use": "公会大厅或队伍身份",
+    "path": "src/assets/ui-library/social/guild-totem.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "护林通信"
+  },
+  {
+    "id": "invitation-stubs",
+    "name": "结伴邀请票",
+    "category": "social",
+    "use": "邀请好友或组队",
+    "path": "src/assets/ui-library/social/invitation-stubs.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "护林通信"
+  },
+  {
+    "id": "paper-glider",
+    "name": "纸飞机分享",
+    "category": "social",
+    "use": "分享蓝图或发送邀请",
+    "path": "src/assets/ui-library/social/paper-glider.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "纸张",
+    "theme": "护林通信",
+    "originalPath": "src/assets/icons/menu-share.svg"
+  },
+  {
+    "id": "field-sliders",
+    "name": "设置拨杆",
+    "category": "social",
+    "use": "游戏偏好与控制设置",
+    "path": "src/assets/ui-library/social/field-sliders.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "护林通信",
+    "originalPath": "src/assets/icons/menu-settings.svg"
+  },
+  {
+    "id": "rescue-ring",
+    "name": "救生圈帮助",
+    "category": "social",
+    "use": "帮助说明与支持入口",
+    "path": "src/assets/ui-library/social/rescue-ring.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "护林通信"
+  },
+  {
+    "id": "notice-bell",
+    "name": "公告铃",
+    "category": "social",
+    "use": "公告、新消息与提醒",
+    "path": "src/assets/ui-library/social/notice-bell.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "护林通信"
+  },
+  {
+    "id": "trail-gramophone",
+    "name": "手摇留声机",
+    "category": "social",
+    "use": "音乐设置入口",
+    "path": "src/assets/ui-library/social/trail-gramophone.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "护林通信"
+  },
+  {
+    "id": "camp-microphone",
+    "name": "播音话筒",
+    "category": "social",
+    "use": "语音输入与广播",
+    "path": "src/assets/ui-library/social/camp-microphone.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "护林通信"
+  },
+  {
+    "id": "vinyl-side",
+    "name": "唱片曲库",
+    "category": "social",
+    "use": "背景音乐曲目列表",
+    "path": "src/assets/ui-library/social/vinyl-side.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "树脂",
+    "theme": "护林通信"
+  },
+  {
+    "id": "signal-horn",
+    "name": "传声喇叭",
+    "category": "social",
+    "use": "音效音量或号角通知",
+    "path": "src/assets/ui-library/social/signal-horn.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "护林通信"
+  },
+  {
+    "id": "render-projector",
+    "name": "营地放映机",
+    "category": "social",
+    "use": "画质或画面预览设置",
+    "path": "src/assets/ui-library/social/render-projector.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "护林通信"
+  },
+  {
+    "id": "archive-loupe",
+    "name": "档案放大镜",
+    "category": "social",
+    "use": "搜索地图或物品名",
+    "path": "src/assets/ui-library/social/archive-loupe.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "玻璃",
+    "theme": "护林通信"
+  },
+  {
+    "id": "sorting-funnel",
+    "name": "黄铜筛斗",
+    "category": "social",
+    "use": "筛选资源类型",
+    "path": "src/assets/ui-library/social/sorting-funnel.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "护林通信"
+  },
+  {
+    "id": "card-collator",
+    "name": "目录索引盒",
+    "category": "social",
+    "use": "排序与归档",
+    "path": "src/assets/ui-library/social/card-collator.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "护林通信"
+  },
+  {
+    "id": "radio-mast",
+    "name": "营地信号塔",
+    "category": "social",
+    "use": "联网状态与信号强度",
+    "path": "src/assets/ui-library/social/radio-mast.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "护林通信"
+  },
+  {
+    "id": "cloud-archive",
+    "name": "云端档案匣",
+    "category": "social",
+    "use": "云存档展示入口",
+    "path": "src/assets/ui-library/social/cloud-archive.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "护林通信"
+  },
+  {
+    "id": "sync-crank",
+    "name": "同步双向轮",
+    "category": "social",
+    "use": "同步进度或重试入口",
+    "path": "src/assets/ui-library/social/sync-crank.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "护林通信"
+  },
+  {
+    "id": "watch-timer",
+    "name": "发条怀表",
+    "category": "social",
+    "use": "加载时间或倒计时",
+    "path": "src/assets/ui-library/social/watch-timer.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "黄铜",
+    "theme": "护林通信"
+  },
+  {
+    "id": "ranger-license",
+    "name": "护林员证",
+    "category": "social",
+    "use": "账号或玩家身份",
+    "path": "src/assets/ui-library/social/ranger-license.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "皮革",
+    "theme": "护林通信"
+  },
+  {
+    "id": "caution-sign",
+    "name": "警示路牌",
+    "category": "social",
+    "use": "需要处理的警告",
+    "path": "src/assets/ui-library/social/caution-sign.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "护林通信"
+  },
+  {
+    "id": "approval-stamp",
+    "name": "核准印章",
+    "category": "social",
+    "use": "操作成功与审核完成",
+    "path": "src/assets/ui-library/social/approval-stamp.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "护林通信"
+  },
+  {
+    "id": "winners-podium",
+    "name": "林地排名台",
+    "category": "social",
+    "use": "排行榜入口与名次",
+    "path": "src/assets/ui-library/social/winners-podium.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "护林通信"
+  },
+  {
+    "id": "field-memory",
+    "name": "档案存储卡",
+    "category": "social",
+    "use": "本地存档槽位",
+    "path": "src/assets/ui-library/social/field-memory.png",
+    "source": "scripts/art-3d/ui-fieldwork/social.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "护林通信"
+  },
+  {
+    "id": "strike-blades",
+    "name": "交锋短剑",
+    "category": "signals",
+    "use": "攻击属性或战斗行动",
+    "path": "src/assets/ui-library/signals/strike-blades.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "guard-crest",
+    "name": "铁壁纹章",
+    "category": "signals",
+    "use": "防御属性或抗性加成",
+    "path": "src/assets/ui-library/signals/guard-crest.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "heart-stone",
+    "name": "红玉心石",
+    "category": "signals",
+    "use": "生命值与治疗目标",
+    "path": "src/assets/ui-library/signals/heart-stone.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "宝石",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "swift-wings",
+    "name": "疾行飞翼",
+    "category": "signals",
+    "use": "速度属性或行动优先级",
+    "path": "src/assets/ui-library/signals/swift-wings.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "rally-sprout",
+    "name": "生长祝福",
+    "category": "signals",
+    "use": "正面状态或持续增益",
+    "path": "src/assets/ui-library/signals/rally-sprout.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "树叶",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "snapped-chain",
+    "name": "断裂链环",
+    "category": "signals",
+    "use": "负面状态或行动受阻",
+    "path": "src/assets/ui-library/signals/snapped-chain.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "party-formation",
+    "name": "三人行阵",
+    "category": "signals",
+    "use": "编队位置与队伍配置",
+    "path": "src/assets/ui-library/signals/party-formation.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "focus-bullseye",
+    "name": "林场木靶",
+    "category": "signals",
+    "use": "当前目标或命中属性",
+    "path": "src/assets/ui-library/signals/focus-bullseye.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "victory-standard",
+    "name": "胜利双旌",
+    "category": "signals",
+    "use": "胜利结算装饰",
+    "path": "src/assets/ui-library/signals/victory-standard.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "broken-standard",
+    "name": "折旗撤营",
+    "category": "signals",
+    "use": "失败或中止结算装饰",
+    "path": "src/assets/ui-library/signals/broken-standard.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "帆布",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "danger-beacon",
+    "name": "分级警戒灯",
+    "category": "signals",
+    "use": "危险等级与高危区域",
+    "path": "src/assets/ui-library/signals/danger-beacon.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "ready-plot",
+    "name": "就绪地块",
+    "category": "signals",
+    "use": "可建造位置反馈",
+    "path": "src/assets/ui-library/signals/ready-plot.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "草土",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "blocked-plot",
+    "name": "封闭地块",
+    "category": "signals",
+    "use": "占用、碰撞或禁建位置",
+    "path": "src/assets/ui-library/signals/blocked-plot.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "石材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "build-queue",
+    "name": "营造工序架",
+    "category": "signals",
+    "use": "建造与升级等候队列",
+    "path": "src/assets/ui-library/signals/build-queue.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "demolition-hook",
+    "name": "拆除吊钩",
+    "category": "signals",
+    "use": "建筑拆除与回收",
+    "path": "src/assets/ui-library/signals/demolition-hook.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "unread-pin",
+    "name": "未读朱砂钉",
+    "category": "signals",
+    "use": "未读提示与导航红点",
+    "path": "src/assets/ui-library/signals/unread-pin.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "搪瓷",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "new-leaf-tag",
+    "name": "新芽挂牌",
+    "category": "signals",
+    "use": "新开放内容或新物品",
+    "path": "src/assets/ui-library/signals/new-leaf-tag.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "attention-marker",
+    "name": "琥珀叹号",
+    "category": "signals",
+    "use": "须处理事项与提醒",
+    "path": "src/assets/ui-library/signals/attention-marker.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "搪瓷",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "row-tally",
+    "name": "行营位标尺",
+    "category": "signals",
+    "use": "行目标与横向已占格数",
+    "path": "src/assets/ui-library/signals/row-tally.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "column-tally",
+    "name": "列营位算盘",
+    "category": "signals",
+    "use": "列目标与纵向已占格数",
+    "path": "src/assets/ui-library/signals/column-tally.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "sky-ground-link",
+    "name": "云地投影",
+    "category": "signals",
+    "use": "天空设施与地面关系提示",
+    "path": "src/assets/ui-library/signals/sky-ground-link.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "草土",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "cardinal-neighbours",
+    "name": "正交相邻",
+    "category": "signals",
+    "use": "上下左右相邻地块提示",
+    "path": "src/assets/ui-library/signals/cardinal-neighbours.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "草土",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "lookout-radius",
+    "name": "瞭望塔警戒圈",
+    "category": "signals",
+    "use": "八向间距与瞭望塔规则",
+    "path": "src/assets/ui-library/signals/lookout-radius.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "木材",
+    "theme": "巡林状态"
+  },
+  {
+    "id": "cloud-ceiling",
+    "name": "低云遮挡",
+    "category": "signals",
+    "use": "天空地块被低云遮挡",
+    "path": "src/assets/ui-library/signals/cloud-ceiling.png",
+    "source": "scripts/art-3d/ui-fieldwork/signals.mjs",
+    "width": 256,
+    "height": 256,
+    "display": [
+      48,
+      48
+    ],
+    "material": "金属",
+    "theme": "巡林状态"
+  }
+]

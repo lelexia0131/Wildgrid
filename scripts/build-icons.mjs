@@ -6,7 +6,6 @@ mkdirSync('build', { recursive: true });
 function writeIcon(file, data) {
   if (!existsSync(file) || !readFileSync(file).equals(data)) writeFileSync(file, data);
 }
-writeIcon('build/icon.png', await sharp(svg).resize(512, 512).png().toBuffer());
 writeIcon('public/icon-192.png', await sharp(svg).resize(192, 192).png().toBuffer());
 writeIcon('public/icon-512.png', await sharp(svg).resize(512, 512).png().toBuffer());
 const sizes = [16, 24, 32, 48, 64, 128, 256];

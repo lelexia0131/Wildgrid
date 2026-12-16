@@ -1,7 +1,7 @@
 export type QuantityRange = Readonly<{ min: number; max: number }>;
 export type BudgetItem = QuantityRange & Readonly<{ id: string; area: number }>;
 
-export type GenerationPhase = 'terrain' | 'construction' | 'facility refinement' | 'terrain refinement' | 'logical refinement' | 'logic' | 'witness search' | 'witness refinement' | 'proof';
+type GenerationPhase = 'terrain' | 'construction' | 'facility refinement' | 'terrain refinement' | 'logical refinement' | 'logic' | 'witness search' | 'witness refinement' | 'proof';
 
 // Soft shares coordinate cumulative work; unused time is borrowable. Only the
 // overall deadline is hard. Optional work protects a full logic pass and proof;

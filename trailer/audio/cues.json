@@ -1,0 +1,43 @@
+{
+  "bpm": 100,
+  "beatsPerBar": 4,
+  "bars": 28,
+  "chapters": [
+    [0, "Airship at dawn"],
+    [2.4, "Across the campground"],
+    [4.8, "Read the grid"],
+    [16.8, "By the fire"],
+    [19.2, "Above the clouds"],
+    [28.8, "Wilderness survival"],
+    [36.0, "Local maps"],
+    [43.2, "Draw a campsite"],
+    [50.4, "On the creek"],
+    [52.8, "The completed camp"],
+    [57.6, "Over the mountains"],
+    [62.4, "Wildgrid"]
+  ],
+  "cuts": [2.4, 4.8, 16.8, 19.2, 28.8, 36.0, 43.2, 50.4, 52.8, 57.6, 62.4],
+  "actions": [
+    [6.6, "select", "choose the three-cell camp"],
+    [8.4, "place", "pitch camp"],
+    [9.6, "page", "switch board view"],
+    [11.4, "select", "choose campfire"],
+    [13.2, "place", "light campfire"],
+    [21.0, "page", "move to sky layer"],
+    [22.2, "select", "choose supply airship"],
+    [23.4, "rotate", "rotate airship footprint"],
+    [25.2, "place", "moor above camp"],
+    [25.8, "win", "completion badge appears"],
+    [30.6, "select", "generate a new difficulty 4 survival map"],
+    [31.8, "select", "choose a survival camp"],
+    [33.0, "place", "pitch the survival tent"],
+    [34.2, "save", "save the challenge to local maps"],
+    [37.2, "select", "preview a saved map"],
+    [38.4, "select", "select a second saved map"],
+    [40.2, "page", "open the map in the editor"],
+    [44.4, "select", "choose terrain"],
+    [45.6, "place", "paint terrain"],
+    [46.8, "select", "choose facility"],
+    [48.6, "place", "add facility"]
+  ]
+}

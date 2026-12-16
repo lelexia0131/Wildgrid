@@ -1,9 +1,8 @@
 import { MenuVista, MenuVistaPoster } from '../components/MenuVista';
 import { ArrowLeft, ArrowRight, Check, LockKeyhole } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type TouchEvent } from 'react';
-import { ChapterArtwork } from '../components/ChapterArtwork';
+import { ChapterArtwork, JournalLevelSceneArt } from '../components/ChapterArtwork';
 import { JOURNAL_CHAPTERS, JOURNAL_LEVEL_COVERS, JOURNAL_PALETTES } from '../components/journalArt';
-import { JournalLevelSceneArt } from '../components/JournalLevelSceneArt';
 import { useI18n } from '../../localization/LanguageContext';
 import { levels } from '../../engine';
 import { levelUnlocked } from '../../game-modes/adventure/adventureProgress';

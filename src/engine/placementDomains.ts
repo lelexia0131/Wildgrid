@@ -102,4 +102,4 @@ export function domainsWithClues(base: PlacementGroup[], level: Level): Placemen
   return groups;
 }
 
-export const compatible = (a: Candidate, kind: FacilityKind, b: Candidate) => !(a.mask & b.mask) && !a.forbidden.some(f => f.kind === kind && (f.mask & b.mask));
+export const compatible = (a: Candidate, kind: FacilityKind, b: Pick<Candidate,'mask'>) => !(a.mask & b.mask) && !a.forbidden.some(f => f.kind === kind && (f.mask & b.mask));

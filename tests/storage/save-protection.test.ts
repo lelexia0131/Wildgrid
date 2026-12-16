@@ -13,7 +13,7 @@ test('unreadable and incompatible saves survive attempted adventure, map and rew
     setItem: (key: string, value: string) => values.set(key, value),
   } });
   try {
-    for (const raw of ['{broken', '{"version":2}']) {
+    for (const raw of ['{broken', '{"version":2}', 'false', '0', '""', '']) {
       values.set('wildgrid-save-v1', raw);
       assert.equal(writeSave(readSave()), false);
       assert.equal(values.get('wildgrid-save-v1'), raw);

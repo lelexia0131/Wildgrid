@@ -1,3 +1,8 @@
+.menu-landscape-background { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; background: #f5f2df; pointer-events: none; }
+.menu-landscape-background > img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .84; }
+@media (max-width: 760px) {
+  .menu-landscape-background > img { object-position: 35% center; }
+}
 .survival-page { flex: 1; min-height: 0; overflow-y: auto; width: calc(100% - 32px); max-width: 960px; margin: 0 auto; padding: 12px 4px 28px; font-size: 16px; line-height: 1.6; }
 .survival-heading { display: flex; align-items: center; gap: 24px; margin-bottom: 18px; }
 .survival-heading h1 { margin: 0; font-size: 30px; letter-spacing: 2px; }
@@ -14,8 +19,7 @@
 .survival-xp-track i { display: block; height: 100%; border-radius: inherit; background: #73966b var(--art-xp-base) 0 0 / 100% 100%; transition: width .4s; }
 .survival-difficulties { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
 .survival-difficulty { min-height: 110px; padding: 18px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 2px solid var(--difficulty-border); border-radius: 20px; background: var(--difficulty-bg); box-shadow: 0 5px 0 #8e673f20; transition: transform .15s; color: #593f2b; }
-.survival-difficulty:hover:enabled { transform: translateY(-3px); }
-.survival-difficulty:disabled { opacity: .55; }
+.survival-difficulty:hover { transform: translateY(-3px); }
 .survival-difficulty strong { font-size: 26px; }
 .survival-difficulty span { font-size: 16px; }
 .difficulty-band-0 { --difficulty-bg: #fff3d7; --difficulty-border: #d7b87e; }
@@ -48,7 +52,6 @@
 .is-disabled .disabled-facility-art::after { content: ''; position: absolute; left: 0; top: 48%; width: 100%; height: 3px; border-radius: 2px; background: #c44135; box-shadow: 0 0 0 1px #fff7e8; transform: rotate(-42deg); }
 .survival-notice { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 2px solid #bda77b; border-radius: 14px; background: #fbf0d6; color: #78523c; box-shadow: 0 4px 0 #a48a5d55; font-size: 14px; line-height: 1.5; }
 .survival-notice > span { flex: 1; min-width: 0; }
-.survival-notice > button { flex: none; }
 .survival-notice-region { position: relative; z-index: 1; flex: none; height: 96px; width: min(960px, 100%); margin: 0 auto; padding: 4px 16px 8px; }
 .survival-facilities .survival-notice { position: absolute; z-index: 2; left: 4%; right: 4%; bottom: 3%; padding: 1cqw 2cqw; font-size: clamp(10px, 1.6cqw, 14px); }
 .modal.survival-records { width: min(700px, calc(100% - 24px)); margin: auto; padding: 20px; border: 1px solid #cbd5bc; border-radius: 20px; background: #f7f6e9; }
@@ -63,10 +66,8 @@
 .survival-record-row:disabled { color: #87917c; }
 .record-unfinished { color: #a17e52; }
 .survival-records p { font-size: 16px; margin: 12px 0; }
-.survival-records > div > p { display: flex; flex-direction: column; gap: 6px; margin: 0; border-top: 1px solid #dde2cc; padding-top: 10px; }
 .survival-generation-page { position: relative; isolation: isolate; flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 20px; overflow-y: auto; text-align: center; }
 .generation-background { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.generation-background > .journal-chapter-background { border-radius: 0; opacity: .9; }
 .generation-background::after { content: ''; position: absolute; inset: 0; background: var(--art-generation-vignette) center / 100% 100%; }
 .survival-generation-page h1 { display: flex; align-items: center; justify-content: center; flex: none; width: min(480px, 100%); min-height: 2.5em; font-size: clamp(20px, 5vw, 30px); color: #365d47; line-height: 1.25; text-wrap: balance; }
 .survival-generation-page p { font-size: 16px; color: #71845c; }
@@ -91,18 +92,11 @@
 .survival-modal > p, .survival-modal .win-content p { font-size: 16px; color: #52684c; line-height: 1.7; margin: 12px 0 18px; }
 .survival-modal .primary, .survival-modal .secondary, .survival-modal .text-button { height: auto; min-height: 48px; padding: 12px 16px; font-size: 16px; white-space: normal; }
 .survival-modal .sandbox-modal-actions { flex-wrap: wrap; }
-.survival-operations { display: flex; flex-direction: column; gap: 6px; }
-.survival-tool-row { display: flex; gap: 6px; }
-.survival-tool-row > button { flex: 1; min-width: 0; justify-content: center; }
 .survival-badge > img { width: 100%; height: 100%; display: block; }
 .local-map-card .survival-card-state { white-space: nowrap; overflow-wrap: normal; font-size: 11px; }
 .local-map-edit { font-size: 16px; min-height: 48px; }
 .local-map-card:has(.survival-card-state) { min-height: 92px; }
 .manual-content { font-size: 16px; }
-.manual-survival h4 { font-size: 18px; }
-.manual-survival table { width: 100%; border-collapse: collapse; font-size: 16px; }
-.manual-survival th, .manual-survival td { padding: 10px 8px; text-align: left; border-bottom: 1px solid #dce1ce; }
-@keyframes survival-arrive { from { transform: scale(.7); opacity: .2; } to { transform: scale(1); opacity: 1; } }
 @media (max-width: 760px) {
   .survival-difficulties { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
   .survival-difficulty { min-height: 100px; padding: 14px; }
@@ -167,11 +161,6 @@
 .survival-records p, .survival-error, .survival-modal > p, .survival-modal .win-content p, .local-map-modal p { font-size: 14px; }
 .survival-modal .primary, .survival-modal .secondary, .survival-modal .text-button, .local-map-modal button, .local-map-modal input { font-size: 14px; }
 @media (max-width: 760px) { .sandbox-menu-page, .survival-page { --mode-title-size: 28px; } }
-
-
-.survival-tool-row .wide-operation { gap: 4px; padding-left: 2px; padding-right: 2px; }
-.survival-tool-row:nth-of-type(2) .wide-operation { gap: 1px; }
-.survival-tool-row:nth-of-type(2) svg { width: 12px; height: 12px; }
 @media (min-width: 761px) and (pointer: fine) {
   .survival-game .facility-list, .survival-game .rule-dock, .survival-game .operations, .survival-game .guide-strip { scrollbar-width: none; }
   .survival-game .facility-list::-webkit-scrollbar, .survival-game .rule-dock::-webkit-scrollbar, .survival-game .operations::-webkit-scrollbar, .survival-game .guide-strip::-webkit-scrollbar { display: none; }

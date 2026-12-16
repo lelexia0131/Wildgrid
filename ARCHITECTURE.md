@@ -38,7 +38,7 @@ Wildgrid/
 │   │   ├── localMapSaveCodec.ts        本地地图v1解析、序列化及写前完整性保护
 │   │   ├── localMapStorage.ts          地图持久化协调；业务交给模式模块
 │   │   ├── survivalSaveCodec.ts        求生v1账本、WG1、历史和选择恢复
-│   │   ├── survivalStorage.ts          读最新账本、调用结算并写入
+│   │   ├── survivalStorage.ts          读最新账本、调用结算并写入，独立读写禁用设施偏好
 │   │   └── tutorialStorage.ts          教学偏好、经验迁移、格式恢复与读写
 │   ├── ui/
 │   │   ├── App.tsx                    页面/弹窗/交互协调、教学和完成反馈
@@ -339,7 +339,7 @@ const { placements, result } = getState(session); // 不得原地修改placement
 
 ## 验证与实际限制
 
-`tests/engine/engine-boundaries.test.ts`检查全部src层级、外部依赖、核心私有路径、静态/动态导入、require、Worker URL、UI创建Worker和模块循环。`tests/engine/engine.test.ts`保留命令/历史测试，并用TypeScript预期错误验证嵌套只读契约。`tests/platform/worker-tasks.test.ts`覆盖取消、迟到/重复结果、错误、postMessage失败和逐轮超时/暂停预算。
+`tests/engine/engine-boundaries.test.ts`检查全部src层级、外部依赖、核心私有路径、静态/动态导入、require、Worker URL、UI创建Worker和模块循环。它还从 `src/main.tsx` 遍历依赖，报告无法到达的 TypeScript 模块，类型声明文件除外。`tests/engine/engine.test.ts`保留命令/历史测试，并用TypeScript预期错误验证嵌套只读契约。`tests/platform/worker-tasks.test.ts`覆盖取消、迟到/重复结果、错误、postMessage失败和逐轮超时/暂停预算。
 
 `node --import tsx scripts/check-engine-preservation.ts`使用源码修改前记录的 `tests/fixtures/phase2-engine-baseline.json`，比较45关完整解集、779次规则判定与45个WG1字节摘要。原始哈希保持不变；`level-corrections.json`只允许提交`7a1a02e`确认的第12/14/15关地形修正，当前这三关均要求唯一解，所有参考答案未变。`phase2-solver-solutions.json`在旧提交求解器逐关匹配原哈希后提取完整解集，避免将后续MRV搜索顺序、节点统计、新增branches字段及对象键顺序当作游戏规则合同。校验时将三关地形还原到历史值检查原始合同，并单独检查当前修正后的唯一性。
 

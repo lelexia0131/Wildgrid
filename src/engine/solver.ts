@@ -1,4 +1,4 @@
-import { placementDomains, compatible } from './placementDomains';
+import { boardCells, placementDomains, compatible } from './placementDomains';
 import type { Candidate, PlacementGroup } from './placementDomains';
 import { CAMP_REQUIREMENTS, evaluate } from './placementRules';
 import { offsets, solverBoard } from './boardGeometry';
@@ -10,7 +10,7 @@ export type SolverResult = { count: number; solutions: Placement[][]; terrain: n
 // One domain per kind + shape. Increasing placement indices remove ID permutations.
 export function solveLevel(level: Level, limit = 2, budget: { deadline?: number; maxNodes?: number } = {}, prepared?: PlacementGroup[]): SolverResult {
   const { size: n, rows: rowTargets, cols: colTargets } = solverBoard(level);
-  const board = Array.from({ length: n * n }, (_, i) => ({ r: Math.floor(i / n), c: i % n }));
+  const board = boardCells(n);
   const original = prepared ?? placementDomains(level);
   // Basic deductions are necessary conditions, independent of any reference
   // answer. Reuse them before exhaustive search when no reduced domains were

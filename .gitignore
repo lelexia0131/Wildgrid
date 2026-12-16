@@ -11,6 +11,7 @@ release/
 server/data/
 server/node/
 *.apk
+/Wildgrid_Demo*.mp4
 android/.gradle/
 android/build/
 android/app/build/

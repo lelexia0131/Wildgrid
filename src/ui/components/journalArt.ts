@@ -23,7 +23,7 @@ export const JOURNAL_PALETTES = {
 } as const;
 
 type ArtKind = FacilityKind | TerrainKind;
-export type JournalLevelCover = {
+type JournalLevelCover = {
   theme: string;
   main: ArtKind;
   subjects: FacilityKind[];
@@ -82,7 +82,7 @@ export const JOURNAL_LEVEL_COVERS: JournalLevelCover[] = [
 ];
 
 type CloudseaProp = readonly [FacilityKind | 'anchor', number, number, number, number?];
-export type CloudseaScene = {
+type CloudseaScene = {
   composition: string; palette: 'fog' | 'gold' | 'mint'; sun: readonly [number, number, number];
   ridge: string; land: string; water?: string; trail?: string; props: readonly CloudseaProp[];
   trees: readonly (readonly [number, number, number])[]; frame: 'grass' | 'pine' | 'rock';

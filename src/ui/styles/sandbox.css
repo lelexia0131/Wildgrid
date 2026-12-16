@@ -109,7 +109,6 @@
 .sandbox-editor-tools .terrain-tools .art { width: 26px; height: 25px; }
 .sandbox-editor-tools .operations { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .sandbox-check-result { padding: 12px; margin: 15px 0; background: #edf1e1; border: 1px solid #d6e1c6; border-radius: 11px; color: #648154; font-size: 12px; line-height: 1.8; }
-.sandbox-check-result.failed { background: #f1e9d9; border-color: #e2d2b8; color: #a87957; }
 .sandbox-modal-actions { display: flex; gap: 12px; align-items: center; margin-top: 20px; }
 .sandbox-modal-actions button { flex: 1; min-width: 0; padding: 0 15px; gap: 9px; font-size: 12px; }
 .map-code textarea { min-height: 135px; font-size: 11px; margin-top: 14px; }
@@ -224,7 +223,6 @@
   .sandbox-editor-tools .facility-info strong { font-size: 9px; }
   .sandbox-editor-tools .rule-dock { grid-column: 2; grid-row: 3; flex-basis: auto; margin: 0; padding: 4px; font-size: 9px; }
   .sandbox-editor-tools .operations { padding: 3px 4px; gap: 2px 6px; }
-  .sandbox-editor-tools .operations .wide-operation { min-height: 34px; padding: 4px 2px; font-size: 10px; gap: 5px; }
 }
 @media (pointer: coarse) and (max-height: 500px) and (min-width: 601px) {
   .game-page:has(.sandbox-editor-tools) .game-heading .status-pill { display: none; }

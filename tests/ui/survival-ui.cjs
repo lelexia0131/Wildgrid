@@ -1,24 +1,18 @@
-const { app, BrowserWindow, net, protocol } = require('electron');
+const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const { mkdirSync, readFileSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
-const { pathToFileURL } = require('node:url');
+const { registerGameScheme, serveGameFiles } = require('../support/game-protocol.cjs');
 
 const root = path.resolve(__dirname, '../..'), output = path.join(root, '.desktop-smoke', 'survival');
 mkdirSync(output, { recursive: true });
 app.disableHardwareAcceleration();
 app.setPath('userData', path.join(output, `profile-${process.pid}`));
-protocol.registerSchemesAsPrivileged([{ scheme: 'wildgrid', privileges: { standard: true, secure: true, supportFetchAPI: true } }]);
+registerGameScheme();
 const deadline = setTimeout(() => { console.error('Survival UI check timed out'); app.exit(1); }, 90000);
 
 app.whenReady().then(async () => {
-  const dist = path.join(root, 'dist');
-  protocol.handle('wildgrid', request => {
-    const url = new URL(request.url), file = path.resolve(dist, `.${decodeURIComponent(url.pathname)}`);
-    const relative = path.relative(dist, file);
-    if (url.hostname !== 'game' || relative.startsWith('..') || path.isAbsolute(relative)) return new Response('Not found', { status: 404 });
-    return net.fetch(pathToFileURL(file).toString());
-  });
+  serveGameFiles();
   const win = new BrowserWindow({ width: 390, height: 844, show: false, webPreferences: { contextIsolation: true, backgroundThrottling: false, offscreen: true } });
   const js = code => win.webContents.executeJavaScript(code);
   const settle = () => new Promise(resolve => setTimeout(resolve, 70));

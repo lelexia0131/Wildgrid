@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="300" viewBox="0 0 144 100">
+<title>绳结结饰</title>
+<defs><linearGradient id="amberwood" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ffe0a0"/><stop offset="0.16" stop-color="#e8b573"/><stop offset="0.5" stop-color="#ca9659"/><stop offset="0.82" stop-color="#b47d47"/><stop offset="1" stop-color="#805438"/></linearGradient></defs>
+<g id="artwork">
+<path d="M13 67Q47 56 67 33Q87 18 97 35Q107 58 82 66Q62 71 57 56Q51 38 65 33Q81 26 90 49Q101 70 133 67" fill="none" stroke="#6c5139" stroke-width="10" stroke-linejoin="round" stroke-linecap="round" /><path d="M13 65Q47 54 67 31Q87 16 97 33Q107 56 82 64Q62 69 57 54Q51 36 65 31Q81 24 90 47Q101 68 133 65" fill="none" stroke="url(#amberwood)" stroke-width="7.4" stroke-linejoin="round" stroke-linecap="round" /><path d="M15 64Q48 53 68 30Q86 18 96 33M59 51Q53 36 66 31Q80 26 88 47" fill="none" stroke="#f8deb0" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

@@ -4,9 +4,8 @@ import { art } from '../../assets/art';
 import { SurvivalNotice } from './SurvivalNotice';
 import { FacilityArt } from './Art';
 import { useI18n } from '../../localization/LanguageContext';
-import { facilityNames, shapeNames } from '../../engine';
-import { facilityKey, SURVIVAL_FACILITIES, facilityRestrictionError } from '../../game-modes/survival/survivalFacilities';
-import { readDisabledFacilities, writeDisabledFacilities } from '../../save-system/survivalFacilityStorage';
+import { facilityLibrary, facilityNames, facilityRestrictionError, shapeNames } from '../../engine';
+import { readDisabledFacilities, writeDisabledFacilities } from '../../save-system/survivalStorage';
 
 export function SurvivalFacilityDialog({ onClose }: { onClose: () => void }) {
   const { t, localize, language } = useI18n();
@@ -25,8 +24,8 @@ export function SurvivalFacilityDialog({ onClose }: { onClose: () => void }) {
     <img className="survival-facility-frame" src={art.survivalFacilities} width={1448} height={1086} alt="" aria-hidden="true"/>
     <button className="modal-close icon-button" data-sound="close" aria-label={t('关闭')} onClick={onClose}><X size={24}/></button>
     <h2 id="disabled-title">{t('禁用设施')}</h2>
-    <div className="survival-facility-grid">{SURVIVAL_FACILITIES.map(piece => {
-      const id = facilityKey(piece), banned = disabled.includes(id);
+    <div className="survival-facility-grid">{facilityLibrary.map(piece => {
+      const { id } = piece, banned = disabled.includes(id);
       return <button key={id} aria-pressed={banned} aria-label={`${piece.kind === 'camp' ? localize(shapeNames[piece.shape]) : ''}${localize(facilityNames[piece.kind])} · ${banned ? t('已禁用') : t('允许出现')}`} className={banned ? 'is-disabled' : ''} onClick={() => update(banned ? disabled.filter(key => key !== id) : [...disabled, id])}>
         <span className="disabled-facility-art"><FacilityArt kind={piece.kind} shape={piece.shape}/></span><strong>{piece.kind === 'camp' ? localize(`营地（${shapeNames[piece.shape]}）`) : piece.kind === 'cabin' && language === 'en' ? t('木屋') : piece.kind === 'tower' && language === 'en' ? t('瞭望') : piece.kind === 'powerTower' && language === 'en' ? t('输电塔') : localize(facilityNames[piece.kind])}</strong></button>;
     })}<button className="survival-facility-reset" onClick={() => update([])}><RotateCcw aria-hidden="true"/><strong>{t('恢复默认')}</strong></button></div>

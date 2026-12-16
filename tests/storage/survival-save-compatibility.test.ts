@@ -63,6 +63,10 @@ test('invalid versions, damaged maps and invalid progress still block writes and
   const unknownTerrain = JSON.parse(Buffer.from(legacy.code.slice(4), 'base64url').toString());
   unknownTerrain.t[0][0] = 'unknown';
   for (const invalid of [
+    { ...raw, records: [{ id: 'abandoned', difficulty: 99, seed: 3 }] },
+    { ...raw, records: [{ id: 'abandoned', difficulty: 1, seed: 3, code: 'WG1:broken' }] },
+    { ...raw, records: [{ id: 'abandoned', difficulty: 1, seed: 3, code: legacy.code, placements: [{ id: 'missing' }] }] },
+    { ...raw, progress: { ...raw.progress, past: { damaged: true } } },
     { ...raw, challenge: { ...raw.challenge, code: 'WG1:' + Buffer.from(JSON.stringify(unknownTerrain)).toString('base64url') } },
     { ...raw, version: 2 },
     { ...raw, challenge: { ...raw.challenge, code: 'WG1:broken' } },

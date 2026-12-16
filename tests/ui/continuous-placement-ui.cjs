@@ -25,6 +25,7 @@ app.whenReady().then(async () => {
   contents.on('console-message', event => { if (event.level === 'error') errors.push(event.message); });
   const js = code => contents.executeJavaScript(code, true);
   const settle = () => new Promise(resolve => setTimeout(resolve, 60));
+  let webgl;
   let touch = false;
   async function click(selector, text) {
     const element = text ? `Array.from(document.querySelectorAll(${JSON.stringify(selector)})).find(el => el.textContent.trim() === ${JSON.stringify(text)})` : `document.querySelector(${JSON.stringify(selector)})`;
@@ -38,7 +39,17 @@ app.whenReady().then(async () => {
     }
     await settle();
   }
-  async function load() { await win.loadFile(path.join(root, 'dist', 'index.html')); await settle(); }
+  async function load() {
+    await win.loadFile(path.join(root, 'dist', 'index.html'));
+    webgl ??= await js(`(() => {
+      const context = document.createElement('canvas').getContext('webgl2');
+      context?.getExtension('WEBGL_lose_context')?.loseContext();
+      return !!context;
+    })()`);
+    // A reload revokes the previous document's blob URLs. Let its menu finish decoding textures first.
+    const home = webgl ? '.menu-vista[data-view="home"][data-ready="true"]' : '.menu-vista[data-view="home"]';
+    while (!await js(`!!document.querySelector(${JSON.stringify(home)})`)) await settle();
+  }
   async function prepare(continuousPlacement) {
     const settings = { music: .35, effects: .65, muted: false, facilityTips: true };
     if (continuousPlacement !== undefined) settings.continuousPlacement = continuousPlacement;

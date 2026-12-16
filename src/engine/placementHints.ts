@@ -17,7 +17,7 @@ export function placementHints(level: Level, placements: readonly Placement[], p
     const { issues } = evaluate(level, [...placements, candidate]);
     const addsError = Object.entries(issues).some(([id, issue]) => issue.status === 'INVALID' &&
       (baseline[id]?.status !== 'INVALID' || issue.reasons.some(reason => !baseline[id].reasons.includes(reason))));
-    hints[cellKey] = addsError || issues[piece.id].status === 'INVALID' ? 'INVALID' : issues[piece.id].status;
+    hints[cellKey] = addsError ? 'INVALID' : issues[piece.id].status;
   }
   return hints;
 }

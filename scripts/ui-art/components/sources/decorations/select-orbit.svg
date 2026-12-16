@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 128 128">
+<title>选中流光弧</title>
+<defs><linearGradient id="cream" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#fffce8"/><stop offset="0.16" stop-color="#ffeecc"/><stop offset="0.5" stop-color="#efd6a4"/><stop offset="0.82" stop-color="#d8b581"/><stop offset="1" stop-color="#a9835e"/></linearGradient></defs>
+<g id="artwork">
+<path d="M19 69A46 46 0 0 1 75 18m35 41a46 46 0 0 1-57 50" fill="none" stroke="#9ed9ba" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" opacity=".3"/><path d="M21 62A43 43 0 0 1 69 20m39 47a43 43 0 0 1-39 39" fill="none" stroke="#a9e8cd" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" /><g transform="translate(28 38) rotate(0) scale(0.6666666666666666)"><path d="M0-12Q1-2 10 0Q1 2 0 13Q-1 2-10 0Q-1-2 0-12Z" fill="url(#cream)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g><g transform="translate(101 88) rotate(0) scale(0.4166666666666667)"><path d="M0-12Q1-2 10 0Q1 2 0 13Q-1 2-10 0Q-1-2 0-12Z" fill="url(#cream)" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /></g>
+</g>
+</svg>

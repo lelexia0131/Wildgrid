@@ -38,10 +38,11 @@ test('chapter arrows follow the data order, with correct boundaries and real SVG
 test('the diary and every chapter start with their matching landscape and portrait 3D posters', () => {
   for (const chapter of [null, 0, 1, 2, 3]) {
     const shot = chapter === null ? 'diary' : `chapter-${chapter}`;
+    const poster = chapter === 0 ? 'chapter-0-survey' : shot;
     const markup = render(chapter);
     assert.ok(markup.includes(`data-shot="${shot}"`));
-    assert.match(markup, new RegExp(`<img[^>]*src="[^"]*/vistas/${shot}\\.webp"`));
-    assert.match(markup, new RegExp(`<source[^>]*media="\\(orientation: portrait\\)"[^>]*srcSet="[^"]*/vistas/${shot}-portrait\\.webp"`, 'i'));
+    assert.match(markup, new RegExp(`<img[^>]*src="[^"]*/vistas/${poster}\\.webp"`));
+    assert.match(markup, new RegExp(`<source[^>]*media="\\(orientation: portrait\\)"[^>]*srcSet="[^"]*/vistas/${poster}-portrait\\.webp"`, 'i'));
     assert.doesNotMatch(markup, /journal-chapter-background|camp-diary\.webp/);
   }
 });

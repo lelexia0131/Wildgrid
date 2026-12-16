@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 128 128">
+<title>林务局火漆</title>
+<defs><linearGradient id="clay" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ffe2a6"/><stop offset="0.16" stop-color="#eea279"/><stop offset="0.5" stop-color="#c97556"/><stop offset="0.82" stop-color="#a75443"/><stop offset="1" stop-color="#794335"/></linearGradient></defs>
+<g id="artwork">
+<g transform="translate(0 4)"><path d="M24 54Q18 42 31 37Q28 23 43 26Q53 17 62 23Q77 14 85 26Q100 24 100 39Q112 48 104 59Q112 73 100 81Q96 97 82 93Q68 104 58 96Q42 105 34 91Q19 90 24 77Q14 65 24 54Z" fill="#79644a" stroke="#574b3d" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" /></g><path d="M24 54Q18 42 31 37Q28 23 43 26Q53 17 62 23Q77 14 85 26Q100 24 100 39Q112 48 104 59Q112 73 100 81Q96 97 82 93Q68 104 58 96Q42 105 34 91Q19 90 24 77Q14 65 24 54Z" fill="url(#clay)" stroke="#574b3d" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" /><ellipse cx="64" cy="60" rx="31" ry="31" fill="url(#clay)" stroke="#a26049" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><ellipse cx="64" cy="60" rx="26" ry="26" fill="none" stroke="#f2ae81" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M63 39 74 55 69 55 79 69 67 67 67 76 60 76 60 67 49 69 57 55 53 55Z" fill="#b66b50" stroke="#f3b184" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

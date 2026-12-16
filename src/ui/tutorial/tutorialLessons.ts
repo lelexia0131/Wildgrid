@@ -4,7 +4,7 @@ import { BASIC_LESSONS } from '../../save-system/tutorialStorage';
 import type { BasicLesson, TutorialState } from '../../save-system/tutorialStorage';
 
 export type TutorialEvent = {
-  type: 'pageOpened' | 'modeEntered' | 'switchView' | 'select' | 'place' | 'rotate' | 'undo' | 'redo' | 'pickup' | 'closeHint' | 'complete';
+  type: 'switchView' | 'select' | 'place' | 'rotate' | 'undo' | 'redo' | 'pickup' | 'closeHint';
   kind?: FacilityKind; pieceId?: string; value?: string;
   r?: number; c?: number; rotation?: number;
 };

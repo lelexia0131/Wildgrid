@@ -9,6 +9,8 @@ const coverOnly=process.argv.includes('--cover')||portraitOnly;
 if(!coverOnly)await prepareTexturesAndModels();
 async function prepareTexturesAndModels(){
   await import('./build-models.mjs');
+  await import('./build-environment.mjs');
+  await import('./highland-station/build.mjs');
   await import('./build-rocks.mjs');
   await import('./build-highlands.mjs');
   await import('./build-field-stations.mjs');

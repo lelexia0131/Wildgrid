@@ -45,16 +45,25 @@ export function campConnections(kind: FacilityKind, cells: readonly Cell[], boar
     return [];
   });
 }
-export function placementBlock(level: Level, placements: readonly Placement[], candidate: Placement): string | null {
+type Block = { code: 'unknown' | 'bounds' | 'terrain' | 'overlap'; message: string; otherId?: string };
+export function placementObstruction(level: Level, placements: readonly Placement[], candidate: Placement): Block | null {
   const piece = level.pieces.find(p => p.id === candidate.id);
-  if (!piece) return '未知设施';
-  if (facilityLayer(piece.kind) === 'sky' && !level.sky) return '空中设施只能放在天空棋盘';
+  if (!piece) return { code: 'unknown', message: '未知设施' };
+  const layer = facilityLayer(piece.kind);
+  if (layer === 'sky' && !level.sky) return { code: 'terrain', message: '空中设施只能放在天空棋盘' };
   const cells = occupied(piece, candidate);
-  if (cells.some(p => p.r < 0 || p.c < 0 || p.r >= level.size || p.c >= level.size)) return '这里放不下，试试旋转方向';
-  if (cells.some(p => fixedCells(level, facilityLayer(piece.kind)).some(t => key(p) === key(t)))) return '固定地形上不能放置设施';
-  const used = placements.filter(p => p.id !== candidate.id && facilityLayer(level.pieces.find(item => item.id === p.id)!.kind) === facilityLayer(piece.kind)).flatMap(p => occupied(level.pieces.find(item => item.id === p.id)!, p));
-  if (cells.some(p => used.some(t => key(p) === key(t)))) return '设施不能重叠';
+  if (cells.some(p => p.r < 0 || p.c < 0 || p.r >= level.size || p.c >= level.size)) return { code: 'bounds', message: '这里放不下，试试旋转方向' };
+  const overlaps = (other: readonly Cell[]) => cells.some(p => other.some(q => p.r === q.r && p.c === q.c));
+  if (overlaps(fixedCells(level, layer))) return { code: 'terrain', message: '固定地形上不能放置设施' };
+  for (const at of placements) {
+    if (at.id === candidate.id) continue;
+    const other = level.pieces.find(item => item.id === at.id);
+    if (other && facilityLayer(other.kind) === layer && overlaps(occupied(other, at))) return { code: 'overlap', otherId: at.id, message: '设施不能重叠' };
+  }
   return null;
+}
+export function placementBlock(level: Level, placements: readonly Placement[], candidate: Placement): string | null {
+  return placementObstruction(level, placements, candidate)?.message ?? null;
 }
 export function evaluate(level: Level, placements: readonly Placement[], options: { staticOnly?: boolean } = {}) {
   const rows = Array<number>(level.size).fill(0), cols = Array<number>(level.size).fill(0);

@@ -36,7 +36,8 @@ export function facilityParts(obj:ModelInstance):ModelInstance[] {
 
 // A union of rounded basins and connecting channels. Both banks sample this same field,
 // including where a lake crosses a cell boundary or reaches the edge of the board.
-export function landscape(level: Level, layer: BoardLayer, quality: Quality, surround=false) {
+export function landscape(level: Level, layer: BoardLayer, quality: Quality, exterior:boolean|'board'=false) {
+  const surround=Boolean(exterior);
   const size = level.size, sky = layer === 'sky';
   const terrain = new Map(level.terrain.map(t => [t.r * size + t.c, t.kind]));
   const kind = (r: number, c: number) => !sky && r >= 0 && c >= 0 && r < size && c < size ? terrain.get(r * size + c) : undefined;
@@ -359,6 +360,63 @@ export function landscape(level: Level, layer: BoardLayer, quality: Quality, sur
         placed=true;break;
       }
       if(placed)break;
+    }
+  }
+  if(exterior==='board' && !sky && quality!=='low'){
+    // Replace a few existing verge plants. Wet rushes, flowering banks and forest litter
+    // have different roots and footprints; keep the path and the playable cells clear.
+    const used=new Set<string>();
+    const variants:Record<string,string>={
+      fern:'env_fern',fallen_log:'env_moss_log',meadow_1:'env_daisies',mushrooms:'env_toadstools',
+    };
+    for(const obj of scenery){
+      const id=obj.model;
+      if(id!=='reeds'&&!variants[id])continue;
+      const d=distanceOutside(obj.x,obj.z);
+      if(d<.65||d>4.5||(id==='meadow_1'&&d>2))continue;
+      const bank=shore(obj.x,obj.z);
+      const model=id==='reeds'?(bank>.12?'env_iris':'env_reeds'):variants[id];
+      if(used.has(model)||(id==='reeds'&&(bank<-.16||bank>.50)))continue;
+      const radius=id==='fallen_log'?.63:.39;
+      const scale=id==='fallen_log'?.68:(id==='mushrooms'||id==='meadow_1')?1:.72;
+      if((path?.sample(obj.x,obj.z)?.distance??Infinity)<.38+radius)continue;
+      if(path?.marker && Math.hypot(obj.x-path.marker.x,obj.z-path.marker.z)<.25+radius)continue;
+      if(id!=='reeds' && bank<radius)continue;
+      if(id==='fallen_log'){
+        const dx=.56*Math.cos(obj.angle??0),dz=-.56*Math.sin(obj.angle??0);
+        if(Math.abs(height(obj.x+dx,obj.z+dz)-height(obj.x-dx,obj.z-dz))>.09)continue;
+      }
+      obj.model=model;obj.scale=scale;obj.y=height(obj.x,obj.z)-.014;used.add(model);
+    }
+    if(path && (country.form==='grove'||country.form==='meadow')){
+      const litter=(model:string)=>/^(meadow_|pebble_|fern|bluebells|env_(fern|daisies|toadstools)|mushrooms)/.test(model);
+      function fits(x:number,z:number,radius:number){
+        if(distanceOutside(x,z)<radius+.2 || shore(x,z)<radius+.14 || (path?.sample(x,z)?.distance??Infinity)<radius+.38)return false;
+        const floors=[height(x,z)];
+        for(let i=0;i<8;i++)floors.push(height(x+radius*Math.cos(i*Math.PI/4),z+radius*Math.sin(i*Math.PI/4)));
+        if(Math.max(...floors)-Math.min(...floors)>.075)return false;
+        return !scenery.some(o=>!litter(o.model)&&Math.hypot(x-o.x,z-o.z)<radius+.82*(o.scale??1));
+      }
+      // Face the service window into the clearing and keep the cargo beside the counter.
+      // Try the wooded back verge first so the roof leaves the initial board view open.
+      findStop: for(const [dx,dz] of [[0,-1],[-1,0],[1,0],[0,1]]){
+        for(const along of [-.22,.22,0,-.39,.39]){
+          const sx=size/2+dx*(size/2+1.58)+dz*size*along,sz=size/2+dz*(size/2+1.58)-dx*size*along;
+          const bx=sx-dx*.85+dz*.31,bz=sz-dz*.85-dx*.31;
+          if(!fits(sx,sz,.94)||!fits(bx,bz,.32))continue;
+          const wx=sx-dx*.82-dz*.39,wz=sz-dz*.82+dx*.39,waterStop=fits(wx,wz,.30);
+          for(let j=scenery.length-1;j>=0;j--){
+            const o=scenery[j];
+            if(litter(o.model)&&(Math.hypot(o.x-sx,o.z-sz)<1.0||Math.hypot(o.x-bx,o.z-bz)<.42||
+              (waterStop&&Math.hypot(o.x-wx,o.z-wz)<.40)))scenery.splice(j,1);
+          }
+          const angle=Math.atan2(-dx,-dz);
+          scenery.push({model:'env_supply_shed',x:sx,z:sz,y:height(sx,sz)-.018,angle,scale:.72},
+            {model:'env_provision_stack',x:bx,z:bz,y:height(bx,bz)-.012,angle:angle+.12,scale:.61});
+          if(waterStop)scenery.push({model:'env_water_barrels',x:wx,z:wz,y:height(wx,wz)-.016,angle:angle-.22,scale:.60});
+          break findStop;
+        }
+      }
     }
   }
   return { size, sky, seed, objects:scenery, shore, height, groundCover, waterLevel, waterCell, waterDepth, country, path, surround, hasWater:basins.length>0||springs.length>0 };

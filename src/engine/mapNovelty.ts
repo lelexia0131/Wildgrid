@@ -9,7 +9,10 @@ const kinds = ['camp', 'fire', 'tower', 'picnic', 'cabin', 'foodTruck', 'powerTo
 const shapes = ['single', 'domino', 'long', 'el'];
 export function mapFeatures(draft: SandboxDraft, difficulty: number): MapFeatures {
   const { level, placements } = draft, n = level.size;
-  const entries = placements.map(at => ({ piece: level.pieces.find(p => p.id === at.id)!, cells: occupied(level.pieces.find(p => p.id === at.id)!, at) }));
+  const entries = placements.map(at => {
+    const piece = level.pieces.find(p => p.id === at.id)!;
+    return { piece, cells: occupied(piece, at) };
+  });
   const board = Array.from({ length: n * n }, (_, i) => ({ r: Math.floor(i / n), c: i % n }));
   const blocked = [...level.terrain, ...entries.flatMap(e => e.cells)];
   const links = kinds.map(kind => entries.filter(e => e.piece.kind === kind).reduce((sum, e) => sum + entries.filter(other => {

@@ -1,5 +1,5 @@
 import type { Settings } from '../../engine';
-export type Sound = 'place' | 'pickup' | 'rotate' | 'win' | 'click' | 'select' | 'close' | 'page' | 'confirm' | 'success' | 'error';
+type Sound = 'place' | 'pickup' | 'rotate' | 'win' | 'click' | 'select' | 'close' | 'page' | 'confirm' | 'success' | 'error';
 // Bundled Camp Evening recording; interaction effects are synthesized locally.
 const musicUrl = new URL('../../assets/audio/camp-evening.mp3', import.meta.url).href;
 const musicGap = 3;
@@ -113,13 +113,14 @@ export class WildernessAudio {
         const hidden = document.hidden;
         if (hidden) { if (ctx.state !== 'suspended') await ctx.suspend(); }
         else if (ctx.state !== 'running') await ctx.resume();
-        if (hidden !== document.hidden) continue;
+        if (this.ctx !== ctx || hidden !== document.hidden) continue;
         this.syncMusic();
         break;
       }
-    })().catch(() => { /* A later user gesture can retry browser audio unlock. */ }).finally(() => {
+    })().catch(() => { /* A later user gesture can retry browser audio unlock. */ }).finally(async () => {
+      if (this.ctx !== ctx) return;
       this.syncing = undefined;
-      if (this.ctx === ctx && visibilityVersion !== this.visibilityVersion) return this.syncContext();
+      if (visibilityVersion !== this.visibilityVersion) await this.syncContext();
     });
     return this.syncing;
   }
@@ -201,6 +202,7 @@ export class WildernessAudio {
     this.stopMusic(); document.removeEventListener('visibilitychange', this.onVisibility);
     if (this.ctx) { this.stopVoices(this.effectVoices); void this.ctx.close(); }
     this.ctx = undefined; this.music = undefined; this.effects = undefined; this.paper = undefined;
+    this.syncing = undefined;
     this.musicBuffer = undefined; this.musicLoading = undefined; this.musicOffset = 0;
     this.lastUiSound = undefined; this.lastUiEffect = -Infinity; this.effectTimes = [];
   }

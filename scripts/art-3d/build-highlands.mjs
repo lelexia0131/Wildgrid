@@ -1,6 +1,6 @@
 import { writeFile } from 'node:fs/promises';
 import { Color, Float32BufferAttribute, Scene } from 'three';
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { exportGlb } from './export-glb.mjs';
 import { bake, ball, beam, faces, tau } from './geometry.mjs';
 
 // Broad interlocking boughs and tilted rock planes read at the scale of a hillside.
@@ -87,8 +87,4 @@ scene.add(bake('alpine_crag',g=>{
   }
 }));
 
-globalThis.FileReader=class {
-  async readAsArrayBuffer(blob){this.result=await blob.arrayBuffer();this.onloadend?.();}
-};
-const binary=await new GLTFExporter().parseAsync(scene,{binary:true});
-await writeFile(new URL('../../src/assets/3d/highlands.glb',import.meta.url),new Uint8Array(binary));
+await writeFile(new URL('../../src/assets/3d/highlands.glb',import.meta.url),await exportGlb(scene));

@@ -1,0 +1,314 @@
+[
+  {
+    "file": "flute-72.wav",
+    "instrument": "flute",
+    "root": 72,
+    "upstream": "Woodwinds/Flute/susvib/LDFlute_susvib_C4_v1_1.wav",
+    "git_blob": "7be22f8b86e5dc405a10f51dd71d44712d23c9aa",
+    "sha256": "14565fa701addbf41c3864bc332ad9930af1e9c789a4ae436dd1db58e7049fb7"
+  },
+  {
+    "file": "flute-76.wav",
+    "instrument": "flute",
+    "root": 76,
+    "upstream": "Woodwinds/Flute/susvib/LDFlute_susvib_E4_v1_1.wav",
+    "git_blob": "19c052eab97d1e823fd7d8344c05d94dc7dd4733",
+    "sha256": "61fee7f6bb1857dd793e9d3a790b26229bbc72689fbeea8c5852a6df37759bda"
+  },
+  {
+    "file": "flute-81.wav",
+    "instrument": "flute",
+    "root": 81,
+    "upstream": "Woodwinds/Flute/susvib/LDFlute_susvib_A4_v1_1.wav",
+    "git_blob": "1202232193c565a79618a1696913714e9fe1ad20",
+    "sha256": "566d72419319a253559d190beba0e7f0075ae292d4310b5f52e98fd26b7f83d4"
+  },
+  {
+    "file": "clar-62.wav",
+    "instrument": "clar",
+    "root": 62,
+    "upstream": "Woodwinds/Clarinet/susLong/DCClar_susLong_D3_v2_rr1_sum.wav",
+    "git_blob": "dfffae60b3793d9687b2cb2c9b3850f593c723c6",
+    "sha256": "7001c1f48be226fbd66ddbc36836255c91b327adf5ac4cbd87a6f4dbccf23e17"
+  },
+  {
+    "file": "clar-70.wav",
+    "instrument": "clar",
+    "root": 70,
+    "upstream": "Woodwinds/Clarinet/susLong/DCClar_susLong_A#3_v2_rr1_sum.wav",
+    "git_blob": "c80415402c31b050eb51796e17fba541a24a57a0",
+    "sha256": "0e2f71a32b8e2c55ac401f1ed47436ed06a0c8ab29423c78306faddc1cfda5a2"
+  },
+  {
+    "file": "clar-74.wav",
+    "instrument": "clar",
+    "root": 74,
+    "upstream": "Woodwinds/Clarinet/susLong/DCClar_susLong_D4_v2_rr1_sum.wav",
+    "git_blob": "9efaf747591d3c39b7b6e87a077963a1ac71ae45",
+    "sha256": "6c89c3d1753f351b01940ac99abbe4b4944dc8ae9a186e11a223eab788b272df"
+  },
+  {
+    "file": "violin-69.wav",
+    "instrument": "violin",
+    "root": 69,
+    "upstream": "Strings/Violin Section/susVib/VlnEns_susVib_A3_v2.wav",
+    "git_blob": "401653718e521b65712da594a53d22184f4a207a",
+    "sha256": "ffc77dafa7f1f5719cbd6771c1500eb52e72ee30914272750257cee6e8af2aff"
+  },
+  {
+    "file": "violin-72.wav",
+    "instrument": "violin",
+    "root": 72,
+    "upstream": "Strings/Violin Section/susVib/VlnEns_susVib_C4_v2.wav",
+    "git_blob": "1c8e05059b270f870342a03e19b93882d6dd1e1b",
+    "sha256": "f9fc64a795166df3d6a4eb81ccebc344568fd7bd99234fd78c21c9c14c874e8d"
+  },
+  {
+    "file": "violin-76.wav",
+    "instrument": "violin",
+    "root": 76,
+    "upstream": "Strings/Violin Section/susVib/VlnEns_susVib_E4_v2.wav",
+    "git_blob": "2c33cc296b9b3654fd08fc9e9887042eabee738d",
+    "sha256": "7c8e3e54f34aa9b6e636d1385bb620e47f3d1f12e29d306c392bf03efdb3b696"
+  },
+  {
+    "file": "violin-83.wav",
+    "instrument": "violin",
+    "root": 83,
+    "upstream": "Strings/Violin Section/susVib/VlnEns_susVib_B4_v2.wav",
+    "git_blob": "598c11bd6fb25e33c599836428e03336ad5a5031",
+    "sha256": "54bc9fcd67583dc3ee5d71c2dde71a7b26c55abe3c4ce7cde657e5782e6750e1"
+  },
+  {
+    "file": "cello-50.wav",
+    "instrument": "cello",
+    "root": 50,
+    "upstream": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+    "git_blob": "8076f809d4f6a8057f3835e12d22751a25e39252",
+    "sha256": "451c7c6797a1ebb444eed5e438bcd843d42daffb5e64639d408b0fcb2d0c3665"
+  },
+  {
+    "file": "cello-53.wav",
+    "instrument": "cello",
+    "root": 53,
+    "upstream": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+    "git_blob": "78f52c49ddc8a357657d92b05cd89f15beb6c717",
+    "sha256": "023ef0b6ee88b133130a94d5d5743ebbfa5f3093e446bfa0f4e1c72451d0a1d3"
+  },
+  {
+    "file": "cello-60.wav",
+    "instrument": "cello",
+    "root": 60,
+    "upstream": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+    "git_blob": "73ccb5dc2cc2a07926a1c41aa3c5621b19f420bf",
+    "sha256": "3900b2b6b8438887e062c45b1b7d827cf611c48d456a0c7b4e482c29fe01a144"
+  },
+  {
+    "file": "viola-62.wav",
+    "instrument": "viola",
+    "root": 62,
+    "upstream": "Strings/Viola Section/spic/Violas_spic_D3_v1_rr1.wav",
+    "git_blob": "c805f017e5c979e5c75deac8395f7ec02c02afc4",
+    "sha256": "c03d55a41ca81ef3b421483b86c2a12728e04b642adba4fc1dcd1d90ea02d016"
+  },
+  {
+    "file": "viola-69.wav",
+    "instrument": "viola",
+    "root": 69,
+    "upstream": "Strings/Viola Section/spic/Violas_spic_A3_v1_rr1.wav",
+    "git_blob": "7e0fe9260ccaa6dc22332ff4b1e7ec376ac13a47",
+    "sha256": "481ce514cda164ca2eec812deae700e27779542e4b51cd6f1331841c5072f064"
+  },
+  {
+    "file": "viola-72.wav",
+    "instrument": "viola",
+    "root": 72,
+    "upstream": "Strings/Viola Section/spic/Violas_spic_C4_v1_rr1.wav",
+    "git_blob": "ddf5da12e45541bd16f2851ef2ed4c15647bec56",
+    "sha256": "3f8b7dbd3c7ee481607a709f0d35a082ccdbfd63fbe17f5c6cdaec02ca76816d"
+  },
+  {
+    "file": "harp-48.wav",
+    "instrument": "harp",
+    "root": 48,
+    "upstream": "Strings/Harp/KSHarp_C3_mf.wav",
+    "git_blob": "20e91e167e86132bb16601f682c90444779d8a23",
+    "sha256": "3050a911b94597829fa9b33e9d36f62a1e834966c2a165ed4f59dc342c528e5f"
+  },
+  {
+    "file": "harp-55.wav",
+    "instrument": "harp",
+    "root": 55,
+    "upstream": "Strings/Harp/KSHarp_G3_mf.wav",
+    "git_blob": "a2f7fcc2bce81d039d9c0c529a94159f589f36e1",
+    "sha256": "3f945ab60a2c5fd157ca1583a5365be50d8cfbdb8bbaa18bcb8ccfc9ca9c13d3"
+  },
+  {
+    "file": "harp-62.wav",
+    "instrument": "harp",
+    "root": 62,
+    "upstream": "Strings/Harp/KSHarp_D4_mf.wav",
+    "git_blob": "342eec5072e2c0a7fb7cb03b6f5b46d84ed6ac69",
+    "sha256": "808e85cf90ef3d13dd81c7e80de619479c66c86d6c6fc66c39a87d61bf257651"
+  },
+  {
+    "file": "harp-65.wav",
+    "instrument": "harp",
+    "root": 65,
+    "upstream": "Strings/Harp/KSHarp_F4_mf.wav",
+    "git_blob": "a1966639b165b623ac533270d616814cbc5389ef",
+    "sha256": "24bbf70b7e661cec1e1b4f9688742900f6e8db35a863d5354844a164db7778a2"
+  },
+  {
+    "file": "harp-69.wav",
+    "instrument": "harp",
+    "root": 69,
+    "upstream": "Strings/Harp/KSHarp_A4_mf.wav",
+    "git_blob": "acbece38a84e886cb5516e0f29d6ff5d38900fe1",
+    "sha256": "54d13ecff1ccd5fa8ac4b735ffe6e0a990cee6a743c528369e59d69734d921d2"
+  },
+  {
+    "file": "pizz-36.wav",
+    "instrument": "pizz",
+    "root": 36,
+    "upstream": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+    "git_blob": "46a4f947083669e7281be98b16c89b434529ea9e",
+    "sha256": "7c683b3e78586ac332f329c06f57173f3411eea6d0dbd0c77a9dd8e0504b4b57"
+  },
+  {
+    "file": "pizz-40.wav",
+    "instrument": "pizz",
+    "root": 40,
+    "upstream": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_E1_v1_rr1.wav",
+    "git_blob": "da8962289a777507e94094c6dde7131916ca1b64",
+    "sha256": "3b6cbaea815a133af88f3936692d5f027eb1161ceae348cd5a89ba24e8036512"
+  },
+  {
+    "file": "pizz-45.wav",
+    "instrument": "pizz",
+    "root": 45,
+    "upstream": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A1_v1_rr1.wav",
+    "git_blob": "311a5027a127715530f1e723a21f7927d280d493",
+    "sha256": "38fcc6407c56aaadec597bd14cfe802c8cbaac100a5c750de979541e1ec1837d"
+  },
+  {
+    "file": "pizz-49.wav",
+    "instrument": "pizz",
+    "root": 49,
+    "upstream": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C#2_v1_rr1.wav",
+    "git_blob": "16b7ca596182a49fe693b81ed925df8d2fc1be59",
+    "sha256": "35c8036aeb84f336034e3a677aa7014ceacdaf0bb9295de0e6cdb64073a96b5f"
+  },
+  {
+    "file": "horn-50.wav",
+    "instrument": "horn",
+    "root": 50,
+    "upstream": "Brass/F Horn/sus/MOHorn_sus_D2_v2_1.wav",
+    "git_blob": "665f09cf0fe70efdcec1d93b064d5a5a32d6ebe0",
+    "sha256": "449ae9a58c81e88c3720129c8f165616b81d213aca0c1dc06d086843563e0ab9"
+  },
+  {
+    "file": "horn-53.wav",
+    "instrument": "horn",
+    "root": 53,
+    "upstream": "Brass/F Horn/sus/MOHorn_sus_F2_v2_1.wav",
+    "git_blob": "37655b24ac23b96a47a6bb75c091bedef6913632",
+    "sha256": "04f0fd704cb6e305c592914196ec2cb06f23266a4715aa2e303e436f9f18b542"
+  },
+  {
+    "file": "horn-60.wav",
+    "instrument": "horn",
+    "root": 60,
+    "upstream": "Brass/F Horn/sus/MOHorn_sus_C3_v2_1.wav",
+    "git_blob": "9f89dc248404a1a1e0240035ac5fa55c89e9c9cd",
+    "sha256": "ce2a6342960ed914c4025b9185e730ae6d9a66a9bd9848fe3f293ed08fa91e8f"
+  },
+  {
+    "file": "bell-79.wav",
+    "instrument": "bell",
+    "root": 79,
+    "upstream": "Percussion/Glock/glock_medium_G4.wav",
+    "git_blob": "a7d9ca6c68e4c56327d83f0653ee3e16e4810265",
+    "sha256": "46d0fdff88a88c8b518aa554bef1ef4057796b8158381f48f22d20a24765b1cd"
+  },
+  {
+    "file": "bell-84.wav",
+    "instrument": "bell",
+    "root": 84,
+    "upstream": "Percussion/Glock/glock_medium_C5.wav",
+    "git_blob": "db079c70946137f543820b6a6ac023d0afaac47c",
+    "sha256": "f38dfc5bda5cc5ac2a8800dfb66c4f227dadca25a85371b15f221c340adb1737"
+  },
+  {
+    "file": "wood-59.wav",
+    "instrument": "wood",
+    "root": 59,
+    "upstream": "Percussion/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav",
+    "git_blob": "e3b63f301191c679cea1eaa61a99d3baa9c3fbfe",
+    "sha256": "b124b6b83fb1da8f18af6e8faf22f1fcd18a12bde9ed1f6f0920cdc5df5f1590"
+  },
+  {
+    "file": "wood-65.wav",
+    "instrument": "wood",
+    "root": 65,
+    "upstream": "Percussion/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav",
+    "git_blob": "646d1490ead56eaf0db10c96ac352c80d3275736",
+    "sha256": "52186f7da438bbf9fe64a8f452f1c71c01b0915abefc8fcb73692e084602c45b"
+  },
+  {
+    "file": "shake-1.wav",
+    "instrument": "shake",
+    "root": 1,
+    "upstream": "VSCO 1 Percussion/varWood/Camo's Shaker/shake1.wav",
+    "git_blob": "225b49db7d0ade84173cca842fdc90220663a8d9",
+    "sha256": "471c5157f909e67fa42f75aea0a10d836d7fabb81a34fc15a2030451ef03b14e"
+  },
+  {
+    "file": "shake-3.wav",
+    "instrument": "shake",
+    "root": 3,
+    "upstream": "VSCO 1 Percussion/varWood/Camo's Shaker/shake3.wav",
+    "git_blob": "b1cd372f9dd44263d173d7efecdfa5e242c4c69e",
+    "sha256": "e0ce003046dc2026426ff2f7370769396712dce21acdc8d79ff1a79721c08e10"
+  },
+  {
+    "file": "drum-1.wav",
+    "instrument": "drum",
+    "root": 1,
+    "upstream": "VSCO 1 Percussion/drums/bass/bdrum_p_1.wav",
+    "git_blob": "f63c17658f801c9f2b2be4a37919c2d0a30f4ff9",
+    "sha256": "6d89bf6586d5c546a7b579573bdcf1c4f4a56ba2977aa1f9e4b95784648e80a8"
+  },
+  {
+    "file": "drum-2.wav",
+    "instrument": "drum",
+    "root": 2,
+    "upstream": "VSCO 1 Percussion/drums/bass/bdrum_f_1.wav",
+    "git_blob": "73c4f779f59b275b34888b0025bb0b88b3363959",
+    "sha256": "bbc6cb4195fc50cbbbc84f73c692fbc46b7799ed5e69a9948ee4f63f42cb1696"
+  },
+  {
+    "file": "snare-1.wav",
+    "instrument": "snare",
+    "root": 1,
+    "upstream": "VSCO 1 Percussion/drums/snare/OldSnare/snare_p.wav",
+    "git_blob": "6f46ff012341f375194f42567bb8d7a1ccbf54a1",
+    "sha256": "ab4c31ceea3bd135a22f7e85eaaab28edbf26232ad2a3203fc773423126df024"
+  },
+  {
+    "file": "snare-2.wav",
+    "instrument": "snare",
+    "root": 2,
+    "upstream": "VSCO 1 Percussion/drums/snare/OldSnare/snare_p2.wav",
+    "git_blob": "0950280c13f974637502d3361fc798479e61d70f",
+    "sha256": "3cd0b31ab5552553d3d002c4d1bdbfe909f661c44d53c6d62cbfff91b639dba7"
+  },
+  {
+    "file": "cym-1.wav",
+    "instrument": "cym",
+    "root": 1,
+    "upstream": "VSCO 1 Percussion/varMetal/Cymbals/susp/susp_hit_softmall_mp.wav",
+    "git_blob": "749408b35e4baa25d0be91bd5045284569aa8c35",
+    "sha256": "5aebee2c3506a8b21e7f8283d6a6676d8e0054342fb1742658c0759aa759d1eb"
+  }
+]

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="384" height="384" viewBox="0 0 128 128">
+<title>评定金星</title>
+<defs><linearGradient id="amber" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ffefb5"/><stop offset="0.16" stop-color="#f9d270"/><stop offset="0.5" stop-color="#e5a648"/><stop offset="0.82" stop-color="#bb7939"/><stop offset="1" stop-color="#795035"/></linearGradient></defs>
+<g id="artwork">
+<g transform="translate(64 61) rotate(0) scale(2.9)"><path d="M0-14 4-5 14-4 7 3 9 13 0 8-9 13-7 3-14-4-4-5Z" fill="#866841" stroke="#574b3d" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /></g><g transform="translate(64 58) rotate(0) scale(2.9285714285714284)"><path d="M0-14 4-5 14-4 7 3 9 13 0 8-9 13-7 3-14-4-4-5Z" fill="url(#amber)" stroke="#87633d" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" /><path d="M0-11 0 1-10-3-3-4Z" fill="#fff3c0" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="m0 2 7 9" fill="none" stroke="#bc8241" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" /></g>
+</g>
+</svg>

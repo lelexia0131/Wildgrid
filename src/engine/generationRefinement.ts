@@ -18,23 +18,28 @@ import type { Level, Terrain, Placement } from './types';
 // Mutates entries and returns the matching draft after accepted moves.
 export function refineLogicalLayout(draft:SandboxDraft, entries:FacilityEntry[], groups:PlacementGroup[], random:()=>number, deadline:number,maxEmptyLines=16,accepts?:(draft:SandboxDraft,logic:LogicResult)=>boolean):SandboxDraft {
   const motifGrass=entries.reduce((mask,e)=>mask|(e.motifGap??0n),0n);
-  const clueScores=new Map<string,{value:number;prepared:PlacementGroup[]}>();
-  const score=(candidate:SandboxDraft)=>{
+  const clueScores=new Map<string,number>();
+  const score=(candidate:SandboxDraft,best:number)=>{
     if([...candidate.level.rows,...candidate.level.cols].some(value=>value>MAX_GENERATED_LINE_OCCUPANCY)) return Infinity;
     if([...candidate.level.rows,...candidate.level.cols].filter(value=>value===0).length>maxEmptyLines) return Infinity;
+    // Exchanging two roles preserves their footprints and hence all clues.
+    // Skip deductions if this penalty alone already rules out an improvement.
+    const penalty=roleSwapCount(entries,groups)*100;
+    if(penalty>=best) return Infinity;
     const key=[...candidate.level.rows,...candidate.level.cols].join(',');
     let cached=clueScores.get(key);
-    if(!cached) {
+    if(cached===undefined) {
       const prepared=domainsWithClues(groups,candidate.level);
       const logic=reasonLevel(candidate.level,{deadline,maxAssumptions:0},prepared);
       if(logic.aborted || logic.contradiction) return Infinity;
       // Stop optimizing entropy once the caller's original reasoning policy
       // is already met. Final quality and uniqueness checks remain mandatory.
-      cached={prepared,value:logic.solved && accepts?.(candidate,logic)?0:logic.remaining+prepared.reduce((s,g)=>s+Math.log1p(g.domain.length-g.ids.length),0)*.1};clueScores.set(key,cached);
+      cached=logic.solved && accepts?.(candidate,logic)?0:logic.remaining+prepared.reduce((s,g)=>s+Math.log1p(g.domain.length-g.ids.length),0)*.1;
+      clueScores.set(key,cached);
     }
-    return cached.value+roleSwapCount(entries,cached.prepared)*100;
+    return cached+penalty;
   };
-  let current=draft,value=score(draft);
+  let current=draft,value=score(draft,Infinity);
   const conflicts=(a:FacilityEntry,b:FacilityEntry)=>!compatible(a.p,b.piece.kind,b.p)
     || (providesConnections(a.piece.kind) && a.piece.kind===b.piece.kind && a.p.cells.some(c=>b.p.cells.some(q=>adjacent(c,q))));
   const domains=new Map(groups.map(g=>[templateId(g.piece),g.domain]));
@@ -46,15 +51,20 @@ export function refineLogicalLayout(draft:SandboxDraft, entries:FacilityEntry[],
     // the clues. A blocked move must not displace a composition member either.
     for(const entry of entries.filter(e=>!e.motif)) for(const p of domains.get(templateId(entry.piece))!) {
       if(p.mask===entry.p.mask || (p.mask&motifGrass)) continue;
-      const blockers=entries.filter(e=>e!==entry && conflicts({...entry,p},e));
+      const moved={...entry,p};
+      const blockers=entries.filter(e=>e!==entry && conflicts(moved,e));
       if(!blockers.length) singles.push({changes:[{entry,p}],order:random()});
       else if(blockers.length===1 && !blockers[0].motif) blocked.push({entry,p,other:blockers[0],order:random()});
     }
     const pairs:typeof singles=[];
     for(const {entry,p,other} of blocked.sort((a,b)=>a.order-b.order).slice(0,64)) {
-      const options=domains.get(templateId(other.piece))!.filter(q=>q.mask!==other.p.mask && !(q.mask&motifGrass)
-        && !conflicts({...other,p:q},{...entry,p}) && !entries.some(e=>e!==entry && e!==other && conflicts({...other,p:q},e)));
-      for(const q of options) pairs.push({changes:[{entry,p},{entry:other,p:q}],order:random()});
+      const moved={...entry,p};
+      for(const q of domains.get(templateId(other.piece))!) {
+        if(q.mask===other.p.mask || (q.mask&motifGrass)) continue;
+        const displaced={...other,p:q};
+        if(conflicts(displaced,moved) || entries.some(e=>e!==entry && e!==other && conflicts(displaced,e))) continue;
+        pairs.push({changes:[{entry,p},{entry:other,p:q}],order:random()});
+      }
     }
     const candidates=[...singles.sort((a,b)=>a.order-b.order).slice(0,16),...pairs.sort((a,b)=>a.order-b.order).slice(0,16)];
     for(const candidate of candidates) {
@@ -63,7 +73,7 @@ export function refineLogicalLayout(draft:SandboxDraft, entries:FacilityEntry[],
       for(const c of candidate.changes) c.entry.p=c.p;
       const used=entries.reduce((m,e)=>m|e.p.mask,0n),providers=entries.reduce((m,e)=>providesConnections(e.piece.kind)?m|e.p.mask:m,0n);
       if(!entries.some(e=>CAMP_REQUIREMENTS[e.piece.kind] && !e.p.connections.some(link=>(link.camp&providers) && !(link.gap&used)))) {
-        const next=draftFromEntries(draft.level,entries),cost=score(next);
+        const next=draftFromEntries(draft.level,entries),cost=score(next,best);
         if(cost<best) {best=cost;move={changes:candidate.changes,draft:next};}
       }
       candidate.changes.forEach((c,i)=>{c.entry.p=old[i];});
@@ -88,10 +98,10 @@ export function refineTerrain(level: Level, entries: FacilityEntry[], random:()=
   const covered=(activeMask&~terrainMask)===used;
   const answerValid=terrainSolutionCheck(entries);
   const initiallyDistributed=!terrainDistribution(level.terrain).violations.length;
-  const cost=(gs:typeof groups)=>gs.reduce((sum,g)=>{
+  const baseCost=(gs:typeof groups)=>gs.reduce((sum,g)=>{
     let entropy=0;for(let n=0;n<g.ids.length;n++) entropy+=Math.log((g.domain.length-n)/(g.ids.length-n));
     return sum+entropy;
-  },0)+roleSwapCount(entries,gs)*30+Number(gs.reduce((n,g)=>n+(g.domain.length===g.ids.length?g.ids.length:0),0)>entries.length*.65)*100;
+  },0)+Number(gs.reduce((n,g)=>n+(g.domain.length===g.ids.length?g.ids.length:0),0)>entries.length*.65)*100;
   const witnessChecks=witnesses.map(placements=>{
     const es=placements.map(at=>{
       const piece=level.pieces.find(p=>p.id===at.id)!;
@@ -100,7 +110,7 @@ export function refineTerrain(level: Level, entries: FacilityEntry[], random:()=
     return terrainSolutionCheck(es);
   });
   const witnessCost=(masks:ReturnType<typeof terrainMasks>)=>witnessChecks.reduce((sum,valid)=>sum+Number(valid(masks)),0);
-  let score=cost(groups),survivors=witnessCost(terrainMasks(current.terrain));
+  let score=baseCost(groups)+roleSwapCount(entries,groups)*30,survivors=witnessCost(terrainMasks(current.terrain));
   for(let step=0;step<(witnesses.length?1:2) && Date.now()<deadline;step++) {
     let best:{level:Level;groups:typeof groups;score:number;survivors:number;revived:number}|undefined;
     const improved=()=>best && (best.survivors<survivors || best.score<score-.001);
@@ -108,10 +118,9 @@ export function refineTerrain(level: Level, entries: FacilityEntry[], random:()=
     const currentWitnessCost=survivors;
     const currentMasks=terrainMasks(current.terrain),alive=witnessChecks.map(valid=>valid(currentMasks));
     const consider=(terrain:Terrain[],distributionChecked=false)=>{
-      if(terrain.some(t=>!!(cellBit(t)&motifGrass))) return;
-      const masks=terrainMasks(terrain);
-      if(!answerValid(masks)) return;
-      if(covered && (terrain.reduce((m,p)=>m|cellBit(p),0n)&activeMask)!==(terrainMask&activeMask)) return;
+      const masks=terrainMasks(terrain),blocked=masks.water|masks.forest|masks.rock;
+      if((blocked&motifGrass) || !answerValid(masks)) return;
+      if(covered && (blocked&activeMask)!==(terrainMask&activeMask)) return;
       const next={...current,terrain};
       let witnessScore=0,revived=0;
       for(let i=0;i<witnessChecks.length;i++) if(witnessChecks[i](masks)) {witnessScore++;if(!alive[i]) revived++;}
@@ -122,7 +131,10 @@ export function refineTerrain(level: Level, entries: FacilityEntry[], random:()=
       // Maximize elimination first. Equally effective moves should preserve
       // earlier exclusions rather than repeatedly undoing previous repairs.
       if(best && (witnessScore>best.survivors || witnessScore===best.survivors && revived>best.revived)) return;
-      const domains=incremental.update(terrain),value=cost(domains)+random()*.001;
+      const domains=incremental.update(terrain),base=baseCost(domains),jitter=random()*.001;
+      // On equal repair quality, role exchanges can only add to this cost.
+      if(best && witnessScore===best.survivors && revived===best.revived && base+jitter>=best.score) return;
+      const value=base+roleSwapCount(entries,domains)*30+jitter;
       if(!best || witnessScore<best.survivors || witnessScore===best.survivors && (revived<best.revived || revived===best.revived && value<best.score))
         best={level:next,groups:domains,score:value,survivors:witnessScore,revived};
     };

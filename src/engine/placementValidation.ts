@@ -1,5 +1,4 @@
-import { key, occupied, facilityLayer, fixedCells } from './boardGeometry';
-import { placementBlock } from './placementRules';
+import { placementObstruction } from './placementRules';
 import type { Level, Placement } from './types';
 
 export type PlacementValidationError = {
@@ -26,16 +25,9 @@ export function validatePlacements(level: Level, value: unknown, mode: 'strict' 
     else if (typeof at.rotation !== 'number' || !Number.isInteger(at.rotation) || at.rotation < 0 || at.rotation > 3) error = { code: 'rotation', id: piece.id };
     else {
       const placement = { id: piece.id, r: at.r, c: at.c, rotation: at.rotation };
-      const message = placementBlock(level, placements, placement);
-      if (message) {
-        // Classify the rules module's rejection for mode-specific error text.
-        const cells = occupied(piece, placement);
-        if (cells.some(cell => cell.r < 0 || cell.c < 0 || cell.r >= level.size || cell.c >= level.size)) error = { code: 'bounds', id: piece.id, message };
-        else if (cells.some(cell => fixedCells(level, facilityLayer(piece.kind)).some(terrain => key(cell) === key(terrain)))) error = { code: 'terrain', id: piece.id, message };
-        else {
-          const other = placements.find(other => occupied(level.pieces.find(item => item.id === other.id)!, other).some(cell => cells.some(candidate => key(cell) === key(candidate))));
-          error = { code: 'overlap', id: piece.id, otherId: other?.id, message };
-        }
+      const block = placementObstruction(level, placements, placement);
+      if (block) {
+        error = { ...block, id: piece.id };
       } else {
         seen.add(piece.id);
         placements.push(mode === 'recover' ? entry as Placement : placement);

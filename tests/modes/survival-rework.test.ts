@@ -3,10 +3,11 @@ import assert from 'node:assert/strict';
 import { readFileSync, existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { rankFor, rankProgress, SURVIVAL_RANKS, SURVIVAL_DIFFICULTIES } from '../../src/game-modes/survival/survivalDifficulty';
-import { facilityRestrictionError, facilityKey, SURVIVAL_FACILITIES } from '../../src/game-modes/survival/survivalFacilities';
+import { facilityLibrary } from '../../src/engine/facilityRegistry';
+import { facilityRestrictionError, templateId } from '../../src/engine/generationConfig';
 import { generateSurvival, replaceSurvivalChallenge, createSurvivalSave } from '../../src/game-modes/survival/survivalChallenge';
 import { serializeSurvivalSave, parseSurvivalSave } from '../../src/save-system/survivalSaveCodec';
-import { readDisabledFacilities, writeDisabledFacilities } from '../../src/save-system/survivalFacilityStorage';
+import { readDisabledFacilities, writeDisabledFacilities } from '../../src/save-system/survivalStorage';
 import { evaluate } from '../../src/engine/placementRules';
 import { solveLevel } from '../../src/engine/solver';
 import { MapGenerationConstraintError, MapGenerationSearchError, generationDifficulty, nextGenerationSeed } from '../../src/engine/mapGeneration';
@@ -40,9 +41,9 @@ test('disabled preferences persist separately and enforce camp and tier floors b
   writeDisabledFacilities(['camp_el','cabin_el','unknown','camp_el']);
   assert.deepEqual(readDisabledFacilities(),['camp_el','cabin_el']);
   assert.deepEqual([...values.keys()],['wildgrid-survival-disabled-v1']);
-  const camps = SURVIVAL_FACILITIES.filter(p=>p.kind==='camp').map(facilityKey);
+  const camps = facilityLibrary.filter(p=>p.kind==='camp').map(templateId);
   assert.ok(facilityRestrictionError(1,camps));
-  const restricted = SURVIVAL_FACILITIES.slice(4).map(facilityKey);
+  const restricted = facilityLibrary.slice(4).map(templateId);
   assert.ok(facilityRestrictionError(10,restricted));
   const t=Date.now();
   assert.throws(()=>generateSurvival(10,1,'invalid',[],restricted),MapGenerationConstraintError);
@@ -63,11 +64,11 @@ test('shape-specific and combined facility bans remain hard constraints on uniqu
   const samples=[];
   for(const [difficulty,disabled] of [[3,['foodTruck_single','pool_single','camp_el']], [3,['camp_single']], [6,['cabin_el']], [10,['camp_el','foodTruck_single']]] as [number,string[]][]) {
     const map=generate(difficulty,20261100+difficulty,disabled);
-    assert.ok(map.draft.level.pieces.every(p=>!disabled.includes(facilityKey(p))));
+    assert.ok(map.draft.level.pieces.every(p=>!disabled.includes(templateId(p))));
     assert.equal(evaluate(map.draft.level,map.draft.placements).won,true);
     const solved=solveLevel(map.draft.level,2,{maxNodes:100000,deadline:Date.now()+5000});
     assert.equal(solved.aborted,false);assert.equal(solved.count,1);
-    samples.push({difficulty,disabled,pieces:map.draft.level.pieces.map(facilityKey),terrain:map.draft.level.terrain.length});
+    samples.push({difficulty,disabled,pieces:map.draft.level.pieces.map(templateId),terrain:map.draft.level.terrain.length});
   }
   writeFileSync(`${output}/disabled-samples.json`,JSON.stringify(samples,null,2));
 });

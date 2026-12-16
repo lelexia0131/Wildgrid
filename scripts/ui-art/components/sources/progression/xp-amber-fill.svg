@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="120" viewBox="0 0 256 40">
+<title>琥珀经验液</title>
+<defs><linearGradient id="amber" x1=".18" y1="0" x2=".82" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#ffefb5"/><stop offset="0.16" stop-color="#f9d270"/><stop offset="0.5" stop-color="#e5a648"/><stop offset="0.82" stop-color="#bb7939"/><stop offset="1" stop-color="#795035"/></linearGradient></defs>
+<g id="artwork">
+<rect x="3" y="7" width="250" height="25" rx="12" fill="url(#amber)" stroke="#976c3e" stroke-width="1.1" stroke-linejoin="round" stroke-linecap="round" /><rect x="8" y="10" width="239" height="6" rx="3" fill="#ffedac" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" /><path d="M18 27h218" fill="none" stroke="#e5bd70" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" />
+</g>
+</svg>

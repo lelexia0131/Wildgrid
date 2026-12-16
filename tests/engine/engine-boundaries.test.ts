@@ -61,5 +61,8 @@ test('Engine stays independent; every layer uses public APIs without reverse dep
     for (const dependency of graph.get(file) || []) walk(dependency, [...chain, file]);
     visited.add(file);
   };
-  for (const file of graph.keys()) walk(file, []);
+  walk(path.join(root, 'main.tsx'), []);
+  for (const file of graph.keys()) {
+    if (!file.endsWith('.d.ts')) assert.ok(visited.has(file), 'Unreachable module: ' + path.relative(root, file));
+  }
 });

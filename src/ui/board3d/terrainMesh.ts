@@ -4,6 +4,30 @@ import { noise } from './landscape';
 import { trailPaving } from './trailPaving';
 
 type Landscape = ReturnType<typeof landscape>;
+
+function clipWaterSurface(positions: number[], indices: number[], waterLevel: Landscape['waterLevel']) {
+  const water: number[] = [];
+  const levels = new Float64Array(positions.length / 3);
+  for (let i = 0; i < levels.length; i++) levels[i] = waterLevel(positions[i * 3], positions[i * 3 + 2]);
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i], b = indices[i + 1], c = indices[i + 2];
+    if (positions[a * 3 + 1] >= levels[a] && positions[b * 3 + 1] >= levels[b] && positions[c * 3 + 1] >= levels[c]) continue;
+    const clipped: number[][] = [];
+    for (let edge = 0; edge < 3; edge++) {
+      const from = indices[i + edge], to = indices[i + (edge + 1) % 3];
+      const x = positions[from * 3], z = positions[from * 3 + 2], y = levels[from];
+      const start = positions[from * 3 + 1] - y, end = positions[to * 3 + 1] - levels[to];
+      if (start < 0) clipped.push([x, y, z]);
+      if ((start < 0) !== (end < 0)) {
+        const t = start / (start - end);
+        clipped.push([x + (positions[to * 3] - x) * t, y + (levels[to] - y) * t, z + (positions[to * 3 + 2] - z) * t]);
+      }
+    }
+    for (let j = 1; j < clipped.length - 1; j++) water.push(...clipped[0], ...clipped[j], ...clipped[j + 1]);
+  }
+  return water;
+}
+
 function groundedObjects(land:Landscape,pos:number[],faces:number[],start:number){
   if(!land.surround)return land.objects;
   const objects=land.objects.map(obj=>({...obj}));
@@ -31,7 +55,7 @@ function groundedObjects(land:Landscape,pos:number[],faces:number[],start:number
   }
   return objects;
 }
-export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture, quality:Quality,showGrid=true) {
+export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture, quality:Quality,showGrid=true,props=land.objects) {
   const {size,sky,height,shore,seed}=land, group=new T.Group();
   const sample=[-.39,-.20,-.07];
   for(let i=0;i<size;i++)for(const f of quality==='low'?[0,.042,.25,.5,.75,.958]:[0,.033,.12,.24,.38,.5,.62,.76,.88,.967])sample.push(i+f);
@@ -101,6 +125,27 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
       }
       for(let i=0;i<rim.length;i++){const j=(i+1)%rim.length;indices.push(prior[i],prior[j],next[i],prior[j],next[j],next[i]);}
       prior=next;
+    }
+  }
+  // Wear under the service window and contact shadows share the existing turf vertices.
+  const shed=props.find(o=>o.model==='env_supply_shed');
+  if(shed){
+    const earth=new T.Color('#d8b47a'),s=shed.scale??1,sin=Math.sin(shed.angle??0),cos=Math.cos(shed.angle??0);
+    const cargo=props.filter(o=>['env_cargo_cart','env_provision_stack','env_water_barrels'].includes(o.model));
+    for(let k=0;k<positions.length;k+=3){
+      const x=positions[k],z=positions[k+2],dx=(x-shed.x)/s,dz=(z-shed.z)/s;
+      if(Math.abs(dx)>2.4||Math.abs(dz)>2.4)continue;
+      const across=dx*cos-dz*sin,front=dz*cos+dx*sin;
+      const edge=.09*Math.sin(x*8+z*4)+.07*Math.cos(z*11-x*3);
+      const wear=Math.hypot(across,(front-.92)*.87)+edge;
+      const fade=showGrid?T.MathUtils.smoothstep(land.country.outside(x,z),.12,.5):1;
+      const worn=1-T.MathUtils.smoothstep(wear,.42,1.24);
+      let shade=1-T.MathUtils.smoothstep(Math.max(Math.abs(across),Math.abs(front)*1.48),.56,1.04);
+      for(const o of cargo){
+        const d=Math.hypot(x-o.x,z-o.z)/(o.scale??1);
+        shade=Math.max(shade,1-T.MathUtils.smoothstep(d,.20,.58));
+      }
+      tint.fromArray(colors,k).lerp(earth,.87*worn*fade).multiplyScalar(1-.55*shade*fade).toArray(colors,k);
     }
   }
   const geometry=new T.BufferGeometry();
@@ -258,26 +303,14 @@ export function terrainMesh(land:Landscape, meadow:T.Texture, granite:T.Texture,
     deck.rotation.x=-Math.PI/2;deck.position.set(size/2,-.012,size/2);group.add(deck);
   }
 
-  const waterVertices:number[]=[];
-  if(land.hasWater)for(let i=0;i<indices.length;i+=3){
-    const face=indices.slice(i,i+3).map(id=>positions.slice(id*3,id*3+3)), clipped:number[][]=[];
-    for(let j=0;j<3;j++){
-      const a=face[j],b=face[(j+1)%3];
-      const ya=land.waterLevel(a[0],a[2]),yb=land.waterLevel(b[0],b[2]),da=a[1]-ya,db=b[1]-yb;
-      if(da<0)clipped.push([a[0],ya,a[2]]);
-      if((da<0)!==(db<0)){
-        const t=da/(da-db);
-        clipped.push([a[0]+(b[0]-a[0])*t,ya+(yb-ya)*t,a[2]+(b[2]-a[2])*t]);
-      }
-    }
-    for(let j=1;j<clipped.length-1;j++)waterVertices.push(...clipped[0],...clipped[j],...clipped[j+1]);
-  }
+  const waterVertices = land.hasWater ? clipWaterSurface(positions, indices, land.waterLevel) : [];
   const time={value:0};
   if(waterVertices.length){
     const surface=new T.BufferGeometry();
     surface.setAttribute('position',new T.Float32BufferAttribute(waterVertices,3));
-    const depths=waterVertices.filter((_,i)=>i%3===0).map((x,i)=>land.waterDepth(x,waterVertices[i*3+2]));
-    surface.setAttribute('depth',new T.Float32BufferAttribute(depths,1));
+    const depths = new Float32Array(waterVertices.length / 3);
+    for (let i = 0; i < depths.length; i++) depths[i] = land.waterDepth(waterVertices[i * 3], waterVertices[i * 3 + 2]);
+    surface.setAttribute('depth',new T.BufferAttribute(depths,1));
     const water=new T.ShaderMaterial({fog:true,uniforms:{...T.UniformsUtils.clone(T.UniformsLib.fog),time},vertexShader:`
       #include <fog_pars_vertex>
       uniform float time; attribute float depth; varying vec2 lake; varying float bank; varying vec3 eye;

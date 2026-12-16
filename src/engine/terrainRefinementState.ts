@@ -8,6 +8,7 @@ import type { FacilityKind, Level, Terrain } from './types';
 
 type TerrainMasks = Record<Terrain['kind'],bigint>;
 const board=boardCells(8),bits=board.map(p=>cellBit(p));
+const bitIndex=new Map(bits.map((bit,i)=>[bit,i]));
 const emptyMasks=():TerrainMasks=>({water:0n,forest:0n,rock:0n});
 export function terrainMasks(terrain:readonly Terrain[]):TerrainMasks {
   const masks=emptyMasks();
@@ -74,8 +75,14 @@ export function incrementalTerrainDomains(level:Level) {
   let current=groups,version=0;
   return {get groups(){return current;},update(terrain:readonly Terrain[]) {
     const next=terrainMasks(terrain),changes=terrainRegistry.map(d=>{
-      const changed=masks[d.id]^next[d.id];
-      return bits.flatMap((bit,c)=>changed&bit?[c]:[]);
+      let changed=masks[d.id]^next[d.id];
+      const cells:number[]=[];
+      while(changed) {
+        const bit=changed&-changed;
+        cells.push(bitIndex.get(bit)!);
+        changed^=bit;
+      }
+      return cells;
     });
     masks=next;version++;
     const blocked=allTerrain(masks);

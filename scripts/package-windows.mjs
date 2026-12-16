@@ -2,6 +2,7 @@ import { closeSync, existsSync, linkSync, lstatSync, mkdirSync, openSync, readdi
 import path from 'node:path';
 import { spawn } from 'node:child_process';
 import { Arch, build, Platform } from 'electron-builder';
+import asar from '@electron/asar';
 import lockfile from 'proper-lockfile';
 import { installers, installerPath, needsInstaller, root } from './release-installers.mjs';
 
@@ -59,12 +60,20 @@ try {
   await runNode('node_modules/electron/install.js');
   await runNode(npm, 'run', 'icons');
   await runNode(npm, 'run', 'build');
+  // Another Web build can replace dist while Electron is reading it.
+  const files = readdirSync(path.join(root, 'dist'), { recursive: true, withFileTypes: true })
+    .filter(item => item.isFile()).map(item => path.relative(root, path.join(item.parentPath, item.name)));
+  if (!files.includes(path.join('dist', 'index.html'))) throw new Error('Missing dist/index.html.');
   await build({
     projectDir: root, targets: Platform.WINDOWS.createTarget([makeInstaller ? 'nsis' : 'dir'], Arch.x64),
     config: { extends: path.join(root, 'electron-builder.yml'), directories: { output: work } }, publish: 'never',
   });
-  if (!statSync(path.join(candidate, '野格.exe')).size || !statSync(path.join(candidate, 'resources/app.asar')).size) {
-    throw new Error('Incomplete Windows runtime.');
+  if (!statSync(path.join(candidate, '野格.exe')).size) throw new Error('Incomplete Windows runtime.');
+  const archive = path.join(candidate, 'resources/app.asar');
+  for (const file of ['electron/main.cjs', 'electron/preload.cjs', ...files]) {
+    if (!asar.extractFile(archive, path.normalize(file)).equals(readFileSync(path.join(root, file)))) {
+      throw new Error(`Windows ASAR mismatch: ${file}`);
+    }
   }
   const destination = installerPath('win', version);
   const setup = path.join(work, path.basename(destination));

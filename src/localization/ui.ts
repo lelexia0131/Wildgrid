@@ -160,6 +160,7 @@ export const UI_ENGLISH = {
   '当前禁用组合在预算内未找到此难度的唯一解地图，请调整禁用设施或重试。': 'No unique puzzle was found within the generation budget. Adjust disabled facilities or retry.',
   '地图生成超时，请重试或调整禁用设施。': 'Generation timed out. Please retry or adjust disabled facilities.',
   '至少需要保留一种营地': 'At least one camp shape must remain allowed',
+  '当前难度没有可用的营地形状，请调整禁用设施。': 'No camp shape is available at this difficulty. Adjust disabled facilities.',
   '{0}难至少需要保留{1}种设施，请调整禁用设施。': 'Difficulty {0} requires at least {1} facility types. Adjust disabled facilities.',
   '营地（单格）': 'Camp (1)', '营地（双格）': 'Camp (2)', '营地（三格）': 'Camp (3)', '营地（L 形）': 'Camp (L)', '木屋': 'Cabin', '瞭望': 'Lookout', '输电塔': 'Pylon',
 } as const;

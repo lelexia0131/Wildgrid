@@ -3,10 +3,10 @@ import { finishLesson, matchesAction, resolveTutorial } from '../tutorial/tutori
 import { freshTutorial, readTutorial, writeTutorial } from '../../save-system/tutorialStorage';
 import type { TutorialEvent, TutorialLesson } from '../tutorial/tutorialLessons';
 import type { TutorialState } from '../../save-system/tutorialStorage';
-import type { GameMode, Level, Piece, Placement, Shape } from '../../engine';
+import type { GameMode, Level, Piece, Placement } from '../../engine';
 import { DICTIONARIES } from '../../localization/index';
 
-type Options = { screen: string; mode: GameMode; level: Level; placements: readonly Placement[]; selected: Piece | null; rotations: Partial<Record<Shape, number>>; undoAvailable: boolean; won: boolean; paused: boolean; winOpen: boolean };
+type Options = { screen: string; mode: GameMode; level: Level; placements: readonly Placement[]; selected: Piece | null; undoAvailable: boolean; won: boolean; paused: boolean; winOpen: boolean };
 export function useTutorial({ screen, mode, level, placements, selected, undoAvailable, won, paused, winOpen }: Options) {
   const [state, setState] = useState(readTutorial);
   const [saved, setSaved] = useState(true);
@@ -56,9 +56,6 @@ export function useTutorial({ screen, mode, level, placements, selected, undoAva
     const step = current?.lesson.steps[current.index];
     if (step?.actionCondition && matchesAction(step.actionCondition, event)) next();
   }, [next]);
-  useEffect(() => { onAction({ type: 'pageOpened', value: screen }); }, [screen, onAction]);
-  useEffect(() => { if (screen === 'game') onAction({ type: 'modeEntered', value: mode }); }, [screen, mode, onAction]);
-  useEffect(() => { if (won) onAction({ type: 'complete' }); }, [won, onAction]);
   function skip() {
     if (!active) return;
     setState(s => {

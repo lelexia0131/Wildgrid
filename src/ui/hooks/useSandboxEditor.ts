@@ -36,16 +36,19 @@ export function useSandboxEditor({ mode, present, placements, enterGame, resetPi
   }, []);
   const invalidateCheck = useCallback(() => { cancelCheck(); setCheck(null); }, [cancelCheck]);
   const refreshLocalMaps = useCallback(() => setLocalMaps(readLocalMaps()), []);
-  const resetSandboxContext = useCallback(() => {
-    setLocalMapId(undefined); setSandboxDraft(null); setTerrainBrush(null);
+  const resetSandboxContext = useCallback((id?: number) => {
+    setLocalMapId(id); setSandboxDraft(null); setTerrainBrush(null);
   }, []);
   const markEditorDirty = useCallback(() => setEditorDirty(true), []);
   useLayoutEffect(() => () => { checker.cancel(); revisionRef.current++; }, []);
 
+  function openEditor(draft: SandboxDraft, id?: number) {
+    sound('confirm'); invalidateCheck(); resetSandboxContext(id);
+    enterGame('sandbox-editor', draft);
+    setEditorDirty(false);
+  }
   function openSandbox(size: 6 | 8, theme: SandboxTheme = 'grass') {
-    sound('confirm'); invalidateCheck(); resetSandboxContext();
-    enterGame('sandbox-editor', createSandbox(size, theme));
-    setCheck(null); setChecking(false); setEditorDirty(false);
+    openEditor(createSandbox(size, theme));
   }
   function openSandboxPlay(draft: SandboxDraft, progress: readonly Placement[] = [], id?: number, playSound = true) {
     if (playSound) sound('confirm');
@@ -56,8 +59,7 @@ export function useSandboxEditor({ mode, present, placements, enterGame, resetPi
   function openLocalMap(map: LocalMap) { openSandboxPlay(map.draft, map.progress, map.id); }
   function editLocalMap(map: LocalMap) {
     if (map.survival && !map.survival.blueprintUnlocked) { setNotice('通关或放弃挑战后才能编辑这张地图'); sound('error'); return; }
-    openSandbox(map.draft.level.size as 6 | 8, map.draft.level.sky ? 'sky' : 'grass');
-    setLocalMapId(map.id); enterGame('sandbox-editor', structuredClone(map.draft));
+    openEditor(structuredClone(map.draft), map.id);
     resetPieceIds(map.draft);
   }
   function runSandboxAction(action: 'save' | 'export') {

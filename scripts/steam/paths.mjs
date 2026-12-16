@@ -9,7 +9,7 @@ export function insideSteam(value) {
   if (!resolved.toLowerCase().startsWith((steam + path.sep).toLowerCase())) throw new Error(`Path outside Steam workspace: ${resolved}`);
   return resolved;
 }
-export const run = process.env.WILDGRID_STEAM_RUN ? insideSteam(process.env.WILDGRID_STEAM_RUN) : steam;
+const run = process.env.WILDGRID_STEAM_RUN ? insideSteam(process.env.WILDGRID_STEAM_RUN) : steam;
 export const work = path.join(run, 'work');
 export const logs = path.join(run, 'logs');
 export const source = path.join(work, 'source');

@@ -11,8 +11,7 @@ import { reasonLevel, reasonedDomains } from '../../src/engine/logicalSolver';
 import type { LogicStep } from '../../src/engine/logicalSolver';
 import { solveLevel } from '../../src/engine/solver';
 import { generateMap, generationDifficulty, planTerrain, seeded, MapGenerationConstraintError, MapGenerationSearchError } from '../../src/engine/mapGeneration';
-import { facilityRestrictionError } from '../../src/game-modes/survival/survivalFacilities';
-import { generationBudgets, inventoryViolations } from '../../src/engine/generationConfig';
+import { facilityRestrictionError, generationBudgets, inventoryViolations } from '../../src/engine/generationConfig';
 import type { Level } from '../../src/engine/types';
 
 test('shared placement domains agree with the real static gameplay evaluator, including all rotations', () => {
@@ -64,6 +63,22 @@ test('logical cardinality handles interchangeable IDs; ambiguity and interrupted
   assert.equal(expired.aborted,true); assert.equal(expired.solved,false);
 });
 
+test('a camp must coexist with an entire power tower combination, not just two individual positions',()=>{
+  const level:Level={...make([{id:'c',kind:'camp',shape:'single'},{id:'a',kind:'powerTower',shape:'single'},{id:'b',kind:'powerTower',shape:'single'}],
+    [{r:1,c:1,kind:'water'},{r:1,c:0,kind:'water'}],[1,0,1,1],[1,1,1,0]),size:4};
+  const groups=placementDomains(level);
+  // Both bottom positions support a camp at (0,1), but the clues require
+  // one tower on the top row, where either placement conflicts with it.
+  groups[1].domain=groups[1].domain.filter(p=>p.at.r!==2 && p.at.c!==1);
+  const logic=reasonLevel(level,{},groups);
+  assert.ok(logic.steps.some(s=>s.rule==='shape' && s.group==='camp_single' && s.eliminated?.some(p=>p.r===0 && p.c===1)));
+  const solutions=(domains:typeof groups)=>solveLevel(level,Infinity,{},domains).solutions
+    .map(solution=>solution.map(p=>`${p.id}:${p.r}:${p.c}:${p.rotation}`).sort()).sort();
+  const raw=solutions(groups);
+  assert.equal(raw.length,2);
+  assert.deepEqual(solutions(reasonedDomains(groups,logic)),raw);
+});
+
 test('range-driven restrictions and exhausted generation budgets fail explicitly', () => {
   const disabled=facilityLibrary.filter(p=>p.shape!=='single').map(p=>`${p.kind}_${p.shape}`);
   assert.equal(facilityRestrictionError(2,disabled),null);
@@ -72,6 +87,13 @@ test('range-driven restrictions and exhausted generation budgets fail explicitly
   assert.ok(singles.draft.level.pieces.every(p=>p.shape==='single'));
   assert.throws(()=>generateMap(10,1,'no-camps',[],facilityLibrary.filter(p=>p.kind==='camp').map(p=>`${p.kind}_${p.shape}`)),MapGenerationConstraintError);
   assert.throws(()=>generateMap(1,1,'budget',[],[],[],0),error=>error instanceof MapGenerationSearchError && error.diagnostics?.proofs===0 && error.diagnostics.attempts===0);
+});
+
+test('mandatory camp links without any camp shape in this tier fail before seed retries', () => {
+  const disabled=['camp_single','camp_domino'];
+  for(const difficulty of [1,2,3])
+    assert.throws(()=>generateMap(difficulty,1,'no-active-camp',[],disabled,[],0),MapGenerationConstraintError);
+  assert.throws(()=>generateMap(4,1,'long-camp-available',[],disabled,[],0),MapGenerationSearchError);
 });
 
 test('a disabled single-cell camp is replaced by a legal multigrid camp even in tier one', () => {

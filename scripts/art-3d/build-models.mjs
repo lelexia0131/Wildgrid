@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { NodeIO } from '@gltf-transform/core';
 import sharp from 'sharp';
 import { Scene } from 'three';
-import { GLTFExporter } from 'three/addons/exporters/GLTFExporter.js';
+import { exportGlb } from './export-glb.mjs';
 import { bake } from './geometry.mjs';
 import { birdBody, birdWing } from './birds.mjs';
 import { appleCrate, bluebells, campPack, fern, firewood, trailBench } from './camp-props.mjs';
@@ -11,10 +11,6 @@ import { cabin, fire, flame, footbridge, lookout, pennant, picnic, pool, poolSur
 import { airship, balloon, kite, propeller } from './sky-facilities.mjs';
 import { birch, cairn, cloud, fallenLog, forest, fruitTree, grove, meadow, pondIcon, post, reeds, roundGrove, stone, swallowBody, treeStump, waymark, willow, woodlandMushrooms } from './nature.mjs';
 
-// GLTFExporter writes browser Blobs. Node provides Blob but lacks this small reader.
-globalThis.FileReader = class {
-  async readAsArrayBuffer(blob) { this.result=await blob.arrayBuffer(); this.onloadend?.(); }
-};
 const scene=new Scene();
 const add=(id,fn)=>scene.add(bake(id,fn));
 add('propeller',propeller);add('pennant',pennant);
@@ -35,10 +31,10 @@ for(const species of ['swallow','goose','heron','magpie']){
   add(species+'_left',g=>birdWing(g,species,-1));add(species+'_right',g=>birdWing(g,species,1));
 }
 for(const [id,build] of Object.entries({trail_bench:trailBench,camp_pack:campPack,apple_crate:appleCrate,woodpile:firewood,fern,bluebells}))add(id,build);
-const data=await new GLTFExporter().parseAsync(scene,{binary:true,onlyVisible:true});
+const data=await exportGlb(scene);
 const dir=new URL('../../src/assets/3d/',import.meta.url);
 await mkdir(dir,{recursive:true});
-const io=new NodeIO(), document=await io.readBinary(new Uint8Array(data));
+const io=new NodeIO(), document=await io.readBinary(data);
 // Neutral detail preserves the authored colours. A normal atlas uses the same UVs and
 // adds fibre, grain and mineral relief to the standard PBR material in any glTF viewer.
 const size=1024, source=fileURLToPath(new URL('../../docs/3d/material-source.png',import.meta.url));

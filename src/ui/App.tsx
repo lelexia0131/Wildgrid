@@ -9,7 +9,7 @@ import { createTranslator, LanguageContext } from '../localization/LanguageConte
 import { isAndroidPlatform } from '../platform/runtime';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BookOpen, Check, ChevronRight, Eye, EyeOff, Grid2X2, Leaf, Map, Megaphone, MousePointer2, RotateCcw, Save, ScrollText, Settings2, Tags, Volume2, VolumeX, X } from 'lucide-react';
-import { CampToolIcon } from './components/CampToolIcon';
+import { CampToolIcon } from './components/Icons';
 import { Art, FacilityArt, PlanArtwork } from './components/Art';
 import { GameTitle } from './components/GameTitle';
 import { SurvivalRewardPanel } from './components/SurvivalRewardPanel';
@@ -137,7 +137,7 @@ export default function App() {
   const groups = (level.sky ? adventureFacilityLibrary : facilityLibrary).filter(group => facilityLayer(group.kind) === activeLayer && (mode === 'sandbox-editor' || level.pieces.some(p => p.kind === group.kind && p.shape === group.shape)));
   const invalidCount = Object.values(result.issues).filter(i => i.status === 'INVALID').length;
   const errors = [...new Set(Object.values(result.issues).filter(i => i.status === 'INVALID').flatMap(i => i.reasons))];
-  const tutorial = useTutorial({ screen, mode, level, placements, selected, rotations, undoAvailable: !!history.past.length, won: result.won, winOpen, paused: hints.open || !!hintAccess.pending || settingsOpen || manualOpen || blueprintOpen || leaveOpen || !!mapCode || replaceChallenge !== null || abandonOpen });
+  const tutorial = useTutorial({ screen, mode, level, placements, selected, undoAvailable: !!history.past.length, won: result.won, winOpen, paused: hints.open || !!hintAccess.pending || settingsOpen || manualOpen || blueprintOpen || leaveOpen || !!mapCode || replaceChallenge !== null || abandonOpen });
   const { t, localize } = createTranslator(tutorial.state.language);
   tutorialHandler.current = tutorial.onAction;
   const trayFolded=display.mode==='3d' && trayCollapsed && !hints.open && !tutorial.active;
@@ -178,6 +178,7 @@ export default function App() {
   },[guideContext,notice,display.mode]);
 
   useLayoutEffect(() => { audio.setSettings(save.settings); }, [save.settings]);
+  useEffect(() => () => audio.dispose(), []);
   useEffect(() => {
     const sync = () => document.documentElement.toggleAttribute('data-page-hidden', document.hidden);
     sync(); document.addEventListener('visibilitychange', sync);

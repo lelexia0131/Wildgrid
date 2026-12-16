@@ -8,6 +8,8 @@ import type {Level,Terrain} from '../../src/engine';
 import { campEffects } from '../../src/ui/board3d/campEffects';
 import { disposeBatches, lightScene, loadArtLibrary, modelBatches } from '../../src/ui/board3d/models';
 import { terrainMesh } from '../../src/ui/board3d/terrainMesh';
+import { jobs } from './icon-jobs';
+export { jobs };
 
 const assets=await loadArtLibrary(), renderer=new T.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
 document.body.append(renderer.domElement);renderer.setClearColor(0,0);
@@ -44,12 +46,6 @@ function take(group:T.Object3D,width:number,height:number,yaw:number,pitch:numbe
   scene.add(group);renderer.render(scene,camera);group.removeFromParent();
   return renderer.domElement.toDataURL('image/png').split(',')[1];
 }
-export const jobs:{id:string;rotation:number;plan?:boolean}[]=[];
-for(const p of adventureFacilityLibrary)for(let rotation=0;rotation<(p.shape==='single'?1:4);rotation++){
-  jobs.push({id:p.id,rotation});
-  if(p.shape!=='single')jobs.push({id:p.id,rotation,plan:true});
-}
-for(const id of ['water','forest_0','rock_0','anchor','cloud_0'])jobs.push({id,rotation:0});
 export function icon({id,rotation,plan}:typeof jobs[number]){
   const instances=facilityParts({model:id,x:0,z:0,angle:-rotation*Math.PI/2});
   const batch=modelBatches(assets,instances,materialFor);

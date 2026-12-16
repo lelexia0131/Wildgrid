@@ -1,0 +1,64 @@
+{
+  "models": [
+    {
+      "id": "env_weather_screen",
+      "name": "百叶测候箱",
+      "group": "structures",
+      "use": "安放在驻营点开阔处，百叶门及记录鼓朝向步道。",
+      "file": "src/assets/3d/highland-station/structures/env_weather_screen.glb",
+      "source": "scripts/art-3d/highland-station/models.mjs",
+      "size": [
+        0.935,
+        1.12,
+        0.938
+      ],
+      "triangles": 3520,
+      "bytes": 110948
+    },
+    {
+      "id": "env_cup_anemometer",
+      "name": "三杯风速仪",
+      "group": "instruments",
+      "use": "布置在气象风筝收放区或观测坪，表盘朝向玩家。",
+      "file": "src/assets/3d/highland-station/instruments/env_cup_anemometer.glb",
+      "source": "scripts/art-3d/highland-station/models.mjs",
+      "size": [
+        0.662,
+        1.32,
+        0.662
+      ],
+      "triangles": 2165,
+      "bytes": 84068
+    },
+    {
+      "id": "env_trail_steps",
+      "name": "单扶手栈阶",
+      "group": "infrastructure",
+      "use": "从 +Z 端沿 −Z 上行，最高踏面与既有卸货栈台接平。",
+      "file": "src/assets/3d/highland-station/infrastructure/env_trail_steps.glb",
+      "source": "scripts/art-3d/highland-station/models.mjs",
+      "size": [
+        0.744,
+        0.731,
+        0.746
+      ],
+      "triangles": 1456,
+      "bytes": 59648
+    },
+    {
+      "id": "env_dwarf_pine",
+      "name": "风剪矮山松",
+      "group": "habitat",
+      "use": "按统一风向沿高山步道或崖缘错落种植。",
+      "file": "src/assets/3d/highland-station/habitat/env_dwarf_pine.glb",
+      "source": "scripts/art-3d/highland-station/models.mjs",
+      "size": [
+        1.498,
+        1.022,
+        1.245
+      ],
+      "triangles": 7260,
+      "bytes": 218764
+    }
+  ]
+}

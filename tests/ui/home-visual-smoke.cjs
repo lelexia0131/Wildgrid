@@ -2,6 +2,8 @@ const { app, BrowserWindow } = require('electron');
 const assert = require('node:assert/strict');
 const { mkdirSync, readdirSync, writeFileSync } = require('node:fs');
 const path = require('node:path');
+const { fileURLToPath } = require('node:url');
+const sharp = require('sharp');
 
 // Run after npm run build: npx electron tests/ui/home-visual-smoke.cjs
 const root = path.resolve(__dirname, '../..');
@@ -9,11 +11,33 @@ const output = path.join(root, '.desktop-smoke', 'home-visual');
 mkdirSync(output, { recursive: true });
 app.disableHardwareAcceleration();
 // This fixture covers the animated and still posters when WebGL is unavailable.
-app.commandLine.appendSwitch('disable-webgl');
 app.setPath('userData', path.join(output, `profile-${process.pid}`));
 const deadline = setTimeout(() => app.exit(1), 60000);
+
+async function checkPanorama(js) {
+  const url=await js(`new Promise(resolve=>{
+    function ready(){const hero=document.querySelector('img.hero-art');
+      if(hero?.complete && hero.currentSrc.includes('home-motion-'))resolve(hero.currentSrc);
+      else requestAnimationFrame(ready);
+    }ready();
+  })`);
+  const file=fileURLToPath(url),meta=await sharp(file,{animated:true}).metadata();
+  assert.equal(meta.pages,48);assert.equal(meta.loop,0);assert.ok(meta.delay.every(ms=>ms>0));
+  const samples=[];
+  for(let page=0;page<meta.pages;page++){
+    samples.push(await sharp(file,{page,pages:1}).resize(180).flatten({background:'#f8f3df'}).raw().toBuffer());
+  }
+  const difference=(a,b)=>a.reduce((sum,v,i)=>sum+Math.abs(v-b[i]),0)/a.length;
+  const steps=samples.map((pixels,i)=>difference(pixels,samples[(i+1)%samples.length]));
+  assert.ok(steps.every(delta=>delta>0),'the cover changes between every two frames');
+  const maxStep=Math.max(...steps.slice(0,-1));
+  assert.ok(steps.at(-1)<maxStep*1.2,'the last frame joins the first without a jump');
+  assert.ok(difference(samples[12],samples[36])>maxStep*2,'the river and campfire show distinct phases');
+  console.log('PASS: all 48 packaged panorama frames animate and loop continuously.');
+}
+
 app.whenReady().then(async () => {
-  const win = new BrowserWindow({ show: false, webPreferences: { offscreen: true, contextIsolation: true } });
+  const win = new BrowserWindow({ show: false, webPreferences: { offscreen: true, contextIsolation: true, backgroundThrottling: false, webgl: false } });
   const contents = win.webContents;
   const js = code => contents.executeJavaScript(code);
   const settle = () => new Promise(resolve => setTimeout(resolve, 100));
@@ -26,11 +50,14 @@ app.whenReady().then(async () => {
   };
   try {
     await win.loadFile(path.join(root, 'dist', 'index.html'));
+    assert.equal(await js("document.createElement('canvas').getContext('webgl2') === null"), true);
     const images = readdirSync(path.join(root, 'dist/assets')).filter(name => /\.(svg|webp|png)$/.test(name));
     assert.deepEqual(await js(`Promise.all(${JSON.stringify(images)}.map(async name => { const img = new Image(); img.src = new URL('./assets/' + name, document.baseURI).href; try { await img.decode(); return null; } catch { return name; } })).then(result => result.filter(Boolean))`), []);
     contents.debugger.attach('1.3');
     await js(`localStorage.setItem('wildgrid-tutorial-v1', '{"version":1,"enabled":false,"language":"zh"}')`);
     await win.loadFile(path.join(root, 'dist', 'index.html'));
+    await contents.debugger.sendCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
+    await checkPanorama(js);
     for (const [width, height] of [[1280, 900], [390, 844], [844, 390], [320, 568]]) {
       win.setContentSize(width, height);
       await contents.debugger.sendCommand('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: width === 1280 ? 2 : 1, mobile: width < 900 });
@@ -69,8 +96,6 @@ app.whenReady().then(async () => {
         await click('.sandbox-choice:nth-child(4)'); await layout(); await click('.sandbox-back'); await click('.sandbox-back');
       }
     }
-    await contents.debugger.sendCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
-    await settle();
     const cover = () => js(`document.querySelector('img.hero-art').decode().then(()=>document.querySelector('img.hero-art').currentSrc)`);
     assert.match(await cover(), /home-motion-/);
     await contents.debugger.sendCommand('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });

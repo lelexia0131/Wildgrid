@@ -1,5 +1,5 @@
 // Local assets only. Vite emits files rather than Base64 strings.
-const files = import.meta.glob<string>(['./objects/*.svg', './backgrounds/camp-diary.webp', './backgrounds/wilderness-survival.webp', './backgrounds/chapter-*.svg',
+const files = import.meta.glob<string>(['./objects/*.svg', './backgrounds/wilderness-survival.webp', './backgrounds/chapter-*.svg',
   './illustrations/chapter-*.svg', './illustrations/journal-*.svg', './icons/*.svg', './survival-ranks/*.svg',
   './achievements/challenge-*.svg', './progress/xp-leaf.svg', './panels/survival-facilities.webp', './branding/*.png',
   './3d/icons/*.webp', './3d/trail-icons/*.webp', './3d/scenes/home*.webp'], { eager: true, query: '?url', import: 'default' });
@@ -15,9 +15,8 @@ export const art = {
   modelScene: (name:string) => asset(`3d/scenes/${name}.webp`),
   trailIcon: (name:'camp_pack'|'trail_compass'|'folded_map'|'survey_table'|'map_case'|'field_dividers') => asset(`3d/trail-icons/${name}.webp`),
 
-
   backgrounds: {
-    diary: asset('backgrounds/camp-diary.webp'), survival: asset('backgrounds/wilderness-survival.webp'),
+    survival: asset('backgrounds/wilderness-survival.webp'),
     chapters: [0, 1, 2].map(i => svg(`backgrounds/chapter-${i}`)),
   },
   chapters: [0, 1, 2].map(i => ({ base: svg(`illustrations/chapter-${i}`), cloud: svg(`illustrations/chapter-${i}-cloud`), ripples: svg(`illustrations/chapter-${i}-ripples`) })),

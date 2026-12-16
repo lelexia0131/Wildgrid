@@ -136,13 +136,13 @@ export function activityDomains(level: Level, groups: PlacementGroup[], inventor
     plans.unshift(...frontier);
   }
   for(const plan of [...plans,{groups,rows:level.rows,cols:level.cols,score:Infinity}]) {
-    if(Date.now()>=deadline) return;
+    if(Date.now()>=deadline) break;
     const next={...level,rows:plan.rows,cols:plan.cols};
     const entries=tileFacilityBudget(next,plan.groups,inventory,area,random,deadline,diagnostics,maxCount,maxEmptyLines,useMotifs);
     useMotifs=false;
     if(entries) return {groups:plan.groups,level:next,entries};
   }
-
+  return undefined;
 }
 
 // A legal role exchange witnesses ambiguity without running either solver.

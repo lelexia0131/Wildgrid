@@ -87,6 +87,8 @@ export function generateMap(difficulty: number, seed: number, id: string, recent
   catch (error) { throw new MapGenerationConstraintError(String(error)); }
   if (budgets.facilities.min + budgets.terrain.min + 8 > 64) throw new MapGenerationConstraintError('设施与地形最低预算超过可用棋盘空间。');
   const piecesToPlace = facilityLibrary.filter(p=>budgets.facilities.items.some(item=>item.id===p.id && item.max>0));
+  if (!piecesToPlace.some(p=>p.kind==='camp') && piecesToPlace.some(p=>CAMP_REQUIREMENTS[p.kind] && budgets.facilities.items.some(item=>item.id===p.id && item.min>0)))
+    throw new MapGenerationConstraintError('当前难度没有可用的营地形状，请调整禁用设施。');
   const started = Date.now(), budget = coordinateGenerationBudget(started, Math.max(0,Math.min(generationBudget(difficulty), budgetMs)));
   const {deadline,phases}=budget;
   const maxEmptyLines=MAX_GENERATED_EMPTY_LINES[difficulty-1];
@@ -184,7 +186,7 @@ export function generateMap(difficulty: number, seed: number, id: string, recent
   for(const candidates of generationCandidateBatches(construct,canConstruct,urgent)) {
     const motifPreference=difficulty<=6?1.25:0;
     const batch=candidates.sort((a,b)=>(b.quality.score+Number(b.motifs.length>0)*motifPreference)-(a.quality.score+Number(a.motifs.length>0)*motifPreference));
-    for (const candidate of batch) {
+    validate: for (const candidate of batch) {
       let {draft, quality, prepared} = candidate;
       const {allocation,terrainAllocation,random,motifs,motifGrass}=candidate;
       candidatesValidated++;
@@ -218,7 +220,7 @@ export function generateMap(difficulty: number, seed: number, id: string, recent
           const remaining=logic.remaining;
           assumptionsTried=true;logicChecks++;
           logic=measure('logic',until=>reasonLevel(draft.level,{deadline:until,...policy},prepared));
-          if(logic.remaining>=remaining) break;
+          if(!probe.aborted || logic.remaining>=remaining) break;
           continue;
         }
         // An interrupted enumeration is not a proof. Its already evaluated
@@ -226,9 +228,11 @@ export function generateMap(difficulty: number, seed: number, id: string, recent
         for(const witness of witnesses) excluded.set(signature(witness),witness);
         const entries=draft.placements.map(at=>{const piece=draft.level.pieces.find(p=>p.id===at.id)!;return {piece,p:prepared.find(g=>templateId(g.piece)===templateId(piece))!.domain.find(p=>p.mask===occupied(piece,at).reduce((m,c)=>m|(1n<<BigInt(c.r*8+c.c)),0n))!};});
         const next=measure('witness refinement',until=>refineTerrain(draft.level,entries,random,until,[...excluded.values()],motifGrass));
-        if(next===draft.level) break;
+        // The current terrain still admits a verified alternative. Further
+        // assumptions cannot make it unique without a successful repair.
+        if(next===draft.level) {reject('not unique');continue validate;}
         const terrainKey=next.terrain.map(t=>`${t.kind}:${t.r*8+t.c}`).sort().join(';');
-        if(terrains.has(terrainKey)) {reject('repair cycle');break;}
+        if(terrains.has(terrainKey)) {reject('repair cycle');continue validate;}
         terrains.add(terrainKey);
         draft={...draft,level:next};prepared=placementDomains(next);quality=mapQuality(draft);
         assumptionsTried=false;

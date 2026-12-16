@@ -31,5 +31,4 @@
 @keyframes badge-particle { 25% { opacity: .9; } to { opacity: 0; transform: translateY(-20px) rotate(30deg) scale(.65); } }
 @media (max-width: 600px) { .adventure-badge-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
 @media (max-height: 560px) { .adventure-badge-display > .adventure-badge-icon { width: 44px; height: 48px; } .adventure-badge-award { gap: 8px; padding: 5px 8px; } .adventure-badge-award strong { font-size: 16px; } }
-@media (max-height: 560px) and (min-width: 560px) { .app .win-modal:has(.adventure-badge-award) .completion-emblem { grid-row: 1 / span 6; } }
 @media (prefers-reduced-motion: reduce) { .is-awarded *, .is-awarded *::after { animation: none !important; } .adventure-badge-particles { display: none; } }

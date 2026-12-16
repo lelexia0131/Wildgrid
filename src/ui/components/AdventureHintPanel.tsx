@@ -4,7 +4,7 @@ import { facilityNames, shapeNames, occupied } from '../../engine';
 import type { Level } from '../../engine';
 import type { useAdventureHints } from '../hooks/useAdventureHints';
 import { useI18n } from '../../localization/LanguageContext';
-import { CampToolIcon } from './CampToolIcon';
+import { CampToolIcon } from './Icons';
 
 export function AdventureHintPanel({ hints, level }: { hints: ReturnType<typeof useAdventureHints>; level: Level }) {
   const { t, localize } = useI18n();

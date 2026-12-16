@@ -28,8 +28,8 @@ export function loadVistaLibrary(){
 function dress(shot:MenuShot,assets:ArtLibrary,quality:Quality,renderer:T.WebGLRenderer){
   const scene=new T.Scene(),level=shotLevel(shot);
   const land=landscape(level,shot.cloudsea?'sky':'ground',quality,true);
-  const ground=terrainMesh(land,assets.meadow,assets.granite,quality,false);
   const props=shotProps(shot,land.height,land.waterLevel);
+  const ground=terrainMesh(land,assets.meadow,assets.granite,quality,false,props);
   const clock={value:0},paint=campEffects(clock);
   const [focusX,,focusZ]=shot.focus,dx=Math.sin(shot.yaw),dz=Math.cos(shot.yaw);
   const surroundings=ground.objects.filter(o=>{
